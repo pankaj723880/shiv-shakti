@@ -24,24 +24,25 @@
 }
 
 :root {
-  --fluid-2xs: clamp(0.55rem, 0.5rem + 0.2vw, 0.7rem);
-  --fluid-xs: clamp(0.65rem, 0.6rem + 0.25vw, 0.8rem);
-  --fluid-sm: clamp(0.75rem, 0.7rem + 0.3vw, 0.9rem);
-  --fluid-base: clamp(0.85rem, 0.8rem + 0.35vw, 1rem);
-  --fluid-lg: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
-  --fluid-xl: clamp(1.15rem, 1.05rem + 0.7vw, 1.5rem);
-  --fluid-2xl: clamp(1.35rem, 1.2rem + 1vw, 1.9rem);
-  --fluid-3xl: clamp(1.65rem, 1.4rem + 1.5vw, 2.5rem);
-  --fluid-4xl: clamp(2rem, 1.7rem + 2vw, 3.25rem);
+  --fluid-2xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.65rem);
+  --fluid-xs: clamp(0.6rem, 0.55rem + 0.25vw, 0.75rem);
+  --fluid-sm: clamp(0.7rem, 0.65rem + 0.3vw, 0.85rem);
+  --fluid-base: clamp(0.8rem, 0.75rem + 0.35vw, 1rem);
+  --fluid-lg: clamp(0.95rem, 0.85rem + 0.5vw, 1.2rem);
+  --fluid-xl: clamp(1.1rem, 1rem + 0.7vw, 1.45rem);
+  --fluid-2xl: clamp(1.3rem, 1.15rem + 1vw, 1.85rem);
+  --fluid-3xl: clamp(1.55rem, 1.35rem + 1.5vw, 2.4rem);
+  --fluid-4xl: clamp(1.9rem, 1.65rem + 2vw, 3.1rem);
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #F4F6F8;
-  color: #0F172A;
+  background-color: #141210;
+  color: #f5f2eb;
   font-family: 'Instrument Sans', sans-serif;
   font-size: var(--fluid-base);
+  overflow-x: hidden;
 }
 
 html.catalog-active,
@@ -57,8 +58,8 @@ body.catalog-active {
 }
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes float {
@@ -80,10 +81,11 @@ body.catalog-active {
   }
 }
 
+/* Fluid Responsive Product Grid */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
   justify-content: start;
   align-items: stretch;
   justify-items: stretch;
@@ -93,12 +95,11 @@ body.catalog-active {
   .product-grid {
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     gap: 16px;
-    align-items: stretch;
   }
 }
 @media (min-width: 1024px) {
   .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 20px;
   }
 }
@@ -107,6 +108,21 @@ body.catalog-active {
   width: 100%;
   max-width: 100%;
   margin: 0;
+  background-color: #1c1d21;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .product-card {
+    border-radius: 16px;
+  }
+}
+
+.product-card:hover {
+  border-color: rgba(223, 178, 94, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
 }
 
 @keyframes meshGlow {
@@ -146,7 +162,7 @@ body.catalog-active {
   right: 0;
   bottom: 0;
   left: 0;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
   animation: shimmer 2.5s infinite;
 }
 
@@ -170,8 +186,37 @@ body.catalog-active {
 }
 .hover-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 .active-press:active {
   transform: scale(0.96) !important;
+}
+
+/* ========================================================
+   GLOBAL MOBILE SHRINK OVERRIDE (@media max-width: 639px)
+   ======================================================== */
+@media (max-width: 639px) {
+  body {
+    zoom: 0.72 !important;
+  }
+  #floating-ad-container {
+    zoom: 1.3889 !important; /* Counteract body zoom 0.72 to keep floating ad untouched */
+  }
+  .material-icons,
+  .material-symbols-outlined,
+  svg {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .hero-banner {
+    padding: 12px !important;
+  }
+  .hero-heading {
+    font-size: 20px !important;
+  }
+  .hero-cta {
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+  }
 }

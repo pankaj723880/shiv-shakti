@@ -813,11 +813,11 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
   const discountPct = product.percentOff > 0 ? product.percentOff : (product.mrp && displayPrice && product.mrp > displayPrice ? Math.round(((product.mrp - displayPrice) / product.mrp) * 100) : 0);
 
   return (
-    <div className={`bg-[#1c1d21] text-[#f5f2eb] rounded-2xl shadow-lg border border-white/10 hover:border-[#dfb25e]/40 overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
+    <div className={`bg-[#1c1d21] text-[#f5f2eb] rounded-xl sm:rounded-2xl shadow-lg border border-white/10 hover:border-[#dfb25e]/40 overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
       {/* Image Wrapper (position: relative) */}
-      <div className="relative aspect-square max-h-[85px] sm:max-h-[160px] bg-[#141210] overflow-hidden w-full flex-shrink-0 p-1.5 sm:p-2">
+      <div className="relative h-16 sm:h-36 bg-[#141210] overflow-hidden w-full flex-shrink-0 p-1 sm:p-2">
         {discountPct > 0 && (
-          <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-[#e5bc69] text-[#141210] text-[7px] sm:text-[9px] font-black px-1.5 py-0.2 rounded-full z-10 shadow-md">
+          <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-[#e5bc69] text-[#141210] text-[7.5px] sm:text-[10px] font-black px-1 py-0.2 rounded-full z-10 shadow-md">
             {discountPct}% OFF
           </div>
         )}
@@ -828,10 +828,10 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
               e.stopPropagation();
               toggleWishlist(pid);
             }}
-            className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#1c1d21]/80 border border-white/10 shadow flex items-center justify-center z-10 text-[#a8a39a] hover:text-[#e5bc69] transition cursor-pointer"
+            className="absolute top-1 right-1 sm:top-2 sm:right-2 w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-[#1c1d21]/80 border border-white/10 shadow flex items-center justify-center z-10 text-[#a8a39a] hover:text-[#e5bc69] transition cursor-pointer"
             title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
           >
-            <span className="material-symbols-outlined text-[11px] sm:text-[15px]">
+            <span className="material-symbols-outlined text-[10px] sm:text-sm">
               {isWishlisted ? 'favorite' : 'favorite_border'}
             </span>
           </button>
@@ -842,16 +842,16 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
           className="w-full h-full object-cover rounded-lg sm:rounded-xl opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
         />
         {/* Gold + Add button & stepper overlaid on bottom-right corner */}
-        <div className="absolute bottom-[6px] right-[6px] sm:bottom-[8px] sm:right-[8px] z-10">
+        <div className="absolute bottom-[3px] right-[3px] sm:bottom-[8px] sm:right-[8px] z-10">
           {qty > 0 ? (
-            <div className="flex items-center justify-between bg-[#dfb25e] border border-[#e5bc69] rounded-md sm:rounded-lg overflow-hidden shadow-sm h-5 sm:h-6 px-1 space-x-0.5 sm:space-x-1">
+            <div className="flex items-center justify-between bg-[#dfb25e] border border-[#e5bc69] rounded-md sm:rounded-lg overflow-hidden shadow-sm h-5 px-1.5 space-x-0.5 sm:h-8 sm:px-3 sm:text-xs sm:space-x-1">
               <button
                 onClick={(e) => { e.stopPropagation(); removeFromCart(product); }}
                 className="w-3.5 sm:w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
               >
                 -
               </button>
-              <span className="text-[9px] sm:text-[10px] font-black text-[#141210] px-0.5 font-mono-num">{qty}</span>
+              <span className="text-[9px] sm:text-xs font-black text-[#141210] px-0.5 font-mono-num">{qty}</span>
               <button
                 onClick={(e) => { e.stopPropagation(); addToCart(product); }}
                 className="w-3.5 sm:w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
@@ -863,7 +863,7 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
             <button
               disabled={!allowAddToCart || !storeOpen || product.stockStatus === 'OUT_OF_STOCK'}
               onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-              className="h-5 sm:h-6 px-2 sm:px-3 bg-[#dfb25e] hover:bg-[#e5bc69] disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-[#141210] text-[8.5px] sm:text-[10px] font-black rounded-full shadow-md transition cursor-pointer flex items-center justify-center"
+              className="h-5 px-2 bg-[#dfb25e] hover:bg-[#e5bc69] disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-[#141210] text-[9px] sm:h-8 sm:px-3 sm:text-xs font-black rounded-full shadow-md transition cursor-pointer flex items-center justify-center"
             >
               {allowAddToCart ? '+ Add' : 'PAUSED'}
             </button>
@@ -872,22 +872,25 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
       </div>
 
       {/* Card Body (below image) */}
-      <div className="p-2 sm:p-3 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full">
+      <div className="p-1.5 sm:p-3.5 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full">
         <div>
-          <span className="text-[7px] sm:text-[8px] font-black text-[#a8a39a] tracking-widest uppercase truncate block mb-0.5">
+          <span className="text-[7.5px] sm:text-[10px] font-black text-[#a8a39a] tracking-widest uppercase truncate block mb-0.5">
             {categoryText}
           </span>
-          <h4 className="font-serif font-bold text-[10px] sm:text-xs text-[#f5f2eb] group-hover:text-[#e5bc69] transition-colors leading-tight line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] flex items-center" title={product.name}>
+          <h4 className="font-serif font-bold text-[10px] sm:text-sm text-[#f5f2eb] group-hover:text-[#e5bc69] transition-colors leading-tight line-clamp-2 min-h-[1.75rem] sm:min-h-[2.5rem] flex items-center" title={product.name}>
             {product.name}
           </h4>
         </div>
 
         {/* Weight/unit and price */}
         <div className="pt-0.5 sm:pt-1">
-          <p className="text-[8px] sm:text-[9px] text-[#a8a39a] font-medium truncate">
-            {product.unit} • <span className="font-black text-[10px] sm:text-xs text-[#e5bc69] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[7.5px] sm:text-[8.5px] text-slate-500 line-through font-mono-num">₹{product.mrp}</span>}
+          <p className="text-[9px] sm:text-xs text-[#a8a39a] font-medium truncate">
+            {product.unit} • <span className="font-black text-[10px] sm:text-sm text-[#e5bc69] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[8px] sm:text-xs text-slate-500 line-through font-mono-num">₹{product.mrp}</span>}
           </p>
         </div>
+      </div>
+    </div>
+  );
       </div>
     </div>
   );
@@ -2533,7 +2536,7 @@ function App() {
             </form>
 
             {/* Hero Card Banner (Express Pickup - Dark Obsidian & Metallic Gold) */}
-            <section className="bg-[url('/hero-bg.webp')] bg-cover bg-right bg-no-repeat relative overflow-hidden text-[#f5f2eb] p-6 sm:p-8 rounded-3xl shadow-2xl border border-[#dfb25e]/45">
+            <section className="hero-banner bg-[url('/hero-bg.webp')] bg-cover bg-right bg-no-repeat relative overflow-hidden text-[#f5f2eb] p-6 sm:p-8 rounded-3xl shadow-2xl border border-[#dfb25e]/45">
               <div className="absolute inset-0 bg-gradient-to-r from-[#141210] via-[#141210]/85 to-[#141210]/20 pointer-events-none"></div>
               <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                 {/* Left Column: Headline, Subtitle, CTA */}
@@ -2543,7 +2546,7 @@ function App() {
                     <span className="w-2 h-2 rounded-full bg-[#e5bc69] animate-pulse inline-block"></span>
                     <span>{heroBanner.badgeText || "EXPRESS PICKUP IN 30 MINS • Zero waiting"}</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black leading-tight tracking-tight text-[#f5f2eb]">
+                  <h2 className="hero-heading text-2xl sm:text-3xl lg:text-4xl font-serif font-black leading-tight tracking-tight text-[#f5f2eb]">
                     {heroBanner.title || "Premium Quality Masalas & Freshly Ground Flour"}
                   </h2>
                   <p className="text-xs sm:text-sm text-[#a8a39a] font-medium leading-relaxed">
@@ -2552,7 +2555,7 @@ function App() {
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <button
                       onClick={() => setCurrentTab('catalog')}
-                      className="font-extrabold text-xs px-6 py-3 rounded-full text-[#141210] uppercase tracking-wider transition transform hover:scale-105 shadow-[0_4px_14px_rgba(229,188,105,0.2)] cursor-pointer inline-flex items-center space-x-2"
+                      className="hero-cta font-extrabold text-xs px-6 py-3 rounded-full text-[#141210] uppercase tracking-wider transition transform hover:scale-105 shadow-[0_4px_14px_rgba(229,188,105,0.2)] cursor-pointer inline-flex items-center space-x-2"
                       style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
                     >
                       <span>Explore Catalog</span>
@@ -2560,7 +2563,7 @@ function App() {
                     </button>
                     <button
                       onClick={() => setCurrentTab('catalog')}
-                      className="font-extrabold text-xs px-6 py-3 rounded-full text-[#e5bc69] uppercase tracking-wider border border-[#e5bc69]/40 bg-[#141210] hover:bg-[#dfb25e]/10 transition cursor-pointer"
+                      className="hero-cta font-extrabold text-xs px-6 py-3 rounded-full text-[#e5bc69] uppercase tracking-wider border border-[#e5bc69]/40 bg-[#141210] hover:bg-[#dfb25e]/10 transition cursor-pointer"
                     >
                       Learn Our Process
                     </button>
@@ -2705,8 +2708,8 @@ function App() {
 
             {/* Shop by Category (Present ONCE with Gold Circular Rings) */}
             <div className="w-full">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-sm font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
+              <div className="flex items-center justify-between mb-2 sm:mb-4">
+                <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
                   Shop by Category
                 </h3>
                 <button
@@ -2718,14 +2721,14 @@ function App() {
                 </button>
               </div>
 
-              <div className="flex flex-nowrap overflow-x-auto gap-2 sm:gap-3.5 pb-2 scroll-smooth no-scrollbar w-full">
+              <div className="flex flex-nowrap overflow-x-auto gap-2 sm:gap-4 pb-2 scroll-smooth no-scrollbar w-full">
                 {SHOP_CATEGORIES.map(cat => (
                   <div
                     key={cat.id}
                     onClick={() => { setSelectedCategory(cat.name); setCurrentTab('catalog'); }}
-                    className="bg-[#171717] sm:bg-[#1c1d21] p-1.5 sm:p-3 rounded-2xl border border-[#242424] text-center cursor-pointer hover:border-[#E5C158] transition flex flex-col items-center justify-between h-[110px] sm:h-[150px] shrink-0 w-[72px] sm:w-[132px] group"
+                    className="bg-[#171717] sm:bg-[#1c1d21] p-1.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[#242424] text-center cursor-pointer hover:border-[#E5C158] transition flex flex-col items-center justify-between h-[100px] sm:h-[150px] shrink-0 w-[68px] sm:w-[120px] group"
                   >
-                    <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full border border-[#E5C158] overflow-hidden bg-[#101010] flex-shrink-0 group-hover:scale-105 transition shadow-inner flex items-center justify-center p-0.5 relative">
+                    <div className="w-9 h-9 sm:w-14 sm:h-14 rounded-full border border-[#E5C158] overflow-hidden bg-[#101010] flex-shrink-0 group-hover:scale-105 transition shadow-inner flex items-center justify-center p-0.5 relative">
                       {cat.image ? (
                         <>
                           <img
@@ -2759,8 +2762,8 @@ function App() {
 
             {/* Glowing Coupon Pill Banner & Store Offers */}
             <div className="w-full">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
+              <div className="flex items-center justify-between mb-2 sm:mb-4">
+                <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
                   Active Store Offers & Coupons
                 </h3>
               </div>
@@ -2771,8 +2774,7 @@ function App() {
                 onMouseLeave={() => setIsCouponHovered(false)}
                 onTouchStart={() => setIsCouponHovered(true)}
                 onTouchEnd={() => setIsCouponHovered(false)}
-                style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}
-                className="sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] pb-1 w-full"
+                className="flex flex-nowrap overflow-x-auto gap-2 sm:grid sm:grid-cols-2 sm:gap-4 pb-2 no-scrollbar w-full"
               >
                 {coupons.filter(c => c.isActive !== false).map((coupon, idx) => {
                   return (
@@ -2782,22 +2784,22 @@ function App() {
                         navigator.clipboard?.writeText(coupon.code);
                         showToast(`Coupon ${coupon.code} copied!`);
                       }}
-                      className="flex-1 min-w-[140px] sm:min-w-[200px] h-12 sm:h-24 p-2 sm:p-4 rounded-full bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_10px_rgba(229,188,105,0.18)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-3 sm:px-6"
+                      className="shrink-0 w-[170px] sm:w-auto min-h-0 p-2 sm:p-4 rounded-2xl bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_10px_rgba(229,188,105,0.18)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-3 sm:px-6"
                     >
                       <div>
                         <div className="flex items-center space-x-1 sm:space-x-2">
-                          <span className="text-[9px] sm:text-xs font-black px-1.5 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
+                          <span className="text-[10px] sm:text-xs font-black px-1.5 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
                             {coupon.code}
                           </span>
                           <span className="text-[7.5px] sm:text-[10px] text-[#e5bc69] font-bold">
                             TAP TO COPY
                           </span>
                         </div>
-                        <h4 className="text-[11px] sm:text-sm font-black text-[#f5f2eb] mt-0.5 sm:mt-1">
+                        <h4 className="text-sm sm:text-xl font-black text-[#f5f2eb] mt-0.5 sm:mt-1">
                           {renderCouponDiscount(coupon)}
                         </h4>
                       </div>
-                      <span className="material-symbols-outlined text-xs sm:text-base text-[#e5bc69]">content_copy</span>
+                      <span className="material-symbols-outlined text-sm sm:text-base text-[#e5bc69]">content_copy</span>
                     </div>
                   );
                 })}
@@ -2806,8 +2808,8 @@ function App() {
 
             {/* Featured & Clearance Specials */}
             <div className="w-full">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
+              <div className="flex items-center justify-between mb-2 sm:mb-4">
+                <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
                   Featured & Clearance Specials
                 </h3>
                 <button
@@ -2838,8 +2840,8 @@ function App() {
             {/* Admin-Created Custom Home Sections */}
             {homeSections.filter(s => s.isActive).map(sec => (
               <div key={sec.id} className="w-full">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-sm font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
+                <div className="flex items-center justify-between mb-2 sm:mb-4">
+                  <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
                     {sec.title}
                   </h3>
                   {sec.type === 'CATEGORY' && (
@@ -2854,7 +2856,7 @@ function App() {
                 </div>
 
                 {sec.type === 'CATEGORY' ? (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: '10px' }} className="sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))] pb-1 w-full items-stretch">
+                  <div className="grid grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2 sm:gap-4 pb-1 w-full items-stretch">
                     {sec.contentIds.map(cat => (
                       <div
                         key={cat}
@@ -3502,7 +3504,7 @@ function App() {
 
       {/* 2. FIXED ICON-ONLY BOTTOM NAVIGATION BAR (Mobile only < 768px) */}
       <nav
-        className="fixed bottom-0 inset-x-0 z-40 bg-[#18191c] text-[#f5f2eb] border-t border-white/10 shadow-2xl h-10 sm:h-13 px-3 sm:px-4 flex items-center justify-between md:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 bg-[#18191c] text-[#f5f2eb] border-t border-white/10 shadow-2xl h-11 sm:h-14 px-3 sm:px-4 flex items-center justify-between md:hidden"
         aria-label="Main Navigation"
       >
         {/* Home Button */}
@@ -3510,13 +3512,13 @@ function App() {
           onClick={() => setCurrentTab('home')}
           aria-label="Home"
           title="Home"
-          className={`relative flex items-center justify-center transition-all duration-200 ${
+          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
             currentTab === 'home'
-              ? 'bg-[#dfb25e] text-[#141210] p-1 sm:p-2 rounded-xl shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
+              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
           }`}
         >
-          <span className="material-symbols-outlined text-base sm:text-xl">home</span>
+          <span className="material-symbols-outlined text-lg sm:text-2xl">home</span>
         </button>
 
         {/* Catalog Button */}
@@ -3524,13 +3526,13 @@ function App() {
           onClick={() => setCurrentTab('catalog')}
           aria-label="Catalog"
           title="Catalog"
-          className={`relative flex items-center justify-center transition-all duration-200 ${
+          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
             currentTab === 'catalog'
-              ? 'bg-[#dfb25e] text-[#141210] p-1 sm:p-2 rounded-xl shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
+              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
           }`}
         >
-          <span className="material-symbols-outlined text-base sm:text-xl">grid_view</span>
+          <span className="material-symbols-outlined text-lg sm:text-2xl">grid_view</span>
         </button>
 
         {/* Bag / Cart Button */}
@@ -3538,13 +3540,13 @@ function App() {
           onClick={() => setCurrentTab('cart')}
           aria-label={`Bag (${cartItemCount} items)`}
           title="Bag"
-          className={`relative flex items-center justify-center transition-all duration-200 ${
+          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
             currentTab === 'cart'
-              ? 'bg-[#dfb25e] text-[#141210] p-1 sm:p-2 rounded-xl shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
+              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
           }`}
         >
-          <span className="material-symbols-outlined text-base sm:text-xl">shopping_bag</span>
+          <span className="material-symbols-outlined text-lg sm:text-2xl">shopping_bag</span>
           {cartItemCount > 0 && (
             <span className="absolute -top-1 -right-1 bg-[#e5bc69] text-[#141210] text-[8px] sm:text-[9px] font-extrabold font-mono-num w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center border-2 border-[#18191c] shadow-sm">
               {cartItemCount}
@@ -3557,13 +3559,13 @@ function App() {
           onClick={() => setCurrentTab('orders')}
           aria-label="Orders"
           title="Orders"
-          className={`relative flex items-center justify-center transition-all duration-200 ${
+          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
             currentTab === 'orders'
-              ? 'bg-[#dfb25e] text-[#141210] shadow-md p-1 sm:p-2 rounded-xl scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
+              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
           }`}
         >
-          <span className="material-symbols-outlined text-base sm:text-xl">receipt_long</span>
+          <span className="material-symbols-outlined text-lg sm:text-2xl">receipt_long</span>
         </button>
       </nav>
 
@@ -3724,7 +3726,7 @@ function App() {
 
       {/* Floating 9:16 Promo Ad / Announcement Overlay (Realtime Admin Synced) */}
       {floatingAd && floatingAd.isActive && showFloatingAdModal && floatingAd.mediaUri && (
-        <div className="fixed bottom-16 right-2 sm:bottom-5 sm:right-5 z-20 flex flex-col items-end pointer-events-auto">
+        <div id="floating-ad-container" className="fixed bottom-16 right-2 sm:bottom-5 sm:right-5 z-20 flex flex-col items-end pointer-events-auto">
           <div className="bg-[#18191c] border border-[#dfb25e]/50 shadow-[0_0_20px_rgba(0,0,0,0.8)] rounded-xl p-1 sm:p-1.5 max-w-[76px] sm:max-w-[110px] w-full relative">
             <button
               onClick={() => setShowFloatingAdModal(false)}
