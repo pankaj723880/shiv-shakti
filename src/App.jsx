@@ -815,9 +815,9 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
   return (
     <div className={`bg-[#1c1d21] text-[#f5f2eb] rounded-xl sm:rounded-2xl shadow-lg border border-white/10 hover:border-[#dfb25e]/40 overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
       {/* Image Wrapper (position: relative) */}
-      <div className="relative h-16 sm:h-36 bg-[#141210] overflow-hidden w-full flex-shrink-0 p-1 sm:p-2">
+      <div className="relative h-18 sm:h-32 max-h-[78px] sm:max-h-[130px] bg-[#141210] overflow-hidden w-full flex-shrink-0 p-1.5 sm:p-2">
         {discountPct > 0 && (
-          <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-[#e5bc69] text-[#141210] text-[7.5px] sm:text-[10px] font-black px-1 py-0.2 rounded-full z-10 shadow-md">
+          <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-[#e5bc69] text-[#141210] text-[7.5px] sm:text-[10px] font-black px-1.5 py-0.2 rounded-full z-10 shadow-md">
             {discountPct}% OFF
           </div>
         )}
@@ -872,7 +872,7 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
       </div>
 
       {/* Card Body (below image) */}
-      <div className="p-1.5 sm:p-3.5 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full">
+      <div className="p-2 sm:p-3.5 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full">
         <div>
           <span className="text-[7.5px] sm:text-[10px] font-black text-[#a8a39a] tracking-widest uppercase truncate block mb-0.5">
             {categoryText}
@@ -888,9 +888,6 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
             {product.unit} • <span className="font-black text-[10px] sm:text-sm text-[#e5bc69] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[8px] sm:text-xs text-slate-500 line-through font-mono-num">₹{product.mrp}</span>}
           </p>
         </div>
-      </div>
-    </div>
-  );
       </div>
     </div>
   );
@@ -2326,12 +2323,12 @@ function App() {
             <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shadow-2xs flex-shrink-0">
               <img src="/logo.png" alt="Shiv Shakti Logo" className="w-full h-full object-contain" />
             </div>
-            <div className="min-w-0">
-              <h1 className="font-serif font-extrabold text-sm sm:text-base leading-tight tracking-wide text-[#e5bc69] truncate" title={STORE_NAME}>
-                SHIV SHAKTI
+            <div className="min-w-0 overflow-visible max-w-[210px] sm:max-w-xs">
+              <h1 className="font-serif font-extrabold text-[11px] sm:text-xs md:text-sm leading-snug tracking-wide text-[#e5bc69] line-clamp-2 overflow-visible" title={STORE_NAME}>
+                {STORE_NAME}
               </h1>
-              <p className="text-[9px] text-[#a8a39a] uppercase tracking-widest truncate mt-0.5">
-                Flour Mill & Masala Centre
+              <p className="text-[7.5px] sm:text-[8.5px] text-[#a8a39a] uppercase tracking-widest truncate mt-0.5">
+                Fresh Chakki Milled & Pure Spices
               </p>
             </div>
           </div>
@@ -2344,7 +2341,7 @@ function App() {
               placeholder="Search atta, dal, spices, pack size..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent px-2.5 py-1.5 focus:outline-none text-xs text-[#f5f2eb] placeholder-[#a8a39a]"
+              className="w-full bg-transparent px-2.5 py-1 focus:outline-none text-xs text-[#f5f2eb] placeholder-[#a8a39a]"
             />
             <div className="flex items-center space-x-1 pr-1">
               {searchQuery && (
@@ -2512,7 +2509,7 @@ function App() {
                 placeholder="Search atta, dal, spices, pack size..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent px-2.5 py-2 focus:outline-none text-xs text-[#f5f2eb] placeholder-[#a8a39a]"
+                className="w-full bg-transparent px-2.5 py-1 focus:outline-none text-xs text-[#f5f2eb] placeholder-[#a8a39a]"
               />
               <div className="flex items-center space-x-1 pr-1">
                 {searchQuery && (
@@ -2784,22 +2781,22 @@ function App() {
                         navigator.clipboard?.writeText(coupon.code);
                         showToast(`Coupon ${coupon.code} copied!`);
                       }}
-                      className="shrink-0 w-[170px] sm:w-auto min-h-0 p-2 sm:p-4 rounded-2xl bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_10px_rgba(229,188,105,0.18)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-3 sm:px-6"
+                      className="shrink-0 w-[155px] sm:w-auto min-h-0 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_10px_rgba(229,188,105,0.18)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-2.5 sm:px-5"
                     >
                       <div>
                         <div className="flex items-center space-x-1 sm:space-x-2">
-                          <span className="text-[10px] sm:text-xs font-black px-1.5 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
+                          <span className="text-[9px] sm:text-xs font-black px-1.5 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
                             {coupon.code}
                           </span>
-                          <span className="text-[7.5px] sm:text-[10px] text-[#e5bc69] font-bold">
-                            TAP TO COPY
+                          <span className="text-[7px] sm:text-[10px] text-[#e5bc69] font-bold">
+                            COPY
                           </span>
                         </div>
-                        <h4 className="text-sm sm:text-xl font-black text-[#f5f2eb] mt-0.5 sm:mt-1">
+                        <h4 className="text-xs sm:text-base font-black text-[#f5f2eb] mt-0.5 sm:mt-1">
                           {renderCouponDiscount(coupon)}
                         </h4>
                       </div>
-                      <span className="material-symbols-outlined text-sm sm:text-base text-[#e5bc69]">content_copy</span>
+                      <span className="material-symbols-outlined text-xs sm:text-base text-[#e5bc69]">content_copy</span>
                     </div>
                   );
                 })}
@@ -2936,7 +2933,7 @@ function App() {
                   placeholder="Search atta, dal, spices, pack size..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-transparent px-2 py-1.5 focus:outline-none text-[11px] text-[#f5f2eb] placeholder-[#8f8a80]"
+                  className="w-full bg-transparent px-2 py-1 focus:outline-none text-[11px] text-[#f5f2eb] placeholder-[#8f8a80]"
                 />
                 <div className="flex items-center space-x-1 pr-1">
                   {searchQuery && (

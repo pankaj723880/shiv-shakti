@@ -35,7 +35,7 @@
   --fluid-4xl: clamp(1.9rem, 1.65rem + 2vw, 3.1rem);
 }
 
-body {
+html, body {
   margin: 0;
   padding: 0;
   background-color: #141210;
@@ -43,6 +43,8 @@ body {
   font-family: 'Instrument Sans', sans-serif;
   font-size: var(--fluid-base);
   overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 html.catalog-active,
@@ -60,6 +62,12 @@ body.catalog-active {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.no-scrollbar,
+.overflow-x-auto,
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 @keyframes float {
@@ -93,13 +101,13 @@ body.catalog-active {
 }
 @media (min-width: 640px) {
   .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
   }
 }
@@ -190,33 +198,4 @@ body.catalog-active {
 }
 .active-press:active {
   transform: scale(0.96) !important;
-}
-
-/* ========================================================
-   GLOBAL MOBILE SHRINK OVERRIDE (@media max-width: 639px)
-   ======================================================== */
-@media (max-width: 639px) {
-  body {
-    zoom: 0.72 !important;
-  }
-  #floating-ad-container {
-    zoom: 1.3889 !important; /* Counteract body zoom 0.72 to keep floating ad untouched */
-  }
-  .material-icons,
-  .material-symbols-outlined,
-  svg {
-    font-size: 16px !important;
-    width: 16px !important;
-    height: 16px !important;
-  }
-  .hero-banner {
-    padding: 12px !important;
-  }
-  .hero-heading {
-    font-size: 20px !important;
-  }
-  .hero-cta {
-    padding: 8px 14px !important;
-    font-size: 12px !important;
-  }
 }
