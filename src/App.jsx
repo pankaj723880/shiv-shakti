@@ -815,9 +815,9 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
   return (
     <div className={`bg-[#1c1d21] text-[#f5f2eb] rounded-2xl shadow-lg border border-white/10 hover:border-[#dfb25e]/40 overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
       {/* Image Wrapper (position: relative) */}
-      <div className="relative aspect-square max-h-[130px] sm:max-h-[160px] bg-[#141210] overflow-hidden w-full flex-shrink-0 p-2">
+      <div className="relative aspect-square max-h-[85px] sm:max-h-[160px] bg-[#141210] overflow-hidden w-full flex-shrink-0 p-1.5 sm:p-2">
         {discountPct > 0 && (
-          <div className="absolute top-2 left-2 bg-[#e5bc69] text-[#141210] text-[9px] font-black px-2 py-0.5 rounded-full z-10 shadow-md">
+          <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 bg-[#e5bc69] text-[#141210] text-[7px] sm:text-[9px] font-black px-1.5 py-0.2 rounded-full z-10 shadow-md">
             {discountPct}% OFF
           </div>
         )}
@@ -828,10 +828,10 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
               e.stopPropagation();
               toggleWishlist(pid);
             }}
-            className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#1c1d21]/80 border border-white/10 shadow flex items-center justify-center z-10 text-[#a8a39a] hover:text-[#e5bc69] transition cursor-pointer"
+            className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#1c1d21]/80 border border-white/10 shadow flex items-center justify-center z-10 text-[#a8a39a] hover:text-[#e5bc69] transition cursor-pointer"
             title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
           >
-            <span className="material-symbols-outlined text-[15px]">
+            <span className="material-symbols-outlined text-[11px] sm:text-[15px]">
               {isWishlisted ? 'favorite' : 'favorite_border'}
             </span>
           </button>
@@ -839,22 +839,22 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
         <ProductImage
           src={resolveProductImageUrl(product)}
           alt={product.name}
-          className="w-full h-full object-cover rounded-xl opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
+          className="w-full h-full object-cover rounded-lg sm:rounded-xl opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
         />
         {/* Gold + Add button & stepper overlaid on bottom-right corner */}
-        <div className="absolute bottom-[8px] right-[8px] z-10">
+        <div className="absolute bottom-[6px] right-[6px] sm:bottom-[8px] sm:right-[8px] z-10">
           {qty > 0 ? (
-            <div className="flex items-center justify-between bg-[#dfb25e] border border-[#e5bc69] rounded-lg overflow-hidden shadow-sm h-6 px-1 space-x-1">
+            <div className="flex items-center justify-between bg-[#dfb25e] border border-[#e5bc69] rounded-md sm:rounded-lg overflow-hidden shadow-sm h-5 sm:h-6 px-1 space-x-0.5 sm:space-x-1">
               <button
                 onClick={(e) => { e.stopPropagation(); removeFromCart(product); }}
-                className="w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[11px] cursor-pointer"
+                className="w-3.5 sm:w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
               >
                 -
               </button>
-              <span className="text-[10px] font-black text-[#141210] px-0.5 font-mono-num">{qty}</span>
+              <span className="text-[9px] sm:text-[10px] font-black text-[#141210] px-0.5 font-mono-num">{qty}</span>
               <button
                 onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-                className="w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[11px] cursor-pointer"
+                className="w-3.5 sm:w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
               >
                 +
               </button>
@@ -863,7 +863,7 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
             <button
               disabled={!allowAddToCart || !storeOpen || product.stockStatus === 'OUT_OF_STOCK'}
               onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-              className="h-6 px-3 bg-[#dfb25e] hover:bg-[#e5bc69] disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-[#141210] text-[10px] font-black rounded-full shadow-md transition cursor-pointer flex items-center justify-center"
+              className="h-5 sm:h-6 px-2 sm:px-3 bg-[#dfb25e] hover:bg-[#e5bc69] disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-[#141210] text-[8.5px] sm:text-[10px] font-black rounded-full shadow-md transition cursor-pointer flex items-center justify-center"
             >
               {allowAddToCart ? '+ Add' : 'PAUSED'}
             </button>
@@ -872,20 +872,20 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
       </div>
 
       {/* Card Body (below image) */}
-      <div className="p-2.5 sm:p-3 flex flex-col flex-grow justify-between space-y-1 h-full">
+      <div className="p-2 sm:p-3 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full">
         <div>
-          <span className="text-[8px] font-black text-[#a8a39a] tracking-widest uppercase truncate block mb-0.5">
+          <span className="text-[7px] sm:text-[8px] font-black text-[#a8a39a] tracking-widest uppercase truncate block mb-0.5">
             {categoryText}
           </span>
-          <h4 className="font-serif font-bold text-xs text-[#f5f2eb] group-hover:text-[#e5bc69] transition-colors leading-tight line-clamp-2 min-h-[2.5rem] flex items-center" title={product.name}>
+          <h4 className="font-serif font-bold text-[10px] sm:text-xs text-[#f5f2eb] group-hover:text-[#e5bc69] transition-colors leading-tight line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] flex items-center" title={product.name}>
             {product.name}
           </h4>
         </div>
 
         {/* Weight/unit and price */}
-        <div className="pt-1">
-          <p className="text-[9px] text-[#a8a39a] font-medium truncate">
-            {product.unit} • <span className="font-black text-xs text-[#e5bc69] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[8.5px] text-slate-500 line-through font-mono-num">₹{product.mrp}</span>}
+        <div className="pt-0.5 sm:pt-1">
+          <p className="text-[8px] sm:text-[9px] text-[#a8a39a] font-medium truncate">
+            {product.unit} • <span className="font-black text-[10px] sm:text-xs text-[#e5bc69] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[7.5px] sm:text-[8.5px] text-slate-500 line-through font-mono-num">₹{product.mrp}</span>}
           </p>
         </div>
       </div>
@@ -2718,38 +2718,38 @@ function App() {
                 </button>
               </div>
 
-              <div className="flex flex-nowrap overflow-x-auto gap-2.5 sm:gap-3.5 pb-2 scroll-smooth no-scrollbar w-full">
+              <div className="flex flex-nowrap overflow-x-auto gap-2 sm:gap-3.5 pb-2 scroll-smooth no-scrollbar w-full">
                 {SHOP_CATEGORIES.map(cat => (
                   <div
                     key={cat.id}
                     onClick={() => { setSelectedCategory(cat.name); setCurrentTab('catalog'); }}
-                    className="bg-[#171717] sm:bg-[#1c1d21] p-2 sm:p-3 rounded-2xl border border-[#242424] text-center cursor-pointer hover:border-[#E5C158] transition flex flex-col items-center justify-between h-[126px] sm:h-[150px] shrink-0 w-[76px] sm:w-[132px] group"
+                    className="bg-[#171717] sm:bg-[#1c1d21] p-1.5 sm:p-3 rounded-2xl border border-[#242424] text-center cursor-pointer hover:border-[#E5C158] transition flex flex-col items-center justify-between h-[110px] sm:h-[150px] shrink-0 w-[72px] sm:w-[132px] group"
                   >
-                    <div className="w-11 h-11 sm:w-20 sm:h-20 rounded-full border border-[#E5C158] overflow-hidden bg-[#101010] flex-shrink-0 group-hover:scale-105 transition shadow-inner flex items-center justify-center p-1 relative">
+                    <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full border border-[#E5C158] overflow-hidden bg-[#101010] flex-shrink-0 group-hover:scale-105 transition shadow-inner flex items-center justify-center p-0.5 relative">
                       {cat.image ? (
                         <>
                           <img
                             src={cat.image}
                             alt={cat.name}
                             loading="lazy"
-                            className="w-full h-full object-cover rounded-full"
+                            className="w-full h-full object-contain rounded-full"
                             onError={(e) => {
                               e.target.style.display = 'none';
                               const fallback = e.target.nextElementSibling;
                               if (fallback) fallback.style.display = 'inline-flex';
                             }}
                           />
-                          <span className="material-symbols-outlined text-[#E5C158] text-xl absolute inset-0 items-center justify-center" style={{ display: 'none' }}>
+                          <span className="material-symbols-outlined text-[#E5C158] text-base sm:text-2xl absolute inset-0 items-center justify-center" style={{ display: 'none' }}>
                             {cat.id === 'cat_9' ? 'fastfood' : 'storefront'}
                           </span>
                         </>
                       ) : (
-                        <span className="material-symbols-outlined text-[#E5C158] text-xl">
+                        <span className="material-symbols-outlined text-[#E5C158] text-base sm:text-2xl">
                           {cat.id === 'cat_9' ? 'fastfood' : 'storefront'}
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] sm:text-xs font-semibold text-center leading-tight text-[#f5f2eb] group-hover:text-[#E5C158] transition line-clamp-2 mt-1.5">
+                    <span className="text-[9px] sm:text-xs font-semibold text-center leading-tight text-[#f5f2eb] group-hover:text-[#E5C158] transition line-clamp-2 mt-1">
                       {cat.name}
                     </span>
                   </div>
@@ -2771,8 +2771,8 @@ function App() {
                 onMouseLeave={() => setIsCouponHovered(false)}
                 onTouchStart={() => setIsCouponHovered(true)}
                 onTouchEnd={() => setIsCouponHovered(false)}
-                style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '12px' }}
-                className="md:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] pb-1 w-full"
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}
+                className="sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] pb-1 w-full"
               >
                 {coupons.filter(c => c.isActive !== false).map((coupon, idx) => {
                   return (
@@ -2782,22 +2782,22 @@ function App() {
                         navigator.clipboard?.writeText(coupon.code);
                         showToast(`Coupon ${coupon.code} copied!`);
                       }}
-                      className="flex-1 min-w-[200px] h-24 p-4 rounded-full bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_18px_rgba(229,188,105,0.28)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-6"
+                      className="flex-1 min-w-[140px] sm:min-w-[200px] h-12 sm:h-24 p-2 sm:p-4 rounded-full bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_10px_rgba(229,188,105,0.18)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-3 sm:px-6"
                     >
                       <div>
-                        <div className="flex items-center space-x-2">
-                          <span className="text-xs font-black px-2 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
+                        <div className="flex items-center space-x-1 sm:space-x-2">
+                          <span className="text-[9px] sm:text-xs font-black px-1.5 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
                             {coupon.code}
                           </span>
-                          <span className="text-[10px] text-[#e5bc69] font-bold">
+                          <span className="text-[7.5px] sm:text-[10px] text-[#e5bc69] font-bold">
                             TAP TO COPY
                           </span>
                         </div>
-                        <h4 className="text-sm font-black text-[#f5f2eb] mt-1">
+                        <h4 className="text-[11px] sm:text-sm font-black text-[#f5f2eb] mt-0.5 sm:mt-1">
                           {renderCouponDiscount(coupon)}
                         </h4>
                       </div>
-                      <span className="material-symbols-outlined text-[#e5bc69]">content_copy</span>
+                      <span className="material-symbols-outlined text-xs sm:text-base text-[#e5bc69]">content_copy</span>
                     </div>
                   );
                 })}
@@ -3502,7 +3502,7 @@ function App() {
 
       {/* 2. FIXED ICON-ONLY BOTTOM NAVIGATION BAR (Mobile only < 768px) */}
       <nav
-        className="fixed bottom-0 inset-x-0 z-40 bg-[#18191c] text-[#f5f2eb] border-t border-white/10 shadow-2xl h-13 px-4 flex items-center justify-between md:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 bg-[#18191c] text-[#f5f2eb] border-t border-white/10 shadow-2xl h-10 sm:h-13 px-3 sm:px-4 flex items-center justify-between md:hidden"
         aria-label="Main Navigation"
       >
         {/* Home Button */}
@@ -3512,11 +3512,11 @@ function App() {
           title="Home"
           className={`relative flex items-center justify-center transition-all duration-200 ${
             currentTab === 'home'
-              ? 'bg-[#dfb25e] text-[#141210] p-2 rounded-2xl shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-2'
+              ? 'bg-[#dfb25e] text-[#141210] p-1 sm:p-2 rounded-xl shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
           }`}
         >
-          <span className="material-symbols-outlined text-xl">home</span>
+          <span className="material-symbols-outlined text-base sm:text-xl">home</span>
         </button>
 
         {/* Catalog Button */}
@@ -3526,11 +3526,11 @@ function App() {
           title="Catalog"
           className={`relative flex items-center justify-center transition-all duration-200 ${
             currentTab === 'catalog'
-              ? 'bg-[#dfb25e] text-[#141210] p-2 rounded-2xl shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-2'
+              ? 'bg-[#dfb25e] text-[#141210] p-1 sm:p-2 rounded-xl shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
           }`}
         >
-          <span className="material-symbols-outlined text-xl">grid_view</span>
+          <span className="material-symbols-outlined text-base sm:text-xl">grid_view</span>
         </button>
 
         {/* Bag / Cart Button */}
@@ -3540,13 +3540,13 @@ function App() {
           title="Bag"
           className={`relative flex items-center justify-center transition-all duration-200 ${
             currentTab === 'cart'
-              ? 'bg-[#dfb25e] text-[#141210] p-2 rounded-2xl shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-2'
+              ? 'bg-[#dfb25e] text-[#141210] p-1 sm:p-2 rounded-xl shadow-md scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
           }`}
         >
-          <span className="material-symbols-outlined text-xl">shopping_bag</span>
+          <span className="material-symbols-outlined text-base sm:text-xl">shopping_bag</span>
           {cartItemCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-[#e5bc69] text-[#141210] text-[9px] font-extrabold font-mono-num w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#18191c] shadow-sm">
+            <span className="absolute -top-1 -right-1 bg-[#e5bc69] text-[#141210] text-[8px] sm:text-[9px] font-extrabold font-mono-num w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center border-2 border-[#18191c] shadow-sm">
               {cartItemCount}
             </span>
           )}
@@ -3559,11 +3559,11 @@ function App() {
           title="Orders"
           className={`relative flex items-center justify-center transition-all duration-200 ${
             currentTab === 'orders'
-              ? 'bg-[#dfb25e] text-[#141210] shadow-md p-2 rounded-2xl scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-2'
+              ? 'bg-[#dfb25e] text-[#141210] shadow-md p-1 sm:p-2 rounded-xl scale-105'
+              : 'text-[#a8a39a] hover:text-[#f5f2eb] p-1 sm:p-2'
           }`}
         >
-          <span className="material-symbols-outlined text-xl">receipt_long</span>
+          <span className="material-symbols-outlined text-base sm:text-xl">receipt_long</span>
         </button>
       </nav>
 
