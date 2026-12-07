@@ -38,13 +38,104 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #141210;
-  color: #f5f2eb;
+  background-color: #F8FAFC;
+  color: #111827;
   font-family: 'Instrument Sans', sans-serif;
   font-size: var(--fluid-base);
   overflow-x: hidden;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Light Mode Global Overrides */
+html.light-mode,
+body.light-mode {
+  background-color: #F8FAFC !important;
+  color: #111827 !important;
+}
+
+body.light-mode header {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+body.light-mode footer {
+  background-color: #FFFFFF !important;
+  color: #0f172a !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+body.light-mode nav[aria-label="Main Navigation"] {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+body.light-mode .product-card,
+body.light-mode .category-item,
+body.light-mode div[class*="bg-\[\#1c1d21\]"],
+body.light-mode div[class*="bg-\[\#18191c\]"] {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08) !important;
+  border: 0px solid transparent !important;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+  background-color: #F8FAFC !important;
+  color: #111827 !important;
+  border: 0px solid transparent !important;
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode h5,
+body.light-mode h6 {
+  color: #111827 !important;
+}
+
+body.light-mode span[class*="text-\[\#e5bc69\]"],
+body.light-mode span[class*="text-\[\#dfb25e\]"],
+body.light-mode button[class*="text-\[\#e5bc69\]"] {
+  color: #0C4A8E !important;
+}
+
+body.light-mode span[class*="text-\[\#a8a39a\]"],
+body.light-mode p[class*="text-\[\#a8a39a\]"],
+body.light-mode .text-\[\#a8a39a\] {
+  color: #6B7280 !important;
+}
+
+body.light-mode .product-card {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08) !important;
+  border: 0 !important;
+}
+
+body.light-mode .product-card div[class*="bg-\[\#141210\]"] {
+  background-color: #F8FAFC !important;
+}
+
+body.light-mode .product-card h4 {
+  color: #111827 !important;
+}
+
+body.light-mode .product-card h4:hover {
+  color: #0C4A8E !important;
+}
+
+body.light-mode .product-card span[class*="text-\[\#e5bc69\]"] {
+  color: #0C4A8E !important;
+}
+
+body.light-mode .product-card span[class*="text-\[\#a8a39a\]"] {
+  color: #6B7280 !important;
 }
 
 html.catalog-active,
@@ -116,10 +207,11 @@ body.catalog-active {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  background-color: #1c1d21;
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #E2E8F0 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 @media (min-width: 640px) {
@@ -129,8 +221,53 @@ body.catalog-active {
 }
 
 .product-card:hover {
-  border-color: rgba(223, 178, 94, 0.4);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 20px -4px rgba(4, 120, 87, 0.12);
+}
+
+/* Enforce Strict 16:9 Responsive Aspect Ratio across Product & Banner Images */
+.product-card img,
+.product-grid img {
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  width: 100% !important;
+}
+
+/* Mobile Product Image Height <= 50% of Laptop Image Height */
+@media (max-width: 639px) {
+  .product-card img,
+  .product-grid img {
+    max-height: 80px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: contain !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-card img,
+  .product-grid img {
+    max-height: 160px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: contain !important;
+  }
+}
+
+/* Remove borders across website elements while keeping floating ad untouched */
+:not(#floating-ad-container):not(#floating-ad-container *) {
+  border-color: transparent !important;
+}
+
+/* Force border-style none on cards, pills, search inputs, containers */
+.product-card,
+.category-item,
+[class*="coupon"],
+header,
+nav,
+form,
+section {
+  border-style: none !important;
+  border-width: 0px !important;
 }
 
 @keyframes meshGlow {

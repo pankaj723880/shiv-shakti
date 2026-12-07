@@ -10,6 +10,46 @@ const STORE_LOCATION_DEFAULT = "Shiv Shakti Flour Mill and Masala Centre, Main M
 const INITIAL_PRODUCTS = [];
 const INITIAL_COUPONS = [];
 
+const INITIAL_CMS_BRANDS = [
+  // Top Selling Brands
+  { id: "brand_1", section: "top_selling", name: "Aashirvaad", logoUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/e/e0/Aashirvaad_logo.png/320px-Aashirvaad_logo.png", bgTint: "#fef2f2", order: 1, active: true },
+  { id: "brand_2", section: "top_selling", name: "MDH Masala", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/MDH_Logo.svg/320px-MDH_Logo.svg.png", bgTint: "#fff7ed", order: 2, active: true },
+  { id: "brand_3", section: "top_selling", name: "Fortune", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Fortune_Foods_Logo.png/320px-Fortune_Foods_Logo.png", bgTint: "#f0fdf4", order: 3, active: true },
+  { id: "brand_4", section: "top_selling", name: "Catch Spices", logoUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/b/b3/Catch_Spices_logo.png/320px-Catch_Spices_logo.png", bgTint: "#f0f9ff", order: 4, active: true },
+
+  // BRANDS You Love
+  { id: "brand_5", section: "brands_you_love", name: "Tata Sampann", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/320px-Tata_logo.svg.png", bgTint: "#fef2f2", order: 1, active: true },
+  { id: "brand_6", section: "brands_you_love", name: "Everest", logoUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c5/Everest_Spices_Logo.png/320px-Everest_Spices_Logo.png", bgTint: "#fff7ed", order: 2, active: true },
+  { id: "brand_7", section: "brands_you_love", name: "Saffola", logoUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/2/23/Saffola_logo.png/320px-Saffola_logo.png", bgTint: "#f0fdf4", order: 3, active: true },
+  { id: "brand_8", section: "brands_you_love", name: "Dabur Honey", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Dabur_Logo.svg/320px-Dabur_Logo.svg.png", bgTint: "#fefce8", order: 4, active: true },
+
+  // Popular Brands
+  { id: "brand_9", section: "popular_brands", name: "Rajdhani", logoUrl: "https://img.icons8.com/color/96/wheat.png", bgTint: "#fef2f2", order: 1, active: true },
+  { id: "brand_10", section: "popular_brands", name: "Ramdev Masala", logoUrl: "https://img.icons8.com/color/96/chili-pepper.png", bgTint: "#fff7ed", order: 2, active: true },
+  { id: "brand_11", section: "popular_brands", name: "Patanjali", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Patanjali_Ayurved_Logo.png/320px-Patanjali_Ayurved_Logo.png", bgTint: "#f0fdf4", order: 3, active: true },
+  { id: "brand_12", section: "popular_brands", name: "Mother Dairy", logoUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/Mother_Dairy_logo.png/320px-Mother_Dairy_logo.png", bgTint: "#f0f9ff", order: 4, active: true }
+];
+
+const INITIAL_CMS_CATEGORIES = [
+  // Shop by Category
+  { id: "cat_cms_1", sectionType: "shop_by_category", title: "Flour Mill & Chakki", imageUrl: "https://img.icons8.com/color/96/wheat.png", order: 1, active: true },
+  { id: "cat_cms_2", sectionType: "shop_by_category", title: "Spices & Masalas", imageUrl: "https://img.icons8.com/color/96/chili-pepper.png", order: 2, active: true },
+  { id: "cat_cms_3", sectionType: "shop_by_category", title: "Pulses, Dals & Rice", imageUrl: "https://img.icons8.com/color/96/rice-bowl.png", order: 3, active: true },
+  { id: "cat_cms_4", sectionType: "shop_by_category", title: "Edible Oils & Ghee", imageUrl: "https://img.icons8.com/color/96/olive-oil.png", order: 4, active: true },
+  { id: "cat_cms_5", sectionType: "shop_by_category", title: "Dry Fruits & Nuts", imageUrl: "https://img.icons8.com/color/96/almond.png", order: 5, active: true },
+  { id: "cat_cms_6", sectionType: "shop_by_category", title: "Sugar, Jaggery & Salt", imageUrl: "https://img.icons8.com/color/96/sugar-cube.png", order: 6, active: true },
+
+  // Shop by Store
+  { id: "store_cms_1", sectionType: "shop_by_store", title: "Fresh Mill Store", imageUrl: "https://img.icons8.com/color/96/wheat.png", order: 1, active: true },
+  { id: "store_cms_2", sectionType: "shop_by_store", title: "Whole Spice Counter", imageUrl: "https://img.icons8.com/color/96/chili-pepper.png", order: 2, active: true },
+  { id: "store_cms_3", sectionType: "shop_by_store", title: "Organic Grain Mart", imageUrl: "https://img.icons8.com/color/96/rice-bowl.png", order: 3, active: true },
+
+  // Subcategory Groups
+  { id: "sub_cms_1", sectionType: "subcategory_group", groupTitle: "Essential Flour & Grains", title: "Chakki Fresh Atta", imageUrl: "https://img.icons8.com/color/96/wheat.png", order: 1, active: true },
+  { id: "sub_cms_2", sectionType: "subcategory_group", groupTitle: "Essential Flour & Grains", title: "Multigrain Atta", imageUrl: "https://img.icons8.com/color/96/wheat.png", order: 2, active: true },
+  { id: "sub_cms_3", sectionType: "subcategory_group", groupTitle: "Essential Flour & Grains", title: "Basmati Rice", imageUrl: "https://img.icons8.com/color/96/rice-bowl.png", order: 3, active: true }
+];
+
 const renderCouponDiscount = (coupon) => {
   const val = Number(coupon.discountValue || coupon.discountPercent || coupon.discountAmount || 0);
   if (val <= 0) return "Special Offer";
@@ -233,6 +273,35 @@ const sanitizeCartItems = (cartState, productsList) => {
   return { cartMap, sanitizedItems };
 };
 
+function BrandLogo({ brand, logoUrl, name, className = "", imgClassName = "" }) {
+  const [imgError, setImgError] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+
+  const url = logoUrl || brand?.logoUrl;
+  const brandName = name || brand?.name || "Brand";
+
+  if (imgError || !url) {
+    const initials = brandName.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    return (
+      <div className={`flex items-center justify-center bg-[#e5bc69] text-[#141210] font-black font-serif rounded-md px-2 py-0.5 shadow-2xs border-0 ${className}`}>
+        <span className="text-[10px] sm:text-xs tracking-wider">{initials}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`flex items-center justify-center w-full h-full ${className}`}>
+      <img
+        src={url}
+        alt={brandName}
+        className={`w-full h-full object-contain border-0 transition-opacity duration-300 ${imgLoaded ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
+        onLoad={() => setImgLoaded(true)}
+        onError={() => setImgError(true)}
+      />
+    </div>
+  );
+}
+
 // Persist Cart to Firestore Collections (shiv_shakti_carts, carts, and users/{uid})
 const saveCartToFirestore = async (cartState, userId, productsList) => {
   if (!userId) return;
@@ -276,9 +345,9 @@ function ProductImage({ src, alt, className = "" }) {
 
   if (imgError || !resolvedSrc) {
     return (
-      <div className={`flex flex-col items-center justify-center bg-[#1c1d21] border border-[#dfb25e]/30 text-[#e5bc69] ${className}`}>
-        <span className="material-symbols-outlined text-2xl text-[#e5bc69] mb-0.5">grain</span>
-        <span className="text-[8px] font-bold uppercase tracking-wider text-[#f5f2eb] text-center px-1">Shiv Shakti</span>
+      <div className={`flex flex-col items-center justify-center bg-[#ECFDF5] text-[#047857] ${className}`}>
+        <span className="material-symbols-outlined text-2xl text-[#047857] mb-0.5">grain</span>
+        <span className="text-[8px] font-bold uppercase tracking-wider text-slate-700 text-center px-1">Shiv Shakti</span>
       </div>
     );
   }
@@ -801,7 +870,7 @@ const formatOrderDateTime = (order) => {
 };
 
 // Global Reusable Product Card Component (~40% Shrunk Fonts for Ultra Clean Grid)
-function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wishlist = new Set(), toggleWishlist, allowAddToCart = true, className = "" }) {
+function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wishlist = new Set(), toggleWishlist, allowAddToCart = true, className = "", isDarkMode = false }) {
   const pid = product.id || product.productId || product.name;
   const qty = cart[pid] || 0;
   const isWishlisted = wishlist instanceof Set ? wishlist.has(pid) : Array.isArray(wishlist) ? wishlist.includes(pid) : false;
@@ -813,11 +882,11 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
   const discountPct = product.percentOff > 0 ? product.percentOff : (product.mrp && displayPrice && product.mrp > displayPrice ? Math.round(((product.mrp - displayPrice) / product.mrp) * 100) : 0);
 
   return (
-    <div className={`bg-[#1c1d21] text-[#f5f2eb] rounded-xl sm:rounded-2xl shadow-lg border border-white/10 hover:border-[#dfb25e]/40 overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
+    <div className={`bg-white text-[#0F172A] border border-emerald-100 hover:border-[#047857]/40 rounded-xl sm:rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
       {/* Image Wrapper (position: relative) */}
-      <div className="relative h-18 sm:h-32 max-h-[78px] sm:max-h-[130px] bg-[#141210] overflow-hidden w-full flex-shrink-0 p-1.5 sm:p-2">
+      <div className="relative aspect-video w-full max-h-[85px] sm:max-h-[145px] lg:max-h-[175px] mx-auto bg-[#F8FAFC] overflow-hidden flex-shrink-0 p-1.5 sm:p-2 flex items-center justify-center">
         {discountPct > 0 && (
-          <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-[#e5bc69] text-[#141210] text-[7.5px] sm:text-[10px] font-black px-1.5 py-0.2 rounded-full z-10 shadow-md">
+          <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-[#047857] text-white text-[7.5px] sm:text-[10px] font-black px-2 py-0.5 rounded-full z-10 shadow-sm">
             {discountPct}% OFF
           </div>
         )}
@@ -828,7 +897,7 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
               e.stopPropagation();
               toggleWishlist(pid);
             }}
-            className="absolute top-1 right-1 sm:top-2 sm:right-2 w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-[#1c1d21]/80 border border-white/10 shadow flex items-center justify-center z-10 text-[#a8a39a] hover:text-[#e5bc69] transition cursor-pointer"
+            className={`absolute top-1 right-1 sm:top-2 sm:right-2 w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-white/90 border border-slate-200 ${isWishlisted ? 'text-rose-500' : 'text-slate-400 hover:text-[#047857]'} shadow flex items-center justify-center z-10 transition cursor-pointer`}
             title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
           >
             <span className="material-symbols-outlined text-[10px] sm:text-sm">
@@ -839,22 +908,22 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
         <ProductImage
           src={resolveProductImageUrl(product)}
           alt={product.name}
-          className="w-full h-full object-cover rounded-lg sm:rounded-xl opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
+          className="w-full h-full object-contain rounded-lg sm:rounded-xl opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
         />
-        {/* Gold + Add button & stepper overlaid on bottom-right corner */}
+        {/* Deep Emerald + Add button & stepper overlaid on bottom-right corner */}
         <div className="absolute bottom-[3px] right-[3px] sm:bottom-[8px] sm:right-[8px] z-10">
           {qty > 0 ? (
-            <div className="flex items-center justify-between bg-[#dfb25e] border border-[#e5bc69] rounded-md sm:rounded-lg overflow-hidden shadow-sm h-5 px-1.5 space-x-0.5 sm:h-8 sm:px-3 sm:text-xs sm:space-x-1">
+            <div className="flex items-center justify-between bg-[#047857] border border-[#047857] text-white rounded-md sm:rounded-lg overflow-hidden shadow-sm h-5 px-1.5 space-x-0.5 sm:h-8 sm:px-2.5 sm:text-xs sm:space-x-1">
               <button
                 onClick={(e) => { e.stopPropagation(); removeFromCart(product); }}
-                className="w-3.5 sm:w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
+                className="w-3.5 sm:w-4 flex items-center justify-center text-[#FBBF24] hover:bg-[#065f46] transition font-black text-[10px] sm:text-[12px] cursor-pointer"
               >
                 -
               </button>
-              <span className="text-[9px] sm:text-xs font-black text-[#141210] px-0.5 font-mono-num">{qty}</span>
+              <span className="text-[9px] sm:text-xs font-black text-white px-0.5 font-mono-num">{qty}</span>
               <button
                 onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-                className="w-3.5 sm:w-4 flex items-center justify-center text-[#141210] hover:bg-[#e5bc69] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
+                className="w-3.5 sm:w-4 flex items-center justify-center text-[#FBBF24] hover:bg-[#065f46] transition font-black text-[10px] sm:text-[12px] cursor-pointer"
               >
                 +
               </button>
@@ -863,7 +932,7 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
             <button
               disabled={!allowAddToCart || !storeOpen || product.stockStatus === 'OUT_OF_STOCK'}
               onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-              className="h-5 px-2 bg-[#dfb25e] hover:bg-[#e5bc69] disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-[#141210] text-[9px] sm:h-8 sm:px-3 sm:text-xs font-black rounded-full shadow-md transition cursor-pointer flex items-center justify-center"
+              className="h-5 px-2 bg-[#047857] hover:bg-[#065f46] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-[#FBBF24] text-[9px] sm:h-8 sm:px-3 sm:text-xs font-black rounded-full shadow-sm transition cursor-pointer flex items-center justify-center"
             >
               {allowAddToCart ? '+ Add' : 'PAUSED'}
             </button>
@@ -872,20 +941,20 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
       </div>
 
       {/* Card Body (below image) */}
-      <div className="p-2 sm:p-3.5 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full">
+      <div className="p-2 sm:p-3.5 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full bg-white">
         <div>
-          <span className="text-[7.5px] sm:text-[10px] font-black text-[#a8a39a] tracking-widest uppercase truncate block mb-0.5">
+          <span className="text-[7.5px] sm:text-[10px] font-black text-slate-500 tracking-widest uppercase truncate block mb-0.5">
             {categoryText}
           </span>
-          <h4 className="font-serif font-bold text-[10px] sm:text-sm text-[#f5f2eb] group-hover:text-[#e5bc69] transition-colors leading-tight line-clamp-2 min-h-[1.75rem] sm:min-h-[2.5rem] flex items-center" title={product.name}>
+          <h4 className="font-serif font-bold text-[10px] sm:text-sm text-[#0F172A] group-hover:text-[#047857] transition-colors leading-tight line-clamp-2 min-h-[1.75rem] sm:min-h-[2.5rem] flex items-center" title={product.name}>
             {product.name}
           </h4>
         </div>
 
         {/* Weight/unit and price */}
         <div className="pt-0.5 sm:pt-1">
-          <p className="text-[9px] sm:text-xs text-[#a8a39a] font-medium truncate">
-            {product.unit} • <span className="font-black text-[10px] sm:text-sm text-[#e5bc69] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[8px] sm:text-xs text-slate-500 line-through font-mono-num">₹{product.mrp}</span>}
+          <p className="text-[9px] sm:text-xs text-slate-600 font-medium truncate">
+            {product.unit} • <span className="font-black text-[10px] sm:text-sm text-[#047857] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[8px] sm:text-xs text-slate-400 line-through font-mono-num ml-0.5">₹{product.mrp}</span>}
           </p>
         </div>
       </div>
@@ -911,82 +980,71 @@ const matchesCategory = (productCategory, selectedCategory) => {
   return pNorm === sNorm || pNorm.includes(sNorm) || sNorm.includes(pNorm);
 };
 
-const getCategorySvgIcon = (name) => {
+const getCategoryFallbackImage = (name) => {
   const norm = (name || "").toLowerCase();
-  if (norm.includes("flour") || norm.includes("chakki") || norm.includes("atta")) {
-    return (
-      <svg className="w-9 h-9 text-[#e5bc69]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v18m0-18C9 5 5 8 5 12c0 4 4 8 7 9m0-21c3 2 7 5 7 9 0 4-4 8-7 9M5 12h14" />
-      </svg>
-    );
+  if (norm.includes("flour") || norm.includes("chakki") || norm.includes("atta") || norm.includes("grain") || norm.includes("wheat")) {
+    return "https://img.icons8.com/color/96/wheat.png";
   }
-  if (norm.includes("grocery") || norm.includes("kitchen")) {
-    return (
-      <svg className="w-9 h-9 text-[#e5bc69]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
-      </svg>
-    );
+  if (norm.includes("spice") || norm.includes("masala") || norm.includes("chili")) {
+    return "https://img.icons8.com/color/96/chili-pepper.png";
   }
-  if (norm.includes("spice") || norm.includes("masala")) {
-    return (
-      <svg className="w-9 h-9 text-[#ef4444]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-      </svg>
-    );
+  if (norm.includes("oil") || norm.includes("ghee") || norm.includes("olive")) {
+    return "https://img.icons8.com/color/96/olive-oil.png";
   }
   if (norm.includes("pulse") || norm.includes("dal") || norm.includes("rice")) {
-    return (
-      <svg className="w-9 h-9 text-[#f59e0b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-      </svg>
-    );
+    return "https://img.icons8.com/color/96/rice-bowl.png";
   }
-  if (norm.includes("oil") || norm.includes("ghee")) {
-    return (
-      <svg className="w-9 h-9 text-[#e5bc69]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L5.595 15.12a2 2 0 00-1.022.547l-1.172 1.171a2 2 0 00-.586 1.414V19a2 2 0 002 2h14a2 2 0 002-2v-.879a2 2 0 00-.586-1.414l-1.172-1.171zM12 3v8" />
-      </svg>
-    );
+  if (norm.includes("breakfast") || norm.includes("cereal")) {
+    return "https://img.icons8.com/color/96/cereal.png";
   }
-  if (norm.includes("dry fruit") || norm.includes("nut")) {
-    return (
-      <svg className="w-9 h-9 text-[#d97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 14a5 5 0 110-10 5 5 0 010 10z" />
-      </svg>
-    );
+  if (norm.includes("pooja") || norm.includes("diya")) {
+    return "https://img.icons8.com/color/96/diya.png";
   }
-  if (norm.includes("sugar") || norm.includes("jaggery") || norm.includes("salt")) {
-    return (
-      <svg className="w-9 h-9 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 12H4M12 4v16" />
-      </svg>
-    );
+  if (norm.includes("chutney") || norm.includes("pickle") || norm.includes("sauce")) {
+    return "https://img.icons8.com/color/96/sauce.png";
   }
-  if (norm.includes("tea") || norm.includes("coffee") || norm.includes("beverage")) {
-    return (
-      <svg className="w-9 h-9 text-[#f97316]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3" />
-      </svg>
-    );
+  if (norm.includes("honey")) {
+    return "https://img.icons8.com/color/96/honey.png";
   }
-  if (norm.includes("snack") || norm.includes("namkeen")) {
-    return (
-      <svg className="w-9 h-9 text-[#facc15]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 14a4 4 0 110-8 4 4 0 010 8z" />
-      </svg>
-    );
+  if (norm.includes("ready") || norm.includes("cook") || norm.includes("instant")) {
+    return "https://img.icons8.com/color/96/soup-plate.png";
   }
-  if (norm.includes("personal") || norm.includes("household") || norm.includes("care")) {
-    return (
-      <svg className="w-9 h-9 text-[#34d399]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    );
+  if (norm.includes("dry fruit") || norm.includes("nut") || norm.includes("almond")) {
+    return "https://img.icons8.com/color/96/almond.png";
   }
+  if (norm.includes("baking") || norm.includes("biscuit") || norm.includes("bakery")) {
+    return "https://img.icons8.com/color/96/flour.png";
+  }
+  if (norm.includes("herb") || norm.includes("tea") || norm.includes("coffee") || norm.includes("beverage")) {
+    return "https://img.icons8.com/color/96/tea-cup.png";
+  }
+  if (norm.includes("salt") || norm.includes("sugar") || norm.includes("jaggery")) {
+    return "https://img.icons8.com/color/96/sugar-cube.png";
+  }
+  if (norm.includes("dairy") || norm.includes("milk") || norm.includes("cheese")) {
+    return "https://img.icons8.com/color/96/milk-bottle.png";
+  }
+  if (norm.includes("snack") || norm.includes("namkeen") || norm.includes("popcorn")) {
+    return "https://img.icons8.com/color/96/popcorn.png";
+  }
+  if (norm.includes("personal") || norm.includes("household") || norm.includes("care") || norm.includes("soap")) {
+    return "https://img.icons8.com/color/96/soap.png";
+  }
+  return "https://img.icons8.com/color/96/wheat.png";
+};
+
+const getCategorySvgIcon = (name) => {
+  const imageUrl = getCategoryFallbackImage(name);
   return (
-    <svg className="w-9 h-9 text-[#e5bc69]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-    </svg>
+    <img
+      src={imageUrl}
+      alt={name || "Category"}
+      className="w-full h-full object-contain p-1 border-0"
+      onError={(e) => {
+        e.target.onerror = null;
+        e.target.src = "https://img.icons8.com/color/96/wheat.png";
+      }}
+    />
   );
 };
 
@@ -1043,7 +1101,56 @@ const SHOP_CATEGORIES = [
   }
 ];
 
+const HERO_BACKGROUND_SLIDES = [
+  { id: "hero_1", title: "Chakki Fresh Atta", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1200" },
+  { id: "hero_2", title: "Whole Spices & Garam Masala", image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1200" },
+  { id: "hero_3", title: "Turmeric & Red Chili", image: "https://images.unsplash.com/photo-1532336414038-cf19250c5756?w=1200" },
+  { id: "hero_4", title: "Basmati Rice & Grains", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200" },
+  { id: "hero_5", title: "Toor Dal & Pulses", image: "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=1200" },
+  { id: "hero_6", title: "Cold-Pressed Mustard Oil", image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1200" },
+  { id: "hero_7", title: "Almonds & Dry Fruits", image: "https://images.unsplash.com/photo-1596591606975-99ee9eff2c4e?w=1200" },
+  { id: "hero_8", title: "Organic Honey", image: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=1200" },
+  { id: "hero_9", title: "Sugar & Salt", image: "https://images.unsplash.com/photo-1581636611593-5509930f36f4?w=1200" },
+  { id: "hero_10", title: "Besan & Sattu", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200" }
+];
+
+const DEFAULT_BANNERS = [
+  {
+    id: "def_hero_1",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1200",
+    title: "Freshly Milled Flours & Spices",
+    actionType: "app_section",
+    actionTarget: "catalog",
+    order: 0,
+    active: true
+  },
+  {
+    id: "def_car_1",
+    slot: "carousel",
+    imageUrl: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800",
+    title: "Pure Whole Spices & Authentic Masalas",
+    actionType: "category",
+    actionTarget: "Spices & Masalas",
+    order: 0,
+    active: true
+  },
+  {
+    id: "def_car_2",
+    slot: "carousel",
+    imageUrl: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800",
+    title: "Chakki Fresh Atta & Whole Grains",
+    actionType: "category",
+    actionTarget: "Flour Mill & Chakki",
+    order: 1,
+    active: true
+  }
+];
+
 function App() {
+  // Permanent Light Mode
+  const isDarkMode = false;
+
   // Primary State Initialization
   const [profileName, setProfileName] = useState("");
   const [profilePhone, setProfilePhone] = useState("");
@@ -1055,6 +1162,15 @@ function App() {
   const [expressPickupItemIds, setExpressPickupItemIds] = useState([]);
   const [homeSections, setHomeSections] = useState([]);
   const [offerBanners, setOfferBanners] = useState([]);
+  const [bannersList, setBannersList] = useState([]);
+  const [carouselSlideIndex, setCarouselSlideIndex] = useState(0);
+  const [bannerEditingId, setBannerEditingId] = useState(null);
+  const [bannerTitleInput, setBannerTitleInput] = useState("");
+  const [bannerImageInput, setBannerImageInput] = useState("");
+  const [bannerSlotInput, setBannerSlotInput] = useState("top_hero");
+  const [bannerTypeInput, setBannerTypeInput] = useState("app_section");
+  const [bannerTargetInput, setBannerTargetInput] = useState("catalog");
+  const [bannerActiveInput, setBannerActiveInput] = useState(true);
   const [storeOpen, setStoreOpen] = useState(true);
   const [allowAddToCart, setAllowAddToCart] = useState(true);
   const [shopLocation, setShopLocation] = useState(STORE_LOCATION_DEFAULT);
@@ -1072,6 +1188,107 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
+  const [heroTouchStartX, setHeroTouchStartX] = useState(0);
+  const [heroTouchDeltaX, setHeroTouchDeltaX] = useState(0);
+  const [isHeroSwiping, setIsHeroSwiping] = useState(false);
+
+  const handleHeroTouchStart = (e) => {
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    setHeroTouchStartX(clientX);
+    setHeroTouchDeltaX(0);
+    setIsHeroSwiping(true);
+  };
+
+  const handleHeroTouchMove = (e) => {
+    if (!isHeroSwiping) return;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    setHeroTouchDeltaX(clientX - heroTouchStartX);
+  };
+
+  const handleHeroTouchEnd = () => {
+    if (!isHeroSwiping) return;
+    setIsHeroSwiping(false);
+    if (heroTouchDeltaX < -40) {
+      setHeroSlideIndex(prev => (prev + 1) % HERO_BACKGROUND_SLIDES.length);
+    } else if (heroTouchDeltaX > 40) {
+      setHeroSlideIndex(prev => (prev - 1 + HERO_BACKGROUND_SLIDES.length) % HERO_BACKGROUND_SLIDES.length);
+    }
+    setHeroTouchDeltaX(0);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlideIndex(prev => (prev + 1) % HERO_BACKGROUND_SLIDES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const [addressesList, setAddressesList] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shiv_shakti_addresses');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (_e) {}
+    return [
+      {
+        id: 'addr_1',
+        title: 'Pankaj Kumar',
+        tag: 'DEFAULT',
+        type: 'home',
+        address: 'Shiv Shakti Flour Mill, Main Road, Fazilnagar, Kushinagar, Uttar Pradesh - 274401',
+        phone: '7986543210',
+        isDefault: true
+      },
+      {
+        id: 'addr_2',
+        title: 'Pankaj Kumar (Shop)',
+        tag: 'SHOP',
+        type: 'storefront',
+        address: 'Shop No. 5, Near Bus Stand, Fazilnagar, Kushinagar, Uttar Pradesh - 274401',
+        phone: '7986543210',
+        isDefault: false
+      },
+      {
+        id: 'addr_3',
+        title: 'Pankaj Kumar (Warehouse)',
+        tag: 'WAREHOUSE',
+        type: 'warehouse',
+        address: 'Backside Old Grain Market, Fazilnagar, Kushinagar, Uttar Pradesh - 274401',
+        phone: '7986543210',
+        isDefault: false
+      }
+    ];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('shiv_shakti_addresses', JSON.stringify(addressesList));
+    } catch (_e) {}
+  }, [addressesList]);
+
+  const handleDeleteAddress = (id) => {
+    setAddressesList(prev => {
+      const updated = prev.filter(a => a.id !== id);
+      if (updated.length > 0 && !updated.some(a => a.isDefault)) {
+        updated[0].isDefault = true;
+        updated[0].tag = 'DEFAULT';
+      }
+      return updated;
+    });
+    showToast("Address deleted successfully.");
+  };
+
+  const handleSetDefaultAddress = (id) => {
+    setAddressesList(prev => prev.map(a => ({
+      ...a,
+      isDefault: a.id === id,
+      tag: a.id === id ? 'DEFAULT' : (a.tag === 'DEFAULT' ? 'HOME' : a.tag)
+    })));
+    showToast("Default address updated!");
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -1298,6 +1515,7 @@ function App() {
   const [pendingCheckoutAction, setPendingCheckoutAction] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [notificationModalOpen, setNotificationModalOpen] = useState(false);
   const [wishlist, setWishlist] = useState(new Set());
   const [wishlistModalOpen, setWishlistModalOpen] = useState(false);
   const [scannedVerifyId, setScannedVerifyId] = useState(null);
@@ -1327,17 +1545,84 @@ function App() {
 
   useEffect(() => {
     if (!db) return;
-    const unsubscribe = onSnapshot(collection(db, "users"), (snapshot) => {
-      const users = [];
-      snapshot.forEach((doc) => {
-        users.push({ id: doc.id, ...doc.data() });
+    let usersFromDb = [];
+    let ssUsersFromDb = [];
+
+    const updateCombinedUsers = () => {
+      const userMap = new Map();
+
+      const processDoc = (u) => {
+        const id = u.userId || u.id || u.uid;
+        const email = (u.email || "").trim();
+        const phone = (u.phone || u.mobile || "").trim();
+        const name = (u.name || u.displayName || "").trim();
+        const key = email ? email.toLowerCase() : (id || name);
+
+        if (email.toLowerCase().includes("admin") || (id && id.toLowerCase().includes("admin"))) return;
+
+        userMap.set(key, {
+          id: id || key,
+          name: name || (email ? email.split("@")[0] : `Customer (${phone})`),
+          email: email,
+          phone: phone,
+          authProvider: u.authProvider || "Google",
+          role: u.role || "customer",
+          isProfileEdited: Boolean(u.isProfileEdited),
+          previousName: u.previousName || ""
+        });
+      };
+
+      usersFromDb.forEach(processDoc);
+      ssUsersFromDb.forEach(processDoc);
+
+      if (Array.isArray(orders)) {
+        orders.forEach(o => {
+          const email = (o.userEmail || "").trim();
+          const phone = (o.userPhone || o.phone || "").trim();
+          const name = (o.userName || o.name || "").trim();
+          const uid = (o.userId || "").trim();
+          const key = email ? email.toLowerCase() : (uid || o.id || o.orderId);
+
+          if (email.toLowerCase().includes("admin") || uid.toLowerCase().includes("admin")) return;
+
+          if (!userMap.has(key) && (email || phone || name)) {
+            userMap.set(key, {
+              id: uid || `cust_${key}`,
+              name: name || (email ? email.split("@")[0] : `Customer (${phone})`),
+              email: email,
+              phone: phone,
+              authProvider: "Order Profile",
+              role: "customer"
+            });
+          }
+        });
+      }
+
+      const realUsers = Array.from(userMap.values()).filter(u => {
+        const notAdmin = !u.email.toLowerCase().includes("admin") && !u.id.toLowerCase().includes("admin");
+        const notSyntheticGuest = !(u.id.startsWith("guest") || u.email.startsWith("guest@")) || (Array.isArray(orders) && orders.some(o => (o.userId && o.userId === u.id) || (o.userEmail && o.userEmail.toLowerCase() === u.email.toLowerCase())));
+        const hasInfo = Boolean(u.name || u.email || u.phone);
+        return notAdmin && notSyntheticGuest && hasInfo;
       });
-      setRegisteredUsers(users);
-    }, (err) => {
-      console.error("Error listening to users collection:", err);
-    });
-    return () => unsubscribe();
-  }, [db]);
+
+      setRegisteredUsers(realUsers);
+    };
+
+    const unsubUsers = onSnapshot(collection(db, "users"), (snapshot) => {
+      usersFromDb = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      updateCombinedUsers();
+    }, (err) => console.error("Error listening to users collection:", err));
+
+    const unsubSSUsers = onSnapshot(collection(db, "shiv_shakti_users"), (snapshot) => {
+      ssUsersFromDb = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      updateCombinedUsers();
+    }, (err) => console.error("Error listening to shiv_shakti_users collection:", err));
+
+    return () => {
+      unsubUsers();
+      unsubSSUsers();
+    };
+  }, [db, orders]);
 
   useEffect(() => {
     try {
@@ -1608,6 +1893,25 @@ function App() {
       }
     }, (err) => console.log("Floating ad snapshot error:", err));
 
+    const unsubBannersCollection = onSnapshot(collection(db, "banners"), (snapshot) => {
+      const list = [];
+      snapshot.forEach(docSnap => {
+        const data = docSnap.data();
+        list.push({
+          id: docSnap.id,
+          slot: data.slot || "top_hero",
+          imageUrl: data.imageUrl || "",
+          title: data.title || "",
+          actionType: data.actionType || "app_section",
+          actionTarget: data.actionTarget || "catalog",
+          order: Number(data.order || 0),
+          active: data.active !== false
+        });
+      });
+      list.sort((a, b) => a.order - b.order);
+      setBannersList(list.length > 0 ? list : DEFAULT_BANNERS);
+    }, (err) => console.log("Banners collection notice:", err));
+
     const unsubBanners = onSnapshot(doc(db, "shiv_shakti_config", "banners"), (d) => {
       if (d.exists()) {
         const data = d.data();
@@ -1700,6 +2004,9 @@ function App() {
 
     return () => {
       unsubProducts();
+      unsubFloatingAd();
+      unsubBannersCollection();
+      unsubBanners();
       unsubConfigMain();
       unsubHomeSections();
       unsubConfigSettings();
@@ -1721,6 +2028,38 @@ function App() {
       return tsB - tsA;
     });
   }, [orders, user]);
+
+  const [orderSearchQuery, setOrderSearchQuery] = useState("");
+  const filteredUserOrders = useMemo(() => {
+    if (!orderSearchQuery.trim()) return userOrders;
+    const q = orderSearchQuery.trim().toLowerCase();
+    return userOrders.filter(o => {
+      const id = String(o.orderId || o.id || "").toLowerCase();
+      const status = String(o.status || "").toLowerCase();
+      return id.includes(q) || status.includes(q);
+    });
+  }, [userOrders, orderSearchQuery]);
+
+  const handleReorder = (order) => {
+    const itemsList = getOrderItemsList(order);
+    if (!itemsList || itemsList.length === 0) {
+      showToast("No items found to reorder.");
+      return;
+    }
+    itemsList.forEach(item => {
+      const prod = products.find(p => p.id === item.id || p.name === item.name) || {
+        id: item.id || item.name,
+        name: item.name,
+        storePrice: item.price || 100,
+        unit: item.unit || "1 pc"
+      };
+      for (let i = 0; i < (item.qty || 1); i++) {
+        addToCart(prod);
+      }
+    });
+    showToast("Order items added to your bag!");
+    setCurrentTab('cart');
+  };
 
   const [isCartHydrated, setIsCartHydrated] = useState(false);
 
@@ -2149,13 +2488,25 @@ function App() {
   const handleGoogleSignIn = async () => {
     if (isGoogleLoadingRef.current) return; // Synchronous ref guard against overlapping requests
 
+    const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    if (!googleClientId) {
+      console.warn("[Google Auth Notice] VITE_GOOGLE_CLIENT_ID is not explicitly defined. Using Firebase Auth provider default.");
+    }
+
     isGoogleLoadingRef.current = true;
     setIsGoogleLoading(true);
     setAuthError("");
 
     try {
+      if (!auth) {
+        throw new Error("Firebase Auth is not initialized. Please check your Firebase configuration.");
+      }
+
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
+      if (googleClientId) {
+        provider.setCustomParameters({ client_id: googleClientId });
+      }
 
       let res = null;
       try {
@@ -2215,7 +2566,7 @@ function App() {
         err.code !== 'auth/popup-closed-by-user' &&
         err.code !== 'auth/cancelled-popup-request'
       ) {
-        console.warn("Google Sign-In notice:", err);
+        console.error("Google Sign-In error details [Code:", err.code, "Message:", err.message, "]:", err);
         if (err.code === 'auth/unauthorized-domain') {
           setAuthError("This domain is not authorized in Firebase Console. Please add localhost in Authorized Domains.");
         } else {
@@ -2225,6 +2576,33 @@ function App() {
     } finally {
       isGoogleLoadingRef.current = false;
       setIsGoogleLoading(false);
+    }
+  };
+
+  const seedDefaultStoreSectionsToFirestore = async () => {
+    try {
+      if (!db) {
+        showToast("Firestore db instance not available");
+        return;
+      }
+      for (const b of INITIAL_CMS_BANNERS) {
+        await setDoc(doc(db, "home_banners", b.id), b, { merge: true });
+        await setDoc(doc(db, "banners", b.id), b, { merge: true });
+      }
+      for (const brand of INITIAL_CMS_BRANDS) {
+        await setDoc(doc(db, "home_brands", brand.id), brand, { merge: true });
+      }
+      for (const cat of INITIAL_CMS_CATEGORIES) {
+        await setDoc(doc(db, "home_categories", cat.id), cat, { merge: true });
+      }
+      for (const p of INITIAL_PRODUCTS) {
+        await setDoc(doc(db, "shiv_shakti_products", p.id || p.productId), p, { merge: true });
+        await setDoc(doc(db, "products", p.id || p.productId), p, { merge: true });
+      }
+      showToast("🌱 Default store sections & products seeded to Firestore!");
+    } catch (err) {
+      console.error("Error seeding default store sections:", err);
+      showToast("Seeding failed: " + (err.message || err));
     }
   };
 
@@ -2289,7 +2667,9 @@ function App() {
   const filteredCatalogProducts = getFilteredProducts();
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[#141210] text-[#f5f2eb] overflow-x-hidden font-instrument ${
+    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${
+      isDarkMode ? 'bg-[#141210] text-[#f5f2eb]' : 'bg-[#ECFDF5] text-[#111827]'
+    } overflow-x-hidden font-instrument ${
       currentTab === 'catalog' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''
     }`}>
       {/* Top Gold Progress Bar on Refresh/Route Sync */}
@@ -2307,131 +2687,253 @@ function App() {
         </div>
       )}
 
-      {/* Top Gold Announcement Strip */}
-      <div
-        className="w-full text-[#141210] py-1.5 px-4 text-center text-xs font-extrabold tracking-widest uppercase flex-shrink-0 z-50"
-        style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-      >
-        FREE COUNTER PICKUP DAILY 7 AM – 9 PM | CALL +91 99999 99999
-      </div>
-
-      {/* 1. PRIMARY BRAND BAR (Premium Dark & Metallic Gold) */}
-      <header className="bg-[#18191c] border-b border-white/10 text-[#f5f2eb] shadow-2xl sticky top-0 z-50 flex-shrink-0 w-full">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 py-2.5 flex items-center justify-between gap-4">
-          {/* Store Identity with Project logo.png */}
-          <div className="flex items-center space-x-3 min-w-0 cursor-pointer" onClick={() => setCurrentTab('home')}>
-            <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shadow-2xs flex-shrink-0">
-              <img src="/logo.png" alt="Shiv Shakti Logo" className="w-full h-full object-contain" />
+      {/* 1. PRIMARY BRAND BAR (Deep Emerald in Light Mode) */}
+      <header className={`sticky top-0 z-50 flex-shrink-0 w-full shadow-2xl transition-colors duration-300 ${
+        isDarkMode ? 'bg-[#18191c] text-[#f5f2eb]' : 'bg-[#047857] text-white'
+      }`}>
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 py-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-4">
+            {/* Store Identity with Project logo.png & Title */}
+            <div className="flex items-center space-x-3 min-w-0 cursor-pointer" onClick={() => setCurrentTab('home')}>
+              <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shadow-2xs flex-shrink-0">
+                <img src="/logo.png" alt="Shiv Shakti Logo" className="w-full h-full object-contain" />
+              </div>
+              <div className="min-w-0 overflow-visible max-w-[240px] sm:max-w-xs">
+                <h1 className="font-serif font-extrabold text-xs sm:text-sm leading-snug tracking-wide text-[#FBBF24]">
+                  Shiv Shakti <span className="text-white font-normal text-[11px] sm:text-xs">Flour Mill & Masala Centre</span>
+                </h1>
+                <p className="text-[7.5px] sm:text-[8.5px] uppercase tracking-widest truncate mt-0.5 text-emerald-100">
+                  Fresh Chakki Milled & Pure Spices
+                </p>
+              </div>
             </div>
-            <div className="min-w-0 overflow-visible max-w-[210px] sm:max-w-xs">
-              <h1 className="font-serif font-extrabold text-[11px] sm:text-xs md:text-sm leading-snug tracking-wide text-[#e5bc69] line-clamp-2 overflow-visible" title={STORE_NAME}>
-                {STORE_NAME}
-              </h1>
-              <p className="text-[7.5px] sm:text-[8.5px] text-[#a8a39a] uppercase tracking-widest truncate mt-0.5">
-                Fresh Chakki Milled & Pure Spices
-              </p>
-            </div>
-          </div>
 
-          {/* Clean Dark & Gold Search Bar in Header */}
-          <form onSubmit={handleSearchSubmit} className="relative flex items-center flex-1 max-w-md hidden sm:flex bg-[#141210] rounded-full border border-white/10 focus-within:border-[#e5bc69]/60 shadow-inner overflow-hidden px-1">
-            <span className="material-symbols-outlined inline-flex items-center justify-center text-[#a8a39a] text-base pl-2.5 leading-none">search</span>
-            <input
-              type="text"
-              placeholder="Search atta, dal, spices, pack size..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent px-2.5 py-1 focus:outline-none text-xs text-[#f5f2eb] placeholder-[#a8a39a]"
-            />
-            <div className="flex items-center space-x-1 pr-1">
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="text-[#a8a39a] hover:text-[#f5f2eb] text-xs px-1 font-bold inline-flex items-center justify-center"
-                  title="Clear Search"
-                >
-                  ✕
-                </button>
-              )}
-              <button
-                type="submit"
-                className="p-1.5 rounded-full bg-[#dfb25e] hover:bg-[#e5bc69] text-[#141210] font-bold transition shadow-2xs inline-flex items-center justify-center cursor-pointer"
-                title="Search"
-              >
-                <span className="material-symbols-outlined text-xs inline-flex items-center justify-center leading-none">search</span>
+            {/* Desktop Navigation Links */}
+            <nav className="hidden md:flex items-center space-x-6 text-xs font-extrabold text-white" aria-label="Desktop Navigation">
+              <button onClick={() => setCurrentTab('home')} className={`transition cursor-pointer hover:text-[#FBBF24] ${currentTab === 'home' ? 'text-[#FBBF24] underline underline-offset-4 font-black' : 'text-white'}`}>Home</button>
+              <button onClick={() => setCurrentTab('catalog')} className={`transition cursor-pointer hover:text-[#FBBF24] ${currentTab === 'catalog' ? 'text-[#FBBF24] underline underline-offset-4 font-black' : 'text-white'}`}>Categories</button>
+              <button onClick={() => setCurrentTab('orders')} className={`transition cursor-pointer hover:text-[#FBBF24] ${currentTab === 'orders' ? 'text-[#FBBF24] underline underline-offset-4 font-black' : 'text-white'}`}>Orders</button>
+              <button onClick={() => setCurrentTab('cart')} className={`transition relative cursor-pointer hover:text-[#FBBF24] flex items-center space-x-1 ${currentTab === 'cart' ? 'text-[#FBBF24] underline underline-offset-4 font-black' : 'text-white'}`}>
+                <span>Cart</span>
+                {cartItemCount > 0 && <span className="bg-amber-400 text-[#141210] text-[9px] px-1.5 py-0.2 rounded-full font-mono-num font-bold">{cartItemCount}</span>}
               </button>
-            </div>
-          </form>
-
-          {/* Right Actions (Profile & Desktop Nav) */}
-          <div className="flex items-center space-x-4">
-            <nav className="hidden md:flex items-center space-x-5 text-xs font-extrabold" aria-label="Desktop Navigation">
-              <button onClick={() => setCurrentTab('home')} className={`hover:text-[#e5bc69] transition cursor-pointer ${currentTab === 'home' ? 'text-[#e5bc69] underline underline-offset-4' : 'text-[#a8a39a]'}`}>Home</button>
-              <button onClick={() => setCurrentTab('catalog')} className={`hover:text-[#e5bc69] transition cursor-pointer ${currentTab === 'catalog' ? 'text-[#e5bc69] underline underline-offset-4' : 'text-[#a8a39a]'}`}>Catalog</button>
-              <button onClick={() => setCurrentTab('cart')} className={`hover:text-[#e5bc69] transition relative cursor-pointer flex items-center space-x-1 ${currentTab === 'cart' ? 'text-[#e5bc69] underline underline-offset-4' : 'text-[#a8a39a]'}`}>
-                <span>Bag</span>
-                {cartItemCount > 0 && <span className="bg-[#e5bc69] text-[#141210] text-[9px] px-1.5 py-0.2 rounded-full font-mono-num font-bold">{cartItemCount}</span>}
-              </button>
-              <button onClick={() => setCurrentTab('orders')} className={`hover:text-[#e5bc69] transition cursor-pointer ${currentTab === 'orders' ? 'text-[#e5bc69] underline underline-offset-4' : 'text-[#a8a39a]'}`}>Orders</button>
             </nav>
 
-            {/* Profile Avatar Button */}
-            <div className="relative flex-shrink-0">
+            {/* Right Top Actions (Location Fazilnagar & Profile / Wishlist) */}
+            <div className="flex items-center space-x-3">
+              <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2.5 py-1 rounded-full text-white font-bold">
+                <span className="material-symbols-outlined text-sm text-[#FBBF24]">location_on</span>
+                <span>Fazilnagar</span>
+              </div>
+
+
+
+              {/* Notification Button in Navbar */}
               <button
-                onClick={() => {
-                  if (user) {
-                    setUserMenuOpen(!userMenuOpen);
-                  } else {
-                    setPendingCheckoutAction(false);
-                    openAuthModal();
-                  }
-                }}
-                className="w-8 h-8 rounded-full bg-[#1c1d21] text-[#e5bc69] border border-[#dfb25e]/40 font-extrabold text-xs flex items-center justify-center shadow cursor-pointer hover:border-[#e5bc69]"
-                title={user ? "Account Menu" : "Login"}
-                aria-label={user ? "Account Menu" : "Login"}
+                type="button"
+                onClick={() => setNotificationModalOpen(true)}
+                className="p-1.5 rounded-full transition cursor-pointer relative flex items-center justify-center hover:bg-white/10 text-white"
+                title="Notifications"
               >
-                {user && avatarInitial ? (
-                  <span>{avatarInitial}</span>
-                ) : (
-                  <span className="material-symbols-outlined text-base">person</span>
+                <span className="material-symbols-outlined text-base">notifications</span>
+                {userOrders.length > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-amber-400 text-[#141210] text-[8px] font-black px-1.5 py-0.2 rounded-full font-mono-num animate-pulse">
+                    {userOrders.length}
+                  </span>
                 )}
               </button>
 
-              {userMenuOpen && user && (
-                <div className="absolute right-0 mt-1.5 w-52 bg-[#1c1d21] rounded-2xl shadow-2xl border border-white/10 py-2 text-[#f5f2eb] z-50">
-                  <div className="px-4 py-2 border-b border-white/10">
-                    <p className="text-xs font-bold text-[#f5f2eb] truncate">{profileName || user.displayName || "User"}</p>
-                    <p className="text-[10px] text-[#a8a39a] truncate">{user.email}</p>
-                  </div>
-                  <button
-                    onClick={() => { setUserMenuOpen(false); setProfileModalOpen(true); }}
-                    className="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-white/5 flex items-center space-x-2 text-[#f5f2eb] cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[#e5bc69] text-base">person</span>
-                    <span>Profile</span>
-                  </button>
-                  <button
-                    onClick={() => { setUserMenuOpen(false); setWishlistModalOpen(true); }}
-                    className="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-white/5 flex items-center space-x-2 text-[#f5f2eb] cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-rose-500 text-base">favorite</span>
-                    <span>Wishlist ({wishlist.size})</span>
-                  </button>
+              <button
+                type="button"
+                onClick={() => setCurrentTab('wishlist')}
+                className="p-1.5 rounded-full transition cursor-pointer relative flex items-center justify-center hover:bg-white/10 text-white"
+                title="Wishlist"
+              >
+                <span className="material-symbols-outlined text-base">favorite</span>
+                {wishlist.size > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-rose-500 text-white text-[8px] font-bold px-1.5 py-0.2 rounded-full font-mono-num">
+                    {wishlist.size}
+                  </span>
+                )}
+              </button>
 
-                  <button
-                    onClick={() => { setUserMenuOpen(false); handleLogout(); }}
-                    className="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-rose-50 flex items-center space-x-2 text-rose-600 border-t border-slate-100 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-base">logout</span>
-                    <span>Logout</span>
-                  </button>
-                </div>
-              )}
+              {/* Profile Avatar Button */}
+              <div className="relative flex-shrink-0">
+                <button
+                  onClick={() => {
+                    if (user) {
+                      setUserMenuOpen(!userMenuOpen);
+                    } else {
+                      setPendingCheckoutAction(false);
+                      openAuthModal();
+                    }
+                  }}
+                  className="w-8 h-8 rounded-full font-extrabold text-xs flex items-center justify-center shadow cursor-pointer transition bg-white text-[#047857] border border-white/40 hover:bg-slate-100"
+                  title={user ? "Account Menu" : "Login"}
+                  aria-label={user ? "Account Menu" : "Login"}
+                >
+                  {user && avatarInitial ? (
+                    <span>{avatarInitial}</span>
+                  ) : (
+                    <span className="material-symbols-outlined text-base">person</span>
+                  )}
+                </button>
+
+                {userMenuOpen && user && (
+                  <div className="absolute right-0 mt-2 w-80 rounded-3xl shadow-2xl p-4 z-50 bg-white text-slate-900 border-0">
+                    {/* Profile Header Summary Card */}
+                    <div className="bg-[#FBF8F3] rounded-2xl p-3.5 mb-3 flex items-center justify-between border-0 shadow-xs">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-12 h-12 rounded-2xl bg-[#047857] text-white font-serif font-extrabold flex items-center justify-center text-base shadow-sm">
+                          {avatarInitial || "SS"}
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="font-serif font-bold text-xs sm:text-sm text-slate-900 truncate">
+                            {profileName || user.displayName || "Valued Customer"}
+                          </h4>
+                          <p className="text-[10px] text-slate-500 truncate mt-0.5">
+                            {profilePhone || user.email || "+91 9876543210"}
+                          </p>
+                          <span className="inline-block bg-[#047857]/10 text-[#047857] text-[8px] font-black px-2 py-0.5 rounded-full mt-1 uppercase tracking-wider">
+                            Chakki Club Member
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => { setUserMenuOpen(false); setProfileModalOpen(true); }}
+                        className="w-8 h-8 rounded-full bg-emerald-50 text-[#047857] hover:bg-emerald-100 flex items-center justify-center transition cursor-pointer"
+                        title="Edit Profile"
+                      >
+                        <span className="material-symbols-outlined text-sm">edit</span>
+                      </button>
+                    </div>
+
+                    {/* Admin Panel Button */}
+                    <button
+                      onClick={() => { setUserMenuOpen(false); setAdminPanelModalOpen(true); }}
+                      className="w-full bg-[#ECFDF5] hover:bg-emerald-100 text-[#047857] rounded-xl p-2.5 text-xs font-extrabold flex items-center justify-between transition cursor-pointer mb-2.5 border-0"
+                    >
+                      <div className="flex items-center space-x-2">
+                        <span className="material-symbols-outlined text-base">admin_panel_settings</span>
+                        <span>Admin Panel</span>
+                      </div>
+                      <span className="material-symbols-outlined text-sm">chevron_right</span>
+                    </button>
+
+                    {/* Action List Items */}
+                    <div className="space-y-1 text-xs font-semibold text-slate-800">
+                      <div
+                        onClick={() => { setUserMenuOpen(false); setCurrentTab('addresses'); }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between cursor-pointer transition"
+                      >
+                        <div className="flex items-center space-x-2.5">
+                          <span className="material-symbols-outlined text-slate-500 text-base">location_on</span>
+                          <span>My Addresses</span>
+                        </div>
+                        <span className="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">{profileAddress || "Set Address"}</span>
+                      </div>
+
+                      <div
+                        onClick={() => { setUserMenuOpen(false); showToast("Counter Pickup: Cash, UPI & Cards accepted at store."); }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between cursor-pointer transition"
+                      >
+                        <div className="flex items-center space-x-2.5">
+                          <span className="material-symbols-outlined text-slate-500 text-base">account_balance_wallet</span>
+                          <span>Payments & Wallet</span>
+                        </div>
+                        <span className="text-[10px] text-emerald-600 font-bold">UPI / Cash</span>
+                      </div>
+
+                      <div
+                        onClick={() => { setUserMenuOpen(false); setProfileModalOpen(true); }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between cursor-pointer transition"
+                      >
+                        <div className="flex items-center space-x-2.5">
+                          <span className="material-symbols-outlined text-slate-500 text-base">settings</span>
+                          <span>Settings</span>
+                        </div>
+                        <span className="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+                      </div>
+
+                      <div
+                        onClick={() => { setUserMenuOpen(false); setCurrentTab('support'); }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between cursor-pointer transition"
+                      >
+                        <div className="flex items-center space-x-2.5">
+                          <span className="material-symbols-outlined text-slate-500 text-base">support_agent</span>
+                          <span>Help & Support</span>
+                        </div>
+                        <span className="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+                      </div>
+
+                      <div
+                        onClick={() => { setUserMenuOpen(false); setCurrentTab('about'); }}
+                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between cursor-pointer transition"
+                      >
+                        <div className="flex items-center space-x-2.5">
+                          <span className="material-symbols-outlined text-slate-500 text-base">info</span>
+                          <span>About Us</span>
+                        </div>
+                        <span className="text-[10px] text-slate-400 font-medium">v1.0.2</span>
+                      </div>
+                    </div>
+
+                    {/* Logout Button & Version */}
+                    <div className="pt-3 mt-2 border-t border-slate-100 space-y-2">
+                      <button
+                        onClick={() => { setUserMenuOpen(false); handleLogout(); }}
+                        className="w-full bg-[#047857] hover:bg-[#065f46] text-white rounded-full py-2.5 text-xs font-extrabold tracking-wider uppercase transition shadow-sm cursor-pointer border-0 outline-none flex items-center justify-center space-x-2"
+                      >
+                        <span className="material-symbols-outlined text-base">logout</span>
+                        <span>Logout</span>
+                      </button>
+                      <p className="text-[10px] text-slate-400 text-center font-mono">App Version 1.0.2 (SSFMC)</p>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
+
+          {/* Full-width rounded white search input */}
+          <form onSubmit={handleSearchSubmit} className="relative flex items-center w-full rounded-full bg-white shadow-sm overflow-hidden px-3 py-1.5 border-0 outline-none">
+            <span className="material-symbols-outlined inline-flex items-center justify-center text-base pr-2 text-slate-400">search</span>
+            <input
+              type="text"
+              placeholder="Search fresh Atta, Spices & Oils..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent px-1 py-0.5 focus:outline-none text-xs text-slate-900 placeholder-slate-400 border-0 outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="text-xs px-2 font-bold text-slate-400 hover:text-slate-700"
+              >
+                ✕
+              </button>
+            )}
+            <button
+              type="submit"
+              className="bg-[#D97706] hover:bg-[#B45309] text-white px-3.5 py-1.5 rounded-full text-xs font-bold transition shadow-xs cursor-pointer"
+            >
+              Search
+            </button>
+          </form>
         </div>
       </header>
+
+      {/* Location / Pickup Strip (Sub-Bar) */}
+      <div className={`w-full py-1.5 px-4 sm:px-8 text-xs font-bold flex items-center justify-between shadow-2xs z-40 transition-colors ${
+        isDarkMode ? 'bg-[#1C1D21] text-[#E5BC69]' : 'bg-[#DCE9FA] text-[#0C4A8E]'
+      }`}>
+        <div className="flex items-center space-x-1.5 min-w-0 truncate">
+          <span className="material-symbols-outlined text-sm shrink-0">location_on</span>
+          <span className="truncate">Pickup Location: <b>Fazilnagar, Kushinagar • 274401</b></span>
+        </div>
+        <button onClick={() => window.open('https://maps.google.com', '_blank')} className="underline text-[11px] font-extrabold cursor-pointer shrink-0 ml-2">Change</button>
+      </div>
 
       {/* Store Closed Warning Banner */}
       {!storeOpen && (
@@ -2443,647 +2945,474 @@ function App() {
 
       {/* Main Container */}
       <main className={`flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 md:px-8 py-4 overflow-x-hidden ${
-        currentTab === 'catalog' ? 'min-h-0 h-full flex flex-col overflow-hidden pb-0' : 'pb-24 md:pb-8'
+        currentTab === 'catalog' ? 'min-h-0 h-full flex flex-col overflow-hidden pb-0' : 'pb-32 md:pb-12'
       }`}>
-        {/* HOME TAB */}
+        {/* HOME TAB - Deep Emerald & Soft Mint Light Mode */}
         {currentTab === 'home' && (
           isLoading ? (
             <div className="space-y-4 animate-pulse">
-              {/* Skeleton Hero Banner */}
-              <div className="bg-[#141210] p-6 sm:p-8 rounded-3xl border border-[#dfb25e]/30 h-64 shimmer-effect flex flex-col justify-center space-y-4">
-                <div className="h-4 w-32 bg-white/10 rounded-full"></div>
-                <div className="h-8 w-3/4 bg-white/15 rounded-xl"></div>
-                <div className="h-4 w-1/2 bg-white/10 rounded-lg"></div>
-              </div>
-
-              {/* Skeleton Shop by Category */}
-              <div className="w-full">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="h-4 w-36 bg-white/10 rounded"></div>
-                  <div className="h-4 w-16 bg-white/10 rounded"></div>
-                </div>
-                <div className="flex flex-nowrap overflow-x-auto gap-3 sm:gap-4 pb-2 no-scrollbar w-full">
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-                    <div key={i} className="bg-[#171717] p-3 rounded-2xl border border-[#242424] flex flex-col items-center justify-between h-[150px] shrink-0 w-[116px] sm:w-[132px]">
-                      <div className="w-20 h-20 rounded-full bg-white/10 shimmer-effect"></div>
-                      <div className="h-3 w-16 bg-white/10 rounded"></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Skeleton Active Store Offers & Coupons */}
-              <div className="w-full">
-                <div className="h-4 w-48 bg-white/10 rounded mb-3"></div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="h-24 rounded-full bg-[#1c1d21] border border-white/15 shimmer-effect"></div>
-                  <div className="h-24 rounded-full bg-[#1c1d21] border border-white/15 shimmer-effect"></div>
-                </div>
-              </div>
-
-              {/* Skeleton Featured & Clearance Specials */}
-              <div className="w-full">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="h-4 w-48 bg-white/10 rounded"></div>
-                </div>
-                <div className="product-grid">
-                  {[1, 2, 3, 4, 5, 6].map(i => (
-                    <div key={i} className="bg-[#1c1d21] rounded-2xl p-3 border border-white/5 h-64 shimmer-effect flex flex-col justify-between">
-                      <div className="w-full h-32 bg-white/10 rounded-xl"></div>
-                      <div className="space-y-2 mt-2">
-                        <div className="h-3 w-3/4 bg-white/10 rounded"></div>
-                        <div className="h-3 w-1/2 bg-white/10 rounded"></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="bg-white p-6 sm:p-8 rounded-3xl h-64 shadow-sm flex flex-col justify-center space-y-4">
+                <div className="h-4 w-32 bg-slate-200 rounded-full"></div>
+                <div className="h-8 w-3/4 bg-slate-200 rounded-xl"></div>
+                <div className="h-4 w-1/2 bg-slate-200 rounded-lg"></div>
               </div>
             </div>
           ) : (
-            <div className="space-y-4 transition-all duration-300 ease-out opacity-100 translate-y-0">
-            {/* Interactive Search Bar Form (Mobile only < sm) */}
-            <form onSubmit={handleSearchSubmit} className="relative flex items-center sm:hidden mb-2 bg-[#1c1d21] rounded-2xl border border-white/10 focus-within:border-[#e5bc69] shadow-xs overflow-hidden px-1.5 py-0.5">
-              <span className="material-symbols-outlined inline-flex items-center justify-center text-slate-400 text-lg pl-2 leading-none">search</span>
-              <input
-                type="text"
-                placeholder="Search atta, dal, spices, pack size..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent px-2.5 py-1 focus:outline-none text-xs text-[#f5f2eb] placeholder-[#a8a39a]"
-              />
-              <div className="flex items-center space-x-1 pr-1">
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="text-[#a8a39a] hover:text-[#f5f2eb] text-xs px-1 font-bold inline-flex items-center justify-center"
-                    title="Clear Search"
-                  >
-                    ✕
-                  </button>
-                )}
-                <button
-                  type="submit"
-                  className="p-1.5 rounded-xl bg-[#dfb25e] hover:bg-[#e5bc69] text-[#141210] font-bold transition shadow-2xs inline-flex items-center justify-center cursor-pointer"
-                  title="Search"
-                >
-                  <span className="material-symbols-outlined text-sm inline-flex items-center justify-center leading-none">search</span>
-                </button>
-              </div>
-            </form>
-
-            {/* Hero Card Banner (Express Pickup - Dark Obsidian & Metallic Gold) */}
-            <section className="hero-banner bg-[url('/hero-bg.webp')] bg-cover bg-right bg-no-repeat relative overflow-hidden text-[#f5f2eb] p-6 sm:p-8 rounded-3xl shadow-2xl border border-[#dfb25e]/45">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#141210] via-[#141210]/85 to-[#141210]/20 pointer-events-none"></div>
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                {/* Left Column: Headline, Subtitle, CTA */}
-                <div className="space-y-4">
-                  <p className="text-[#e5bc69] italic font-serif text-sm sm:text-base">High-end, artisanal feel</p>
-                  <div className="inline-flex items-center space-x-1.5 bg-[#141210] px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase text-[#e5bc69] border border-[#dfb25e]/30">
-                    <span className="w-2 h-2 rounded-full bg-[#e5bc69] animate-pulse inline-block"></span>
-                    <span>{heroBanner.badgeText || "EXPRESS PICKUP IN 30 MINS • Zero waiting"}</span>
-                  </div>
-                  <h2 className="hero-heading text-2xl sm:text-3xl lg:text-4xl font-serif font-black leading-tight tracking-tight text-[#f5f2eb]">
-                    {heroBanner.title || "Premium Quality Masalas & Freshly Ground Flour"}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#a8a39a] font-medium leading-relaxed">
-                    {heroBanner.subtitle || "Freshly milled flours & authentic whole spices • Counter pickup daily 7 AM – 9 PM."}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      onClick={() => setCurrentTab('catalog')}
-                      className="hero-cta font-extrabold text-xs px-6 py-3 rounded-full text-[#141210] uppercase tracking-wider transition transform hover:scale-105 shadow-[0_4px_14px_rgba(229,188,105,0.2)] cursor-pointer inline-flex items-center space-x-2"
-                      style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                    >
-                      <span>Explore Catalog</span>
-                      <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                    </button>
-                    <button
-                      onClick={() => setCurrentTab('catalog')}
-                      className="hero-cta font-extrabold text-xs px-6 py-3 rounded-full text-[#e5bc69] uppercase tracking-wider border border-[#e5bc69]/40 bg-[#141210] hover:bg-[#dfb25e]/10 transition cursor-pointer"
-                    >
-                      Learn Our Process
-                    </button>
-                  </div>
-                </div>
-
-                {/* Right Column: Floating Featured Product Card & Carousel Controls */}
-                <div className="flex flex-col items-center md:items-end">
-                  {adCards.length > 0 && (() => {
-                    const currentItem = adCards[adIndex % adCards.length];
-                    if (!currentItem) return null;
-                    return (
-                      <div className="w-full max-w-xs bg-[#141210] text-[#f5f2eb] rounded-2xl p-3.5 shadow-2xl border border-[#dfb25e]/30 flex flex-row items-center transition-all duration-300">
-                        {/* Left: Thumbnail & Discount Badge */}
-                        <div className="w-20 h-20 rounded-xl overflow-hidden bg-[#1c1d21] flex-shrink-0 relative border border-white/5">
-                          <ProductImage src={currentItem?.img} alt={currentItem?.title} className="w-full h-full object-cover" />
-                          {currentItem?.discount && (
-                            <span className="absolute top-1 left-1 bg-[#e5bc69] text-[#141210] text-[8.5px] font-black px-1.5 py-0.5 rounded-full shadow-xs">
-                              {currentItem?.discount}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Right Details */}
-                        <div className="flex-1 min-w-0 flex flex-col justify-center ml-3 py-0.5">
-                          <span className="text-[9px] font-extrabold text-[#e5bc69] uppercase tracking-wider block truncate">
-                            {currentItem?.category}
-                          </span>
-                          <h4 className="font-extrabold text-xs text-[#f5f2eb] font-bold truncate mt-0.5" title={currentItem?.title}>
-                            {currentItem?.title}
-                          </h4>
-                          <p className="text-[10px] text-[#a8a39a] font-medium mb-1">
-                            {currentItem?.pack}
-                          </p>
-
-                          <div className="flex items-center justify-between mt-1">
-                            <div className="flex items-center space-x-1">
-                              <span className="text-xs font-black text-[#e5bc69] font-extrabold font-mono-num">
-                                ₹{currentItem?.price}
-                              </span>
-                              {currentItem?.mrp > currentItem?.price && (
-                                <span className="text-[9px] text-[#a8a39a] line-through font-mono-num">
-                                  ₹{currentItem?.mrp}
-                                </span>
-                              )}
-                            </div>
-
-                            <div>
-                              {(() => {
-                                const activeCard = currentItem;
-                                const matchingProduct = products.find(p => p && (p.id === activeCard.id || p.productId === activeCard.id || (p.name && p.name.trim().toLowerCase() === activeCard.title.trim().toLowerCase()))) || {
-                                  id: activeCard.id,
-                                  name: activeCard.title,
-                                  category: activeCard.category,
-                                  unit: activeCard.pack,
-                                  mrp: activeCard.mrp,
-                                  storePrice: activeCard.price,
-                                  imageUrl: activeCard.img
-                                };
-                                const pid = matchingProduct.id || matchingProduct.productId || matchingProduct.name;
-                                const qty = cart[pid] || 0;
-
-                                return qty > 0 ? (
-                                  <div className="flex items-center space-x-1 bg-[#dfb25e]/20 border border-[#dfb25e]/40 px-1.5 py-0.5 rounded-lg">
-                                    <button onClick={() => removeFromCart(matchingProduct)} className="text-[#f5f2eb] font-bold px-1 text-xs">-</button>
-                                    <span className="font-extrabold text-[#e5bc69] text-xs w-4 text-center font-mono-num">{qty}</span>
-                                    <button onClick={() => addToCart(matchingProduct)} className="text-[#f5f2eb] font-bold px-1 text-xs">+</button>
-                                  </div>
-                                ) : (
-                                  <button
-                                    onClick={() => addToCart(matchingProduct)}
-                                    disabled={!storeOpen}
-                                    style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                                    className="text-[#141210] font-bold hover:brightness-105 text-[11px] font-extrabold px-3 py-1 rounded-xl transition shadow-xs cursor-pointer"
-                                  >
-                                    + Add
-                                  </button>
-                                );
-                              })()}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })()}
-
-                  {/* Carousel Pagination & Arrow Controls */}
-                  <div className="w-full max-w-xs flex items-center justify-between mt-2 px-1">
-                    <div className="flex items-center space-x-1.5">
-                      {adCards.map((_, i) => (
-                        <button
-                          key={i}
-                          onClick={() => setAdIndex(i)}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${i === adIndex ? 'w-5 bg-[#e5bc69]' : 'w-1.5 bg-[#a8a39a]/40'}`}
-                        />
-                      ))}
-                    </div>
-                    <div className="flex space-x-1.5">
-                      <button
-                        onClick={() => setAdIndex((adIndex - 1 + adCards.length) % adCards.length)}
-                        className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f2eb] flex items-center justify-center text-xs transition cursor-pointer"
-                      >
-                        ‹
-                      </button>
-                      <button
-                        onClick={() => setAdIndex((adIndex + 1) % adCards.length)}
-                        className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f2eb] flex items-center justify-center text-xs transition cursor-pointer"
-                      >
-                        ›
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Dynamic Home Offer Banner Slot (Sits below Hero, collapses to 0 height when no active banner) */}
-            {(() => {
-              const activeBanner = offerBanners.find(b => b.isEnabled !== false && b.title);
-              if (!activeBanner) return null;
-              return (
-                <div className="w-full bg-[#1c1d21] text-[#f5f2eb] p-4 sm:p-5 rounded-2xl border border-[#dfb25e]/40 shadow-lg flex flex-row items-center justify-between gap-4">
-                  <div className="flex-1 min-w-0 space-y-1">
-                    <span className="bg-[#e5bc69] text-[#141210] font-black text-[9px] uppercase px-2 py-0.5 rounded-md inline-block">
-                      {activeBanner.badgeText || "SPECIAL OFFER"}
-                    </span>
-                    <h3 className="font-serif font-extrabold text-sm sm:text-base text-[#f5f2eb] truncate">
-                      {activeBanner.title}
-                    </h3>
-                    <p className="text-xs text-[#a8a39a] line-clamp-2">
-                      {activeBanner.subtitle}
-                    </p>
-                  </div>
-                  {activeBanner.imageUrl && (
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-white/10">
-                      <ProductImage src={activeBanner.imageUrl} alt={activeBanner.title} className="w-full h-full object-cover" />
-                    </div>
-                  )}
-                </div>
-              );
-            })()}
-
-            {/* Shop by Category (Present ONCE with Gold Circular Rings) */}
-            <div className="w-full">
-              <div className="flex items-center justify-between mb-2 sm:mb-4">
-                <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
-                  Shop by Category
-                </h3>
-                <button
-                  onClick={() => { setSelectedCategory("All"); setCurrentTab('catalog'); }}
-                  className="text-[#e5bc69] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
-                >
-                  <span>View All</span>
-                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                </button>
-              </div>
-
-              <div className="flex flex-nowrap overflow-x-auto gap-2 sm:gap-4 pb-2 scroll-smooth no-scrollbar w-full">
-                {SHOP_CATEGORIES.map(cat => (
-                  <div
-                    key={cat.id}
-                    onClick={() => { setSelectedCategory(cat.name); setCurrentTab('catalog'); }}
-                    className="bg-[#171717] sm:bg-[#1c1d21] p-1.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[#242424] text-center cursor-pointer hover:border-[#E5C158] transition flex flex-col items-center justify-between h-[100px] sm:h-[150px] shrink-0 w-[68px] sm:w-[120px] group"
-                  >
-                    <div className="w-9 h-9 sm:w-14 sm:h-14 rounded-full border border-[#E5C158] overflow-hidden bg-[#101010] flex-shrink-0 group-hover:scale-105 transition shadow-inner flex items-center justify-center p-0.5 relative">
-                      {cat.image ? (
-                        <>
-                          <img
-                            src={cat.image}
-                            alt={cat.name}
-                            loading="lazy"
-                            className="w-full h-full object-contain rounded-full"
-                            onError={(e) => {
-                              e.target.style.display = 'none';
-                              const fallback = e.target.nextElementSibling;
-                              if (fallback) fallback.style.display = 'inline-flex';
-                            }}
-                          />
-                          <span className="material-symbols-outlined text-[#E5C158] text-base sm:text-2xl absolute inset-0 items-center justify-center" style={{ display: 'none' }}>
-                            {cat.id === 'cat_9' ? 'fastfood' : 'storefront'}
-                          </span>
-                        </>
-                      ) : (
-                        <span className="material-symbols-outlined text-[#E5C158] text-base sm:text-2xl">
-                          {cat.id === 'cat_9' ? 'fastfood' : 'storefront'}
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-[9px] sm:text-xs font-semibold text-center leading-tight text-[#f5f2eb] group-hover:text-[#E5C158] transition line-clamp-2 mt-1">
-                      {cat.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Glowing Coupon Pill Banner & Store Offers */}
-            <div className="w-full">
-              <div className="flex items-center justify-between mb-2 sm:mb-4">
-                <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
-                  Active Store Offers & Coupons
-                </h3>
-              </div>
-
-              <div
-                id="coupon-scroll-container"
-                onMouseEnter={() => setIsCouponHovered(true)}
-                onMouseLeave={() => setIsCouponHovered(false)}
-                onTouchStart={() => setIsCouponHovered(true)}
-                onTouchEnd={() => setIsCouponHovered(false)}
-                className="flex flex-nowrap overflow-x-auto gap-2 sm:grid sm:grid-cols-2 sm:gap-4 pb-2 no-scrollbar w-full"
+            <div className="space-y-4 transition-all duration-300 ease-out opacity-100 translate-y-0 pb-16">
+              {/* Hero Carousel Banner (10+ Grocery Items Backgrounds with Horizontal Slide & Touch/Pointer Drag Swipe) */}
+              <section
+                onTouchStart={handleHeroTouchStart}
+                onTouchMove={handleHeroTouchMove}
+                onTouchEnd={handleHeroTouchEnd}
+                onMouseDown={handleHeroTouchStart}
+                onMouseMove={handleHeroTouchMove}
+                onMouseUp={handleHeroTouchEnd}
+                onMouseLeave={handleHeroTouchEnd}
+                style={{ touchAction: 'pan-y' }}
+                className="relative overflow-hidden rounded-3xl shadow-sm min-h-[240px] sm:min-h-[300px] flex items-center p-6 sm:p-8 bg-white border-0 my-2 select-none cursor-grab active:cursor-grabbing"
               >
-                {coupons.filter(c => c.isActive !== false).map((coupon, idx) => {
-                  return (
-                    <div
-                      key={coupon.id || idx}
-                      onClick={() => {
-                        navigator.clipboard?.writeText(coupon.code);
-                        showToast(`Coupon ${coupon.code} copied!`);
-                      }}
-                      className="shrink-0 w-[155px] sm:w-auto min-h-0 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#1c1d21] border border-[#e5bc69] shadow-[0_0_10px_rgba(229,188,105,0.18)] cursor-pointer transition transform hover:scale-[1.02] flex items-center justify-between px-2.5 sm:px-5"
-                    >
-                      <div>
-                        <div className="flex items-center space-x-1 sm:space-x-2">
-                          <span className="text-[9px] sm:text-xs font-black px-1.5 py-0.5 rounded bg-[#e5bc69] text-[#141210] uppercase tracking-wider">
-                            {coupon.code}
-                          </span>
-                          <span className="text-[7px] sm:text-[10px] text-[#e5bc69] font-bold">
-                            COPY
-                          </span>
-                        </div>
-                        <h4 className="text-xs sm:text-base font-black text-[#f5f2eb] mt-0.5 sm:mt-1">
-                          {renderCouponDiscount(coupon)}
-                        </h4>
-                      </div>
-                      <span className="material-symbols-outlined text-xs sm:text-base text-[#e5bc69]">content_copy</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Featured & Clearance Specials */}
-            <div className="w-full">
-              <div className="flex items-center justify-between mb-2 sm:mb-4">
-                <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
-                  Featured & Clearance Specials
-                </h3>
-                <button
-                  onClick={() => setCurrentTab('catalog')}
-                  className="text-[#e5bc69] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                {/* Horizontal Sliding Track of Background Images */}
+                <div
+                  className="absolute inset-0 flex w-full h-full"
+                  style={{
+                    transform: `translateX(calc(-${(heroSlideIndex % HERO_BACKGROUND_SLIDES.length) * 100}% + ${heroTouchDeltaX}px))`,
+                    transition: isHeroSwiping ? 'none' : 'transform 500ms ease-out'
+                  }}
                 >
-                  <span>Explore Catalog</span>
-                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                </button>
-              </div>
-
-              <div className="product-grid w-full">
-                {products.slice(0, 6).map(product => (
-                  <ProductCardItem
-                    key={product.id}
-                    product={product}
-                    cart={cart}
-                    addToCart={addToCart}
-                    removeFromCart={removeFromCart}
-                    storeOpen={storeOpen}
-                    wishlist={wishlist}
-                    toggleWishlist={toggleWishlist}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Admin-Created Custom Home Sections */}
-            {homeSections.filter(s => s.isActive).map(sec => (
-              <div key={sec.id} className="w-full">
-                <div className="flex items-center justify-between mb-2 sm:mb-4">
-                  <h3 className="text-xs sm:text-lg font-serif font-extrabold text-[#f5f2eb] uppercase tracking-wider">
-                    {sec.title}
-                  </h3>
-                  {sec.type === 'CATEGORY' && (
-                    <button
-                      onClick={() => setCurrentTab('catalog')}
-                      className="text-[#e5bc69] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
-                    >
-                      <span>View All</span>
-                      <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                    </button>
-                  )}
+                  {HERO_BACKGROUND_SLIDES.map((slide) => (
+                    <div key={slide.id} className="relative min-w-full h-full flex-shrink-0">
+                      <img
+                        src={slide.image}
+                        alt={slide.title}
+                        className="w-full h-full object-cover border-0 opacity-90"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200";
+                        }}
+                      />
+                    </div>
+                  ))}
                 </div>
 
-                {sec.type === 'CATEGORY' ? (
-                  <div className="grid grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2 sm:gap-4 pb-1 w-full items-stretch">
-                    {sec.contentIds.map(cat => (
-                      <div
-                        key={cat}
-                        onClick={() => { setSelectedCategory(cat); setCurrentTab('catalog'); }}
-                        className="bg-[#1c1d21] p-2.5 rounded-2xl shadow-xs border border-white/10 text-center cursor-pointer hover:border-[#dfb25e] transition flex flex-col items-center justify-between h-full min-h-[135px] group"
+                {/* Left Readability Scrim / Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent pointer-events-none" />
+
+                {/* Absolute Top-Right Badges */}
+                <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex flex-col items-end space-y-1.5 pointer-events-auto">
+                  <span className="bg-[#FEF3C7] text-[#B45309] text-[9.5px] sm:text-xs font-black px-3 py-1.5 rounded-full shadow-2xs border-0 outline-none whitespace-nowrap">
+                    ⚡ EXPRESS PICKUP IN 30 MINS
+                  </span>
+                  <span className="bg-[#DCFCE7] text-[#047857] text-[9.5px] sm:text-xs font-black px-3 py-1.5 rounded-full shadow-2xs border-0 outline-none whitespace-nowrap">
+                    ✨ Zero Packing Fee
+                  </span>
+                </div>
+
+                {/* Overlaid Banner Content */}
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center w-full pointer-events-auto">
+                  {/* Left Column: Headline, Subtitle, CTA */}
+                  <div className="space-y-3">
+                    <span className="text-[#047857] italic font-serif text-xs sm:text-sm font-bold block">
+                      Farm-Fresh & Pure
+                    </span>
+
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black leading-tight tracking-tight text-[#047857]">
+                      100% Stone-Ground Atta & Pure Spices
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed max-w-lg">
+                      Freshly milled stone-ground flours, authentic whole spices & cold-pressed oils. Counter pickup daily 7 AM – 9 PM.
+                    </p>
+
+                    <div className="pt-2 flex items-center space-x-4">
+                      <button
+                        onClick={() => setCurrentTab('catalog')}
+                        className="font-extrabold text-xs px-6 py-2.5 sm:px-6 sm:py-3 rounded-full uppercase tracking-wider transition transform hover:scale-105 shadow-md cursor-pointer inline-flex items-center space-x-2 text-white bg-[#047857] hover:bg-[#065f46] border-0 outline-none"
                       >
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#141210] overflow-hidden mb-1 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                           <span className="material-symbols-outlined text-2xl text-[#e5bc69]">shopping_cart</span>
-                        </div>
-                        <span className="text-[10px] font-bold text-[#f5f2eb] leading-tight min-h-[2rem] flex items-center justify-center text-center line-clamp-2">
-                          {cat}
-                        </span>
+                        <span>Shop Now</span>
+                        <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                      </button>
+
+                      {/* Slide Indicator Dots */}
+                      <div className="flex items-center space-x-1.5">
+                        {HERO_BACKGROUND_SLIDES.map((_, idx) => (
+                          <span
+                            key={idx}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setHeroSlideIndex(idx);
+                            }}
+                            className={`inline-block rounded-full transition-all cursor-pointer ${
+                              idx === (heroSlideIndex % HERO_BACKGROUND_SLIDES.length) ? 'w-2.5 h-2.5 bg-[#047857]' : 'w-1.5 h-1.5 bg-slate-300'
+                            }`}
+                            title={`Slide ${idx + 1}`}
+                          />
+                        ))}
                       </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Carousel Indicator Dots */}
+              {(() => {
+                const carousels = (bannersList.length > 0 ? bannersList : DEFAULT_BANNERS).filter(b => b.active !== false && b.slot === "carousel");
+                if (carousels.length <= 1) return null;
+                return (
+                  <div className="flex items-center justify-center space-x-1.5 pt-1">
+                    {carousels.map((_, idx) => (
+                      <span
+                        key={idx}
+                        onClick={() => setCarouselSlideIndex(idx)}
+                        className={`inline-block rounded-full transition-all cursor-pointer ${
+                          idx === (carouselSlideIndex % carousels.length)
+                            ? 'w-2.5 h-2.5 bg-[#047857]'
+                            : 'w-1.5 h-1.5 bg-slate-300'
+                        }`}
+                      />
                     ))}
                   </div>
-                ) : (
-                  <div className="product-grid pb-1 w-full">
-                    {sec.contentIds.map(pid => {
-                      const item = products.find(p => p.id === pid);
-                      if (!item) return null;
+                );
+              })()}
+
+              {/* Single Horizontal Auto-Scrolling Coupon Strip */}
+              <div className="w-full">
+                <div
+                  id="coupon-scroll-container"
+                  onMouseEnter={() => setIsCouponHovered(true)}
+                  onMouseLeave={() => setIsCouponHovered(false)}
+                  onTouchStart={() => setIsCouponHovered(true)}
+                  onTouchEnd={() => setIsCouponHovered(false)}
+                  className="flex flex-nowrap items-stretch gap-3 overflow-x-auto no-scrollbar scroll-smooth w-full pb-1"
+                >
+                  {(() => {
+                    const defaults = [
+                      { id: 'def_1', code: 'ATTA10', description: '10% OFF on Stone-Ground Flour' },
+                      { id: 'def_2', code: 'OIL15', description: 'Flat 15% OFF on Cold-Pressed Oils' }
+                    ];
+                    const list = (coupons && coupons.length > 0) ? coupons : defaults;
+                    return list.map((c) => {
+                      const code = c.code || c.title || "ATTA10";
+                      const desc = c.description || c.title || c.targetName || "Special Store Offer";
                       return (
-                        <ProductCard
-                          key={item.id}
-                          product={item}
+                        <div
+                          key={c.id || code}
+                          onClick={() => { navigator.clipboard?.writeText(code); showToast(`Coupon ${code} copied!`); }}
+                          className="w-[260px] sm:w-[300px] shrink-0 p-3.5 sm:p-4 rounded-2xl bg-white border-0 shadow-sm cursor-pointer transition transform hover:scale-[1.01] flex items-center justify-between"
+                        >
+                          <div>
+                            <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#047857] text-white uppercase tracking-wider">
+                              Use Code: {code}
+                            </span>
+                            <h4 className="text-xs sm:text-sm font-black text-slate-900 mt-1.5 line-clamp-1">
+                              {desc}
+                            </h4>
+                          </div>
+                          <span className="material-symbols-outlined text-xl text-[#047857]">content_copy</span>
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+              </div>
+
+              {/* Categories Strip */}
+              <div className="w-full space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
+                    Categories
+                  </h3>
+                  <button
+                    onClick={() => { setSelectedCategory("All"); setCurrentTab('catalog'); }}
+                    className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                  >
+                    <span>View All</span>
+                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-nowrap overflow-x-auto gap-3 sm:gap-4 pb-1 no-scrollbar items-stretch">
+                  {INITIAL_CMS_CATEGORIES.filter(c => {
+                    if (!c.active || c.sectionType !== "shop_by_category") return false;
+                    const t = (c.title || "").toLowerCase();
+                    const excluded = ["chakki atta", "indian spices (masale)", "cold-pressed oils", "multi-grain", "multigrain", "sattu & besan", "sattu and besan"];
+                    return !excluded.some(ex => t.includes(ex));
+                  }).map(cat => (
+                    <div
+                      key={cat.id}
+                      onClick={() => { setSelectedCategory(cat.title); setCurrentTab('catalog'); }}
+                      className="w-[90px] sm:w-[110px] shrink-0 p-2.5 rounded-2xl bg-white shadow-sm cursor-pointer hover:scale-105 transition flex flex-col items-center justify-between text-center border-0 group"
+                    >
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#ECFDF5] flex items-center justify-center overflow-hidden mb-2 border-0 p-1">
+                        <img
+                          src={cat.imageUrl}
+                          alt={cat.title}
+                          className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = DEFAULT_FALLBACK_IMAGE;
+                          }}
+                        />
+                      </div>
+                      <span className="text-[10px] sm:text-xs font-bold leading-tight text-[#0F172A] line-clamp-2">
+                        {cat.title}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 2-Column Product Grid */}
+              <div className="w-full space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs sm:text-lg font-serif font-extrabold text-slate-900 uppercase tracking-wider">
+                    Featured & Clearance Specials
+                  </h3>
+                  <button
+                    onClick={() => setCurrentTab('catalog')}
+                    className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                  >
+                    <span>Explore Catalog</span>
+                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
+
+                <div className="product-grid">
+                  {products.slice(0, 6).map(product => (
+                    <ProductCardItem
+                      key={product.id || product.productId || product.name}
+                      product={product}
+                      cart={cart}
+                      addToCart={addToCart}
+                      removeFromCart={removeFromCart}
+                      storeOpen={storeOpen}
+                      wishlist={wishlist}
+                      toggleWishlist={toggleWishlist}
+                      isDarkMode={false}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Footer */}
+              <footer className="p-6 md:p-10 text-center mt-12 space-y-4 w-full bg-white text-slate-900 border-t border-slate-200 rounded-2xl shadow-sm">
+                <div className="max-w-[1280px] mx-auto space-y-4">
+                  <div className="flex flex-col items-center justify-center space-y-1">
+                    <h4 className="font-serif font-extrabold text-sm sm:text-base text-[#047857]">{STORE_NAME}</h4>
+                    <p className="text-[10px] sm:text-xs text-slate-600">
+                      Main Market, Sector 18 • Counter pickup daily 7 AM – 9 PM
+                    </p>
+                  </div>
+                  <div className="w-full h-px bg-slate-200 my-3"></div>
+                  <div className="flex flex-wrap justify-center gap-6 items-center">
+                    <button onClick={() => setTermsModalOpen(true)} className="flex items-center space-x-1.5 text-[#047857] hover:underline transition-colors cursor-pointer">
+                      <span className="material-symbols-outlined text-[14px]">description</span>
+                      <span className="text-[10px] sm:text-xs font-bold text-slate-900">Terms & Conditions</span>
+                    </button>
+                    <button onClick={() => setPrivacyModalOpen(true)} className="flex items-center space-x-1.5 text-[#047857] hover:underline transition-colors cursor-pointer">
+                      <span className="material-symbols-outlined text-[14px]">security</span>
+                      <span className="text-[10px] sm:text-xs font-bold text-slate-900">Privacy Policy</span>
+                    </button>
+                  </div>
+                  <p className="text-[10px] text-slate-500 pt-2">© {new Date().getFullYear()} Shiv Shakti Flour Mill & Masala Centre. All rights reserved.</p>
+                </div>
+              </footer>
+            </div>
+          )
+        )}
+
+        {/* CATALOG / CATEGORIES TAB - Deep Emerald & Soft Mint Light Mode */}
+        {currentTab === 'catalog' && (
+          <div className="flex flex-col h-[100dvh] max-h-[100dvh] overflow-hidden bg-[#ECFDF5] text-slate-900">
+            {/* Top Header Bar (Clean Light Surface #ECFDF5, zero green background block, zero hard borders) */}
+            <header className="bg-[#ECFDF5] text-[#0F172A] px-4 pt-3 pb-3 flex-shrink-0 space-y-2 border-0 outline-none shadow-2xs">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  {selectedCategory !== "All" && (
+                    <button
+                      onClick={() => setSelectedCategory("All")}
+                      className="w-8 h-8 rounded-full bg-slate-200/80 flex items-center justify-center text-slate-800 hover:bg-slate-300 transition cursor-pointer"
+                      title="Back to All Categories"
+                    >
+                      <span className="material-symbols-outlined text-lg">arrow_back</span>
+                    </button>
+                  )}
+                  <h1 className="font-serif font-extrabold text-lg sm:text-xl text-[#047857] tracking-wide">
+                    {selectedCategory === "All" ? "All Categories" : selectedCategory}
+                  </h1>
+                </div>
+              </div>
+
+              {/* Filter Chips Bar (Only shown when viewing a specific category) */}
+              {selectedCategory !== "All" && (
+                <div className="flex items-center space-x-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[10px] pt-1">
+                  <button
+                    onClick={() => setOnlyClearance(!onlyClearance)}
+                    className={`flex-shrink-0 px-3 py-1.5 rounded-full font-bold transition flex items-center space-x-0.5 ${
+                      onlyClearance ? 'bg-[#047857] text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#047857]'
+                    }`}
+                  >
+                    <span>🔥 Clearance</span>
+                  </button>
+                  <button
+                    onClick={() => setCatalogSortOption(catalogSortOption === 'price_asc' ? 'default' : 'price_asc')}
+                    className={`flex-shrink-0 px-3 py-1.5 rounded-full font-bold transition ${
+                      catalogSortOption === 'price_asc' ? 'bg-[#047857] text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#047857]'
+                    }`}
+                  >
+                    <span>Price ↑</span>
+                  </button>
+                  <button
+                    onClick={() => setCatalogSortOption(catalogSortOption === 'price_desc' ? 'default' : 'price_desc')}
+                    className={`flex-shrink-0 px-3 py-1.5 rounded-full font-bold transition ${
+                      catalogSortOption === 'price_desc' ? 'bg-[#047857] text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#047857]'
+                    }`}
+                  >
+                    <span>Price ↓</span>
+                  </button>
+                  <button
+                    onClick={() => setCatalogSortOption(catalogSortOption === 'discount' ? 'default' : 'discount')}
+                    className={`flex-shrink-0 px-3 py-1.5 rounded-full font-bold transition ${
+                      catalogSortOption === 'discount' ? 'bg-[#047857] text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-[#047857]'
+                    }`}
+                  >
+                    <span>Max Discount</span>
+                  </button>
+                  <button
+                    onClick={() => setSelectedCategory("All")}
+                    className="flex-shrink-0 px-3 py-1.5 rounded-full font-bold bg-slate-200 text-slate-800 hover:bg-slate-300 transition"
+                  >
+                    ✕ View All Categories
+                  </button>
+                </div>
+              )}
+            </header>
+
+            {/* Main Content Body */}
+            <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar p-3 pb-32 bg-[#ECFDF5]">
+              {selectedCategory === "All" && !searchQuery ? (
+                <div className="grid grid-cols-3 gap-3 pb-6">
+                  {[
+                    { title: "Chakki Atta" },
+                    { title: "Indian Spices" },
+                    { title: "Cold-Pressed Oils" },
+                    { title: "Multi-Grains" },
+                    { title: "Breakfast Essentials" },
+                    { title: "Pooja Items" },
+                    { title: "Chutneys & Pickles" },
+                    { title: "Organic Honey" },
+                    { title: "Ready to Cook" },
+                    { title: "Dry Fruits" },
+                    { title: "Baking Ingredients" },
+                    { title: "Herbs & Teas" },
+                    { title: "Salt & Sugar" },
+                    { title: "Dairy & Ghee" }
+                  ].map((cat, idx) => (
+                    <div
+                      key={idx}
+                      onClick={() => setSelectedCategory(cat.title)}
+                      className="bg-white rounded-2xl shadow-sm border-0 p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 hover:shadow-md hover:scale-[1.02] group"
+                    >
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-2 overflow-hidden rounded-2xl bg-[#E6F8EE] p-1">
+                        {getCategorySvgIcon(cat.title)}
+                      </div>
+                      <h3 className="font-serif font-bold text-[11px] sm:text-xs text-[#0F172A] leading-tight group-hover:text-[#047857] transition-colors">
+                        {cat.title}
+                      </h3>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                /* Category Items View / Search Results View */
+                <div>
+                  {filteredCatalogProducts.length === 0 ? (
+                    <div className="bg-white p-8 rounded-2xl text-center space-y-3 shadow-sm border-0">
+                      <span className="material-symbols-outlined text-3xl text-emerald-600">inventory_2</span>
+                      <h3 className="font-bold text-xs text-slate-900">No items found</h3>
+                      <p className="text-[10px] text-slate-500">
+                        {searchQuery ? `No products match "${searchQuery}" in category "${selectedCategory}".` : `No products found in category "${selectedCategory}".`}
+                      </p>
+                      <button
+                        onClick={() => { setSelectedCategory("All"); setSearchQuery(""); setOnlyClearance(false); setCatalogSortOption("default"); }}
+                        className="bg-[#047857] text-white font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer hover:bg-[#065f46] shadow-sm"
+                      >
+                        Reset Filters & View All Categories
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pb-6">
+                      {filteredCatalogProducts.map(product => (
+                        <ProductCardItem
+                          key={product.id}
+                          product={product}
                           cart={cart}
                           addToCart={addToCart}
                           removeFromCart={removeFromCart}
                           storeOpen={storeOpen}
                           wishlist={wishlist}
                           toggleWishlist={toggleWishlist}
-                          allowAddToCart={allowAddToCart}
+                          isDarkMode={false}
                         />
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            ))}
-
-            {/* Dark Charcoal & Gold Footer */}
-            <footer className="bg-[#18191c] text-[#f5f2eb] p-6 md:p-10 text-center border-t border-white/10 mt-12 space-y-4 w-full">
-              <div className="max-w-[1280px] mx-auto space-y-4">
-                <div className="flex flex-col items-center justify-center space-y-1">
-                  <h4 className="font-serif font-extrabold text-sm sm:text-base text-[#e5bc69]">{STORE_NAME}</h4>
-                  <p className="text-[10px] sm:text-xs text-[#a8a39a]">
-                    Main Market, Sector 18 • Counter pickup daily 7 AM – 9 PM
-                  </p>
-                </div>
-                <div className="w-full h-px bg-white/10 my-3"></div>
-                <div className="flex flex-wrap justify-center gap-6 items-center">
-                  <button onClick={() => setTermsModalOpen(true)} className="flex items-center space-x-1.5 text-[#e5bc69] hover:underline transition-colors cursor-pointer">
-                    <span className="material-symbols-outlined text-[14px]">description</span>
-                    <span className="text-[10px] sm:text-xs font-bold text-[#f5f2eb]">Terms & Conditions</span>
-                  </button>
-                  <button onClick={() => setPrivacyModalOpen(true)} className="flex items-center space-x-1.5 text-[#e5bc69] hover:underline transition-colors cursor-pointer">
-                    <span className="material-symbols-outlined text-[14px]">security</span>
-                    <span className="text-[10px] sm:text-xs font-bold text-[#f5f2eb]">Privacy Policy</span>
-                  </button>
-                </div>
-                <p className="text-[10px] text-[#a8a39a] pt-2">© {new Date().getFullYear()} Shiv Shakti Flour Mill & Masala Centre. All rights reserved.</p>
-              </div>
-            </footer>
-          </div>
-          )
-        )}
-
-        {/* CATALOG TAB - Pinned Search/Filters & Isolated Right Grid Scrolling Only */}
-        {currentTab === 'catalog' && (
-          <div className="flex flex-col h-full min-h-0 overflow-hidden bg-[#141210] text-[#f5f2eb]">
-            {/* Pinned Search Input & Filter/Sort Strip (Fixed Dark Container) */}
-            <div className="bg-[#18191c] border border-[#dfb25e]/25 rounded-xl p-3 mb-2 space-y-2 flex-shrink-0">
-              {/* Search Input Form with Metallic Gold Search Button */}
-              <form onSubmit={handleSearchSubmit} className="relative flex items-center w-full bg-[#141210] rounded-xl border border-white/10 focus-within:border-[#e5bc69] shadow-2xs overflow-hidden px-1">
-                <span className="material-symbols-outlined inline-flex items-center justify-center text-[#8f8a80] text-base pl-2 leading-none">search</span>
-                <input
-                  type="text"
-                  placeholder="Search atta, dal, spices, pack size..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-transparent px-2 py-1 focus:outline-none text-[11px] text-[#f5f2eb] placeholder-[#8f8a80]"
-                />
-                <div className="flex items-center space-x-1 pr-1">
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery("")}
-                      className="text-[#8f8a80] hover:text-[#f5f2eb] text-[10px] px-1 font-bold inline-flex items-center justify-center"
-                      title="Clear Search"
-                    >
-                      ✕
-                    </button>
+                      ))}
+                    </div>
                   )}
+                </div>
+              )}
+            </div>
+
+            {/* Floating Bag Bar if cart has items */}
+            {cartItemCount > 0 && (
+              <div className="fixed bottom-16 inset-x-3 z-30 flex justify-center md:hidden">
+                <div className="bg-white text-slate-900 border border-emerald-100 shadow-xl rounded-2xl p-3 flex items-center justify-between w-full max-w-md">
+                  <div className="flex items-center space-x-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#047857] flex items-center justify-center font-bold">
+                      <span className="material-symbols-outlined text-lg">shopping_bag</span>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-xs text-slate-900 leading-tight">Bag Bar</h4>
+                      <p className="text-[10px] text-slate-500 font-medium">{cartItemCount} {cartItemCount === 1 ? 'item' : 'items'} • ₹{cartSubtotal}</p>
+                    </div>
+                  </div>
                   <button
-                    type="submit"
-                    style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                    className="p-1 rounded-lg text-[#141210] font-bold transition shadow-2xs inline-flex items-center justify-center cursor-pointer hover:brightness-105"
-                    title="Search"
+                    onClick={() => setCurrentTab('cart')}
+                    className="bg-[#047857] hover:bg-[#065f46] text-white font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer shadow-sm flex items-center space-x-1"
                   >
-                    <span className="material-symbols-outlined text-xs inline-flex items-center justify-center leading-none">search</span>
+                    <span>View Bag</span>
+                    <span className="material-symbols-outlined text-xs">arrow_forward</span>
                   </button>
                 </div>
-              </form>
-
-              {/* Filter & Sort Bar (Horizontal Gold & Dark Chips) */}
-              <div className="flex items-center space-x-1.5 overflow-x-auto pb-0.5 no-scrollbar text-[10px]">
-                <button
-                  onClick={() => setOnlyClearance(!onlyClearance)}
-                  className={`flex-shrink-0 px-2.5 py-1 rounded-full font-bold transition flex items-center space-x-0.5 ${
-                    onlyClearance ? 'bg-rose-950/80 border border-rose-500 text-rose-300 shadow-2xs' : 'bg-[#1c1d21] border border-white/10 text-[#d6d2c9] hover:border-[#dfb25e]/50 hover:text-[#e5bc69]'
-                  }`}
-                >
-                  <span>🔥 Clearance</span>
-                </button>
-                <button
-                  onClick={() => setCatalogSortOption(catalogSortOption === 'price_asc' ? 'default' : 'price_asc')}
-                  className={`flex-shrink-0 px-2.5 py-1 rounded-full font-bold transition ${
-                    catalogSortOption === 'price_asc' ? 'bg-[#e5bc69]/15 border border-[#e5bc69] text-[#e5bc69] font-semibold' : 'bg-[#1c1d21] border border-white/10 text-[#d6d2c9] hover:border-[#dfb25e]/50 hover:text-[#e5bc69]'
-                  }`}
-                >
-                  <span>Price ↑</span>
-                </button>
-                <button
-                  onClick={() => setCatalogSortOption(catalogSortOption === 'price_desc' ? 'default' : 'price_desc')}
-                  className={`flex-shrink-0 px-2.5 py-1 rounded-full font-bold transition ${
-                    catalogSortOption === 'price_desc' ? 'bg-[#e5bc69]/15 border border-[#e5bc69] text-[#e5bc69] font-semibold' : 'bg-[#1c1d21] border border-white/10 text-[#d6d2c9] hover:border-[#dfb25e]/50 hover:text-[#e5bc69]'
-                  }`}
-                >
-                  <span>Price ↓</span>
-                </button>
-                <button
-                  onClick={() => setCatalogSortOption(catalogSortOption === 'discount' ? 'default' : 'discount')}
-                  className={`flex-shrink-0 px-2.5 py-1 rounded-full font-bold transition ${
-                    catalogSortOption === 'discount' ? 'bg-[#e5bc69]/15 border border-[#e5bc69] text-[#e5bc69] font-semibold' : 'bg-[#1c1d21] border border-white/10 text-[#d6d2c9] hover:border-[#dfb25e]/50 hover:text-[#e5bc69]'
-                  }`}
-                >
-                  <span>Max Discount</span>
-                </button>
               </div>
-            </div>
-
-            {/* Split Pane Container - Locked Dark CATEGORIES Sidebar + Scrollable Right Grid */}
-            <div className="flex gap-2.5 items-start flex-1 min-h-0 overflow-hidden pb-1">
-              {/* Left Vertical Rail (Dark Elevated Panel) */}
-              <div className="w-22 sm:w-26 shrink-0 flex-shrink-0 bg-[#18191c] rounded-xl border border-[#dfb25e]/25 p-1 shadow-2xs h-full overflow-y-auto no-scrollbar">
-                <div className="px-1 py-1.5 text-[8px] font-bold text-[#e5bc69] uppercase tracking-widest text-center">
-                  CATEGORIES
-                </div>
-                <div className="space-y-1.5 py-1">
-                  {CATEGORIES.map((cat, idx) => {
-                    const isSelected = selectedCategory === cat;
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => setSelectedCategory(cat)}
-                        className={`w-full text-center px-1.5 py-2.5 rounded-lg text-[8.5px] transition relative leading-tight block cursor-pointer ${
-                          isSelected ? 'border-l-4 border-[#e5bc69] bg-[#e5bc69]/15 text-[#e5bc69] font-bold shadow-2xs' : 'text-[#d6d2c9] hover:bg-[#1c1d21] hover:text-[#e5bc69]'
-                        }`}
-                      >
-                        <span className="break-words leading-tight block">{cat}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Right Main Pane (Independent Product Card Scroll Container) */}
-              <div className="flex-1 min-w-0 h-full overflow-y-auto no-scrollbar pb-20">
-                {filteredCatalogProducts.length === 0 ? (
-                  <div className="bg-[#18191c] p-6 rounded-2xl text-center space-y-3 border border-white/10 shadow-2xs">
-                    <span className="material-symbols-outlined text-3xl text-[#dfb25e]/70">inventory_2</span>
-                    <h3 className="font-bold text-xs text-[#f5f2eb]">No items found</h3>
-                    <p className="text-[9.5px] text-[#a8a39a]">
-                      {searchQuery ? `No products match "${searchQuery}" in category "${selectedCategory}".` : `No products found in category "${selectedCategory}".`}
-                    </p>
-                    <button
-                      onClick={() => { setSelectedCategory("All"); setSearchQuery(""); setOnlyClearance(false); setCatalogSortOption("default"); }}
-                      style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                      className="text-[#141210] font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer hover:brightness-105 shadow"
-                    >
-                      Reset Filters & Clear Search
-                    </button>
-                  </div>
-                ) : (
-                  <div className="product-grid">
-                    {filteredCatalogProducts.map(product => (
-                      <ProductCardItem
-                        key={product.id}
-                        product={product}
-                        cart={cart}
-                        addToCart={addToCart}
-                        removeFromCart={removeFromCart}
-                        storeOpen={storeOpen}
-                        wishlist={wishlist}
-                        toggleWishlist={toggleWishlist}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
+            )}
           </div>
         )}
 
-        {/* BAG / CART TAB (Premium Artisanal Dark Charcoal & Metallic Gold) */}
+        {/* BAG / CART TAB - Deep Emerald & Soft Mint Light Mode */}
         {currentTab === 'cart' && (
-          <div className="space-y-4 max-w-2xl mx-auto">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h2 className="text-xl font-bold text-[#f5f2eb]">
-                Your Pickup Bag <span className="text-[#e5bc69]">({cartItemCount} {cartItemCount === 1 ? 'Item' : 'Items'})</span>
-              </h2>
+          <div className="space-y-4 max-w-2xl mx-auto pb-32">
+            <div className="flex items-center justify-between pb-2 pt-1">
+              <div className="flex items-center space-x-2">
+                <h1 className="font-serif font-extrabold text-lg sm:text-xl text-[#047857] tracking-wide">
+                  My Bag <span className="text-slate-600 font-semibold text-xs sm:text-sm font-sans">({cartItemCount} {cartItemCount === 1 ? 'Item' : 'Items'})</span>
+                </h1>
+              </div>
               {cartItemCount > 0 && (
-                <button onClick={clearCart} className="text-xs text-rose-400 font-bold hover:underline cursor-pointer">
+                <button onClick={clearCart} className="text-xs text-rose-600 font-bold hover:underline cursor-pointer">
                   Clear All
                 </button>
               )}
             </div>
 
             {cartItemsList.length === 0 ? (
-              <div className="bg-[#18191c] p-10 rounded-2xl text-center space-y-4 border border-[#dfb25e]/30 shadow-xl">
-                <div className="bg-[#e5bc69]/10 border border-[#dfb25e]/35 text-[#e5bc69] w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+              <div className="bg-white p-10 rounded-3xl text-center space-y-4 shadow-sm border-0">
+                <div className="bg-[#ECFDF5] text-[#047857] w-16 h-16 rounded-full flex items-center justify-center mx-auto shadow-2xs">
                   <span className="material-symbols-outlined text-3xl">shopping_bag</span>
                 </div>
-                <h3 className="font-bold text-lg text-[#f5f2eb]">Your Pickup Bag is Empty</h3>
-                <p className="text-sm text-[#a8a39a] max-w-sm mx-auto">
+                <h3 className="font-bold text-lg text-slate-900">Your Pickup Bag is Empty</h3>
+                <p className="text-sm text-slate-500 max-w-sm mx-auto">
                   Add daily flour, spices, or groceries to prepare for express store counter pickup.
                 </p>
                 <button
                   onClick={() => setCurrentTab('catalog')}
-                  style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                  className="text-[#141210] font-bold rounded-full px-6 py-2.5 text-xs uppercase tracking-wider transition shadow-lg hover:brightness-105 cursor-pointer inline-flex items-center space-x-2"
+                  className="text-white font-bold rounded-full px-6 py-2.5 text-xs uppercase tracking-wider transition shadow-md hover:bg-[#065f46] cursor-pointer inline-flex items-center space-x-2 bg-[#047857]"
                 >
                   <span>Browse Store Catalog</span>
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -3091,40 +3420,138 @@ function App() {
               </div>
             ) : (
               <div className="space-y-4">
-                {/* Cart Items List */}
-                <div className="bg-[#1c1d21] rounded-xl shadow-lg border border-white/10 divide-y divide-white/5 overflow-hidden">
+                {/* Cart Item Cards (Borderless White Cards #FFFFFF on #ECFDF5) */}
+                <div className="space-y-3">
                   {cartItemsList.map(({ product, qty, total }) => (
-                    <div key={product.id} className="p-3 sm:p-4 flex items-center justify-between space-x-3">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#141210] border border-white/5 overflow-hidden flex-shrink-0">
-                        <ProductImage src={resolveProductImageUrl(product)} alt={product.name} itemId={product.id} className="w-full h-full object-cover" />
+                    <div key={product.id} className="bg-white rounded-2xl shadow-sm border-0 p-3 sm:p-4 relative flex items-center justify-between space-x-3">
+                      {/* Top-right remove button */}
+                      <button
+                        onClick={() => removeFromCart(product)}
+                        className="absolute top-2.5 right-3 text-slate-400 hover:text-rose-600 text-xs font-bold cursor-pointer"
+                        title="Remove Item"
+                      >
+                        ✕
+                      </button>
+
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#ECFDF5] overflow-hidden flex-shrink-0 p-1 flex items-center justify-center">
+                        <ProductImage src={resolveProductImageUrl(product)} alt={product.name} itemId={product.id} className="w-full h-full object-contain" />
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-xs sm:text-sm text-[#f5f2eb] truncate leading-tight">{product.name}</h4>
-                        <p className="text-[10px] sm:text-xs text-[#a8a39a]">{product.unit} • ₹{product.storePrice} each</p>
-                        <div className="text-xs sm:text-sm font-extrabold text-[#e5bc69] font-mono-num leading-tight mt-0.5">₹{total}</div>
+
+                      <div className="flex-1 min-w-0 pr-4">
+                        <h4 className="font-serif font-bold text-xs sm:text-sm text-slate-900 truncate leading-tight">{product.name}</h4>
+                        <p className="text-[10px] sm:text-xs text-slate-500 font-medium mt-0.5">Freshly Milled • {product.unit || "5kg"}</p>
+                        <div className="text-xs sm:text-sm font-black text-slate-900 font-mono-num mt-1">₹{product.storePrice || product.price || 190}</div>
+
+                        {/* Solid emerald pill quantity stepper */}
+                        <div className="flex items-center justify-between bg-[#047857] text-white rounded-lg px-2.5 py-1 space-x-2 shadow-xs w-24 mt-2">
+                          <button onClick={() => removeFromCart(product)} className="font-black text-xs cursor-pointer hover:opacity-80">-</button>
+                          <span className="font-black text-xs font-mono-num">{qty}</span>
+                          <button onClick={() => addToCart(product)} className="font-black text-xs cursor-pointer hover:opacity-80">+</button>
+                        </div>
                       </div>
-                      <div className="flex items-center space-x-2 bg-[#141210] border border-[#dfb25e]/30 px-2 py-1 rounded-lg shrink-0">
-                        <button onClick={() => removeFromCart(product)} className="text-[#f5f2eb] hover:text-[#e5bc69] font-extrabold px-1 text-xs cursor-pointer">-</button>
-                        <span className="font-extrabold text-[#e5bc69] text-xs w-4 text-center font-mono-num">{qty}</span>
-                        <button onClick={() => addToCart(product)} className="text-[#f5f2eb] hover:text-[#e5bc69] font-extrabold px-1 text-xs cursor-pointer">+</button>
+
+                      {/* Right side line total */}
+                      <div className="text-right shrink-0">
+                        <span className="text-[10px] text-slate-400 block font-bold">Total</span>
+                        <span className="text-xs sm:text-sm font-black text-[#047857] font-mono-num">₹{total}</span>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                {/* Pickup Slot Selection */}
-                <div className="bg-[#18191c] p-4 rounded-xl shadow-lg border border-white/10 space-y-2.5">
-                  <h3 className="font-bold text-xs sm:text-sm text-[#f5f2eb] flex items-center space-x-1.5">
-                    <span className="material-symbols-outlined text-[#e5bc69] text-base">schedule</span>
-                    <span>Select Express Pickup Time</span>
+                {/* Best Offers For You Section */}
+                <div className="space-y-2">
+                  <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
+                    Best Offers For You
                   </h3>
+                  <div className="bg-white rounded-2xl shadow-sm border-0 p-4 flex items-center justify-between space-x-3">
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] uppercase tracking-wider">
+                        Use Code: {appliedCouponCode || (coupons[0] ? coupons[0].code : "ATTA10")}
+                      </span>
+                      <h4 className="text-xs sm:text-sm font-black text-slate-900 mt-1.5">
+                        {appliedCouponCode ? `Applied: ${appliedCouponCode}` : (coupons[0] ? renderCouponDiscountFlat(coupons[0]) : "10% OFF on Atta")}
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const targetCode = appliedCouponCode || (coupons[0] ? coupons[0].code : "ATTA10");
+                        setCouponInput(targetCode);
+                        setAppliedCouponCode(targetCode);
+                        setCouponSuccess(`Coupon ${targetCode} applied!`);
+                        setCouponError("");
+                      }}
+                      className="bg-[#047857] hover:bg-[#065f46] text-[#FBBF24] font-extrabold text-xs px-5 py-2 rounded-full shadow-xs transition cursor-pointer shrink-0"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                  {couponError && <p className="text-xs text-rose-600 font-bold">{couponError}</p>}
+                  {couponSuccess && <p className="text-xs text-[#047857] font-bold">{couponSuccess}</p>}
+                </div>
 
-                  <div className="grid grid-cols-4 gap-2 w-full">
+                {/* Manual Coupon Input + Apply + Remove Controls */}
+                <div className="bg-white rounded-2xl shadow-sm border-0 p-4 space-y-3">
+                  <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
+                    Apply Store Coupon Code
+                  </h3>
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      placeholder="Enter coupon code (e.g. ATTA10)"
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value)}
+                      className="flex-1 bg-[#ECFDF5] px-3.5 py-2 rounded-xl text-xs font-bold uppercase focus:outline-none focus:ring-2 focus:ring-[#047857] text-slate-900 placeholder-slate-400 border-0 outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleApplyCoupon}
+                      className="bg-[#047857] hover:bg-[#065f46] text-white font-extrabold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                  {couponError && <p className="text-xs text-rose-600 font-bold">{couponError}</p>}
+                  {couponSuccess && <p className="text-xs text-[#047857] font-bold">{couponSuccess}</p>}
+                  {appliedCouponCode && (
+                    <div className="flex items-center justify-between bg-[#ECFDF5] px-3.5 py-2 rounded-xl text-xs text-[#047857] font-extrabold border-0">
+                      <span>Applied: {appliedCouponCode}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAppliedCouponCode("");
+                          setCouponSuccess("");
+                          setCouponError("");
+                          setCouponInput("");
+                          showToast("Coupon removed");
+                        }}
+                        className="text-rose-600 hover:underline cursor-pointer font-black"
+                      >
+                        Remove ✕
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Time Selection Slider / Slot Selector */}
+                <div className="bg-white rounded-2xl shadow-sm border-0 p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900 flex items-center space-x-1.5">
+                      <span className="material-symbols-outlined text-[#047857] text-base">schedule</span>
+                      <span>Select Express Pickup Time</span>
+                    </h3>
+                    <span className="text-xs font-bold text-[#047857] bg-[#ECFDF5] px-2.5 py-1 rounded-full font-mono-num">
+                      {selectedSlot || 'In 30 Mins'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
                     {[
-                      { id: "In 30 Mins", label: "30 Mins", sub: "Express" },
-                      { id: "In 1 Hour", label: "1 Hour", sub: "Standard" },
-                      { id: "Today 4:00 PM - 6:00 PM", label: "4-6 PM", sub: "Evening" },
-                      { id: "Today 6:00 PM - 8:00 PM", label: "6-8 PM", sub: "Night" }
+                      { id: "In 30 Mins", label: "30 Mins", sub: "Express Pickup" },
+                      { id: "In 1 Hour", label: "1 Hour", sub: "Standard Pickup" },
+                      { id: "Today 4:00 PM - 6:00 PM", label: "4:00 PM - 6:00 PM", sub: "Evening Slot" },
+                      { id: "Today 6:00 PM - 8:00 PM", label: "6:00 PM - 8:00 PM", sub: "Night Slot" }
                     ].map((slot) => {
                       const isSelected = selectedSlot === slot.id || selectedSlot.includes(slot.label);
                       return (
@@ -3132,17 +3559,16 @@ function App() {
                           key={slot.id}
                           type="button"
                           onClick={() => setSelectedSlot(slot.id)}
-                          className={`aspect-square p-1.5 rounded-xl border flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
+                          className={`p-2.5 rounded-xl border-0 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-[#e5bc69]/15 border-2 border-[#e5bc69] text-[#e5bc69] shadow-2xs font-black'
-                              : 'bg-[#1c1d21] border-white/10 text-[#a8a39a] hover:border-[#dfb25e]/40 hover:text-[#f5f2eb] font-bold'
+                              ? 'bg-[#047857] text-white shadow-md font-black scale-[1.02]'
+                              : 'bg-[#ECFDF5] text-slate-700 hover:bg-slate-100 font-bold'
                           }`}
                         >
-                          <span className="text-[11px] mb-0.5 leading-none">⚡</span>
-                          <span className="text-[9px] sm:text-[10px] font-black leading-tight block tracking-tight">
+                          <span className="text-xs sm:text-sm font-black leading-tight block">
                             {slot.label}
                           </span>
-                          <span className="text-[7.5px] font-extrabold text-[#a8a39a] mt-0.5 uppercase tracking-wider block">
+                          <span className={`text-[9px] uppercase tracking-wider block mt-0.5 ${isSelected ? 'text-emerald-100' : 'text-slate-500'}`}>
                             {slot.sub}
                           </span>
                         </button>
@@ -3151,343 +3577,622 @@ function App() {
                   </div>
                 </div>
 
-                {/* Apply Coupon Input */}
-                <div className="bg-[#18191c] p-4 rounded-xl shadow-lg border border-white/10 space-y-2.5">
-                  <h3 className="font-bold text-xs sm:text-sm text-[#f5f2eb]">Apply Store Coupon</h3>
-                  <div className="flex space-x-2">
-                    <input
-                      type="text"
-                      placeholder="ENTER COUPON CODE (E.G. ATTA50)"
-                      value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value)}
-                      className="flex-1 bg-[#141210] px-3 py-1.5 rounded-lg border border-white/10 text-xs font-bold uppercase focus:outline-none focus:border-[#e5bc69] text-[#f5f2eb] placeholder-[#8f8a80]"
-                    />
-                    <button
-                      onClick={handleApplyCoupon}
-                      style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                      className="text-[#141210] font-extrabold px-4 py-1.5 rounded-lg text-xs shadow hover:brightness-105 transition cursor-pointer"
-                    >
-                      Apply
-                    </button>
-                  </div>
-                  {couponError && <p className="text-xs text-rose-400 font-bold">{couponError}</p>}
-                  {couponSuccess && <p className="text-xs text-[#e5bc69] font-bold">{couponSuccess}</p>}
-                  {appliedCouponCode && (
-                    <div className="flex items-center justify-between bg-[#e5bc69]/15 p-2 rounded-lg border border-[#e5bc69]/40 text-xs text-[#e5bc69] font-bold">
-                      <span>Applied: {appliedCouponCode}</span>
-                      <button onClick={() => setAppliedCouponCode("")} className="text-rose-400 hover:underline cursor-pointer">Remove</button>
-                    </div>
-                  )}
-
-                  {/* Slim Horizontal Coupon Bars */}
-                  {coupons.filter(c => c.isActive !== false).length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-white/5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold text-[#a8a39a] uppercase tracking-wider">Available Store Offers</span>
-                        {coupons.filter(c => c.isActive !== false).length > 2 && (
-                          <button
-                            type="button"
-                            onClick={() => setShowAllCoupons(!showAllCoupons)}
-                            className="text-[#e5bc69] font-extrabold text-[10px] hover:underline cursor-pointer"
-                          >
-                            {showAllCoupons ? "Show Less ▲" : `View All Coupons (${coupons.filter(c => c.isActive !== false).length}) ▼`}
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="space-y-1.5">
-                        {(showAllCoupons
-                          ? coupons.filter(c => c.isActive !== false)
-                          : coupons.filter(c => c.isActive !== false).slice(0, 2)
-                        ).map((coupon, idx) => (
-                          <div
-                            key={coupon.id || idx}
-                            className="flex items-center justify-between bg-[#1c1d21] border border-white/10 px-3 py-2 rounded-lg text-xs transition hover:border-[#dfb25e]/40"
-                          >
-                            <div className="flex items-center space-x-2 min-w-0">
-                              <span className="bg-[#e5bc69] text-[#141210] text-[9px] font-black px-2 py-0.5 rounded tracking-wide shrink-0 uppercase">
-                                {coupon.code}
-                              </span>
-                              <span className="font-bold text-[#d6d2c9] truncate">
-                                {renderCouponDiscountFlat(coupon)}
-                                {coupon.applicableCategory ? ` on ${coupon.applicableCategory}` : ''}
-                              </span>
-                              {coupon.minSubtotal > 0 && (
-                                <span className="text-[9px] font-semibold text-[#a8a39a] shrink-0">
-                                  Min ₹{coupon.minSubtotal}
-                                </span>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCouponInput(coupon.code);
-                                setAppliedCouponCode(coupon.code);
-                                setCouponSuccess(`Coupon ${coupon.code} applied!`);
-                                setCouponError("");
-                              }}
-                              className="text-[#e5bc69] font-extrabold text-xs hover:underline shrink-0 ml-2 cursor-pointer"
-                            >
-                              Apply
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Bill Summary */}
-                <div className="bg-[#18191c] p-4 rounded-xl shadow-lg border border-white/10 space-y-2">
-                  <h3 className="font-bold text-xs sm:text-sm text-[#f5f2eb]">Bill Details</h3>
-                  <div className="space-y-1.5 text-xs text-[#a8a39a]">
+                {/* Bill Details Card (Soft Cream-Ivory #FBF8F3) */}
+                <div className="bg-[#FBF8F3] rounded-3xl p-5 shadow-sm border-0 space-y-3">
+                  <h3 className="font-serif font-extrabold text-sm sm:text-base text-[#B45309]">
+                    Bill Details
+                  </h3>
+                  <div className="space-y-2 text-xs text-slate-600 font-medium">
                     <div className="flex justify-between">
-                      <span>Items Subtotal</span>
-                      <span className="font-mono-num font-bold text-[#f5f2eb]">₹{cartSubtotal}</span>
+                      <span>Subtotal</span>
+                      <span className="font-mono-num font-bold text-slate-900">₹{cartSubtotal}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Delivery Fee</span>
+                      <span className="font-mono-num font-bold text-slate-900">₹{cartSubtotal > 500 ? 0 : 30}</span>
                     </div>
                     {discountAmount > 0 && (
-                      <div className="flex justify-between text-[#e5bc69] font-bold">
+                      <div className="flex justify-between text-[#047857] font-bold">
                         <span>Coupon Discount</span>
                         <span className="font-mono-num">-₹{discountAmount}</span>
                       </div>
                     )}
-                    <div className="flex justify-between">
-                      <span>Express Store Pickup Fee</span>
-                      <span className="text-[#e5bc69] font-bold">FREE</span>
+                    <div className="w-full h-px bg-slate-200 my-1"></div>
+                    <div className="flex justify-between font-black text-sm sm:text-base text-slate-900">
+                      <span>Grand Total</span>
+                      <span className="font-mono-num text-[#047857]">₹{finalTotal}</span>
                     </div>
-                    <div className="pt-2 border-t border-white/10 flex justify-between font-extrabold text-sm text-[#f5f2eb]">
-                      <span>To Pay at Store Counter</span>
-                      <span className="text-[#e5bc69] font-mono-num text-base font-black">₹{finalTotal}</span>
-                    </div>
+                    {discountAmount > 0 && (
+                      <p className="text-[11px] font-extrabold text-[#047857] pt-1">
+                        You saved ₹{discountAmount} on this order!
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                {/* Place Order CTA */}
-                <button
-                  onClick={handleCheckout}
-                  disabled={!storeOpen}
-                  style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                  className="w-full text-[#141210] font-black py-3 rounded-xl shadow-xl transition text-sm flex items-center justify-center space-x-2 hover:brightness-105 cursor-pointer disabled:bg-slate-700 disabled:text-slate-500"
-                >
-                  <span className="material-symbols-outlined text-base">check_circle</span>
-                  <span>Confirm Pickup Order (₹{finalTotal})</span>
-                </button>
+                {/* Checkout Bar Strip */}
+                <div className="bg-white rounded-2xl p-4 shadow-md border-0 flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Checkout Bar</span>
+                    <span className="text-sm sm:text-base font-black text-slate-900 font-mono-num">Grand Total ₹{finalTotal}</span>
+                  </div>
+                  <button
+                    onClick={handleCheckout}
+                    disabled={!storeOpen}
+                    className="bg-[#047857] hover:bg-[#065f46] text-[#FBBF24] font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-md cursor-pointer disabled:bg-slate-300 disabled:text-slate-500"
+                  >
+                    Proceed to Checkout
+                  </button>
+                </div>
               </div>
             )}
           </div>
         )}
 
-        {/* ORDERS TAB (Premium Artisanal Dark Charcoal & Metallic Gold) */}
+        {/* ORDERS TAB - Deep Emerald & Soft Mint Light Mode */}
         {currentTab === 'orders' && (
-          <div className="space-y-4 max-w-2xl mx-auto">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h2 className="text-xl font-bold text-[#f5f2eb]">
-                Your Store Pickup Orders <span className="text-[#e5bc69]">({userOrders.length})</span>
-              </h2>
-              <span className="text-xs font-medium text-[#a8a39a]">Tap Order ID to View Pass</span>
+          <div className="space-y-4 max-w-3xl mx-auto pb-24">
+            {/* Clean Header without banner block, search bar, location indicator, or notification button */}
+            <div className="flex items-center justify-between pb-2 pt-1">
+              <div className="flex items-center space-x-2">
+                <h1 className="font-serif font-extrabold text-lg sm:text-xl text-[#047857] tracking-wide">
+                  All My Orders <span className="text-slate-600 font-semibold text-xs sm:text-sm font-sans">({userOrders.length})</span>
+                </h1>
+              </div>
+              <span className="text-xs font-semibold text-[#B45309]">Tap Order ID to View Pass</span>
             </div>
 
             {!user ? (
-              <div className="bg-[#18191c] p-8 rounded-2xl text-center space-y-3 border border-[#dfb25e]/30 shadow-xl">
-                <span className="material-symbols-outlined text-4xl text-[#e5bc69]">lock</span>
-                <h3 className="font-bold text-sm text-[#f5f2eb]">Login to View Orders</h3>
-                <p className="text-xs text-[#a8a39a] font-medium">Sign in to see active pickup passes, order progress, and history.</p>
+              <div className="bg-white p-8 rounded-3xl text-center space-y-3 shadow-sm border-0">
+                <span className="material-symbols-outlined text-4xl text-[#047857]">lock</span>
+                <h3 className="font-bold text-sm text-slate-900">Login to View Orders</h3>
+                <p className="text-xs text-slate-500 font-medium">Sign in to see active pickup passes, order progress, and history.</p>
                 <button
                   onClick={() => openAuthModal()}
-                  style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                  className="text-[#141210] font-bold px-5 py-2 rounded-xl text-xs shadow hover:brightness-105 transition cursor-pointer"
+                  className="text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md transition cursor-pointer bg-[#047857] hover:bg-[#065f46]"
                 >
                   Login / Sign Up
                 </button>
               </div>
-            ) : userOrders.length === 0 ? (
-              <div className="bg-[#18191c] p-8 rounded-2xl text-center space-y-3 border border-[#dfb25e]/30 shadow-xl">
-                <span className="material-symbols-outlined text-4xl text-[#e5bc69]">receipt_long</span>
-                <h3 className="font-bold text-sm text-[#f5f2eb]">No Orders Placed Yet</h3>
-                <p className="text-xs text-[#a8a39a]">Your pickup orders will appear here with single-use QR passes.</p>
+            ) : filteredUserOrders.length === 0 ? (
+              <div className="bg-white p-8 rounded-3xl text-center space-y-3 shadow-sm border-0">
+                <span className="material-symbols-outlined text-4xl text-[#047857]">receipt_long</span>
+                <h3 className="font-bold text-sm text-slate-900">No Orders Found</h3>
+                <p className="text-xs text-slate-500">Your pickup orders will appear here with single-use QR passes.</p>
               </div>
             ) : (
               <div className="space-y-3">
-                {userOrders.map((order, index) => {
+                {filteredUserOrders.map((order, index) => {
                   const idStr = order.orderId || order.id || `ORD-${index}`;
                   const isExpanded = expandedOrderId === idStr;
                   const itemsList = getOrderItemsList(order);
                   const totalItemsCount = getOrderTotalItemsCount(order, itemsList);
                   const formattedDate = formatOrderDateTime(order);
-                  const isDelivered = order.status && (
-                    order.status.toUpperCase() === 'DELIVERED' ||
-                    order.status.toUpperCase() === 'COMPLETED'
-                  );
+                  const statusUpper = String(order.status || 'Order Placed').toUpperCase();
+                  const isDelivered = statusUpper === 'DELIVERED' || statusUpper === 'COMPLETED';
+                  const isOutForDelivery = statusUpper.includes('OUT FOR DELIVERY') || statusUpper.includes('DISPATCHED');
+                  const isPlaced = statusUpper.includes('PLACED') || statusUpper.includes('PENDING') || statusUpper.includes('CONFIRMED');
 
                   return (
-                    <div key={idStr} className="bg-[#18191c] rounded-2xl shadow-lg border border-[#dfb25e]/25 hover:border-[#dfb25e]/55 overflow-hidden transition-all duration-300">
-                      {/* Compact Order ID Header Row - Click to Toggle */}
-                      <div
-                        onClick={() => setExpandedOrderId(isExpanded ? "" : idStr)}
-                        className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-white/5 transition"
-                      >
-                        <div className="flex items-center space-x-3 min-w-0">
-                          <div className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 bg-[#e5bc69]/10 border border-[#dfb25e]/35 text-[#e5bc69]">
-                            <span className="material-symbols-outlined text-base">
-                              {isDelivered ? 'task_alt' : 'receipt'}
-                            </span>
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex items-center space-x-2">
-                              <span className="text-sm font-mono-num font-bold text-[#f5f2eb] hover:text-[#e5bc69] truncate">
-                                #{idStr}
-                              </span>
-                              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                                isDelivered
-                                  ? 'bg-[#e5bc69]/15 border border-[#dfb25e]/40 text-[#e5bc69]'
-                                  : order.status === 'Ready for Pickup'
-                                  ? 'bg-[#e5bc69] text-[#141210] font-black'
-                                  : order.status === 'Cancelled'
-                                  ? 'bg-rose-950/80 border border-rose-500 text-rose-300'
-                                  : 'bg-[#1c1d21] border border-white/10 text-[#d6d2c9]'
-                              }`}>
-                                {order.status || 'Order Placed'}
-                              </span>
-                            </div>
-                            <p className="text-xs text-[#a8a39a] font-medium truncate mt-0.5">
-                              <span className="text-[#e5bc69] font-bold">₹{order.totalAmount || order.finalTotal || 0}</span> • {totalItemsCount} {totalItemsCount === 1 ? 'Item' : 'Items'} {formattedDate ? `• ${formattedDate}` : ''}
-                            </p>
-                          </div>
-                        </div>
+                    <div key={idStr} className="bg-white rounded-2xl shadow-sm border-0 overflow-hidden transition-all duration-300 p-4 space-y-3">
+                      {/* Top Row: Order ID + Status Badge */}
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs sm:text-sm font-mono-num font-black text-slate-900">
+                          Order ID: #{idStr}
+                        </span>
+                        <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                          isDelivered
+                            ? 'bg-[#047857] text-white shadow-2xs'
+                            : isOutForDelivery
+                            ? 'bg-[#D97706] text-white shadow-2xs'
+                            : order.status === 'Cancelled'
+                            ? 'bg-rose-100 text-rose-700'
+                            : 'bg-[#FEF08A] text-[#854D0E] shadow-2xs'
+                        }`}>
+                          {order.status || 'Order Placed'}
+                        </span>
+                      </div>
 
-                        <div className="flex items-center space-x-1.5 shrink-0">
-                          <span className="text-xs font-semibold text-[#e5bc69] hover:text-[#f0c97a] hidden sm:inline">
-                            {isExpanded ? 'Hide Details' : (isDelivered ? 'View Order' : 'View Pass')}
-                          </span>
-                          <span className="material-symbols-outlined text-[#a8a39a] text-lg transition-transform duration-300">
-                            {isExpanded ? 'expand_less' : 'expand_more'}
-                          </span>
+                      {/* Second Row: Date & Total */}
+                      <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+                        <span>Date: {formattedDate || 'Today'}</span>
+                        <span className="font-mono-num text-slate-700 font-bold">₹{order.totalAmount || order.finalTotal || 0}</span>
+                      </div>
+
+                      {/* Items Summary Section */}
+                      <div className="bg-[#ECFDF5] p-3 rounded-xl space-y-1.5">
+                        <div className="flex items-center justify-between text-xs font-bold text-slate-900">
+                          <span className="truncate pr-2">{itemsList.map(i => i.name).join(', ') || `${totalItemsCount} Items`}</span>
+                          <span className="font-mono-num text-[#047857] shrink-0">({totalItemsCount} {totalItemsCount === 1 ? 'Item' : 'Items'})</span>
                         </div>
                       </div>
 
-                      {/* Expandable Order Detail Card View */}
+                      {/* Optional Delivery Partner Strip */}
+                      {(order.deliveryPartner || order.riderName || isOutForDelivery) && (
+                        <div className="bg-[#ECFDF5] p-2.5 rounded-xl flex items-center justify-between text-xs">
+                          <div className="flex items-center space-x-2">
+                            <span className="material-symbols-outlined text-sm text-[#047857]">delivery_dining</span>
+                            <span className="font-bold text-slate-800">Rider: {order.deliveryPartner || order.riderName || "Rajesh Kumar (Express Partner)"}</span>
+                          </div>
+                          <button
+                            onClick={() => window.open('tel:+919999999999', '_blank')}
+                            className="w-8 h-8 rounded-full bg-[#047857] text-white flex items-center justify-center hover:bg-[#065f46] transition cursor-pointer shadow-xs"
+                            title="Call Rider"
+                          >
+                            <span className="material-symbols-outlined text-sm">call</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Hairline Divider */}
+                      <div className="w-full h-px bg-slate-100 my-1"></div>
+
+                      {/* Expandable Order Detail View */}
                       {isExpanded && (
-                        <div className="p-4 bg-[#141210] border-t border-white/10 space-y-3 animate-fadeIn">
-                          {/* Single-Use QR Pass: Only rendered for active non-delivered orders */}
+                        <div className="space-y-3 pt-1 animate-fadeIn">
                           {!isDelivered ? (
-                            <div className="bg-[#18191c] p-4 rounded-xl border border-[#dfb25e]/30 text-center space-y-2 shadow-md">
-                              <p className="text-[10px] font-bold text-[#e5bc69] uppercase tracking-wider">
+                            <div className="bg-[#ECFDF5] p-4 rounded-xl text-center space-y-2 border-0 shadow-2xs">
+                              <p className="text-[10px] font-extrabold text-[#047857] uppercase tracking-wider">
                                 Single-Use Pickup Pass
                               </p>
                               <div className="flex justify-center py-1">
-                                <div className="bg-white p-2 rounded-lg inline-block shadow-md">
-                                  <QRCodeDisplay value={`${window.location.protocol}//${window.location.host}/?verifyId=${idStr}`} size={130} />
+                                <div className="bg-white p-2 rounded-lg inline-block shadow-sm">
+                                  <QRCodeDisplay value={`${window.location.protocol}//${window.location.host}/?verifyId=${idStr}`} size={120} />
                                 </div>
                               </div>
-                              <p className="text-[10px] text-[#a8a39a]">
+                              <p className="text-[10px] text-slate-600">
                                 Show this QR code at store counter for instant verification
                               </p>
                             </div>
                           ) : (
-                            <div className="bg-[#18191c] p-3 rounded-xl border border-white/10 text-center shadow-sm">
-                              <p className="text-xs font-bold text-[#a8a39a]">
+                            <div className="bg-emerald-50 p-2.5 rounded-xl text-center shadow-2xs">
+                              <p className="text-xs font-bold text-[#047857]">
                                 ✓ Order Delivered • Pickup Pass Deactivated 🔒
                               </p>
                             </div>
                           )}
 
-                          {/* Items List & Per-Item Cost */}
-                          <div className="bg-[#18191c] p-3.5 rounded-xl border border-white/10 space-y-2 shadow-sm">
-                            <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#e5bc69]">
-                              Ordered Items ({itemsList.length})
-                            </h4>
-                            <div className="divide-y divide-white/5">
-                              {itemsList.map((item, idx) => (
-                                <div key={idx} className="py-2 flex items-center justify-between text-xs">
-                                  <div className="min-w-0 pr-2">
-                                    <p className="font-bold text-[#f5f2eb] truncate text-xs">{item.name}</p>
-                                    <p className="text-[10px] text-[#a8a39a]">{item.unit} × {item.qty}</p>
-                                  </div>
-                                  {item.price > 0 && (
-                                    <span className="font-mono-num font-bold text-[#e5bc69] text-xs shrink-0">
-                                      ₹{item.price * item.qty}
-                                    </span>
-                                  )}
-                                </div>
-                              ))}
+                          {/* Bill summary */}
+                          <div className="bg-slate-50 p-3 rounded-xl space-y-1 text-xs text-slate-600">
+                            <div className="flex justify-between font-bold text-slate-900">
+                              <span>Total Amount</span>
+                              <span className="font-mono-num text-[#047857]">₹{order.totalAmount || order.finalTotal || 0}</span>
                             </div>
+                            <p className="text-[10px] text-slate-500">Pickup Slot: ⚡ {order.pickupSlot || 'In 30 Mins'} • {order.storeLocation || shopLocation}</p>
                           </div>
-
-                          {/* Bill & Offer / Coupon Summary */}
-                          <div className="bg-[#18191c] p-3.5 rounded-xl border border-white/10 space-y-1.5 text-xs text-[#a8a39a] shadow-sm">
-                            <div className="flex justify-between">
-                              <span>Items Subtotal</span>
-                              <span className="font-mono-num font-bold text-[#f5f2eb]">
-                                ₹{order.mrpAmount || order.subtotal || order.totalAmount || 0}
-                              </span>
-                            </div>
-
-                            {(order.discountAmount > 0 || order.appliedCoupon || order.couponCode) && (
-                              <div className="flex justify-between text-[#e5bc69] font-bold">
-                                <span>Offer / Coupon ({order.appliedCoupon || order.couponCode || 'Applied'})</span>
-                                <span className="font-mono-num">-₹{order.discountAmount || 0}</span>
-                              </div>
-                            )}
-
-                            <div className="flex justify-between">
-                              <span>Express Store Counter Pickup</span>
-                              <span className="text-[#e5bc69] font-bold">FREE</span>
-                            </div>
-
-                            <div className="pt-2 border-t border-white/10 flex justify-between font-extrabold text-xs text-[#f5f2eb]">
-                              <span>Total Paid / Payable</span>
-                              <span className="text-[#e5bc69] font-mono-num text-sm font-black">
-                                ₹{order.totalAmount || order.finalTotal || 0}
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Pickup Slot & Location */}
-                          <div className="bg-[#18191c] p-3.5 rounded-xl border border-white/10 text-xs text-[#a8a39a] space-y-1 shadow-sm">
-                            <p><span className="font-bold text-[#f5f2eb]">Pickup Slot:</span> ⚡ {order.pickupSlot || 'In 30 Mins'}</p>
-                            <p><span className="font-bold text-[#f5f2eb]">Location:</span> {order.storeLocation || shopLocation}</p>
-                          </div>
-
-                          {/* Pre-Pickup Modify & Cancel Management */}
-                          {!isDelivered && order.status !== 'Cancelled' && (
-                            <div className="bg-[#18191c] p-3.5 rounded-xl border border-white/10 space-y-2 shadow-sm">
-                              {(() => {
-                                const pickupTime = order.pickupTimeMillis || (order.timestamp + 2 * 3600 * 1000);
-                                const cutoffTime = pickupTime - (20 * 60 * 1000);
-                                const canModifyOrCancel = Date.now() < cutoffTime;
-                                if (!canModifyOrCancel && !isAdmin) {
-                                  return (
-                                    <p className="text-[10px] font-bold text-amber-300 bg-amber-950/60 p-2 rounded-lg border border-amber-500/40">
-                                      🔒 Modification & cancellation locked (within 20 mins of pickup or order processed).
-                                    </p>
-                                  );
-                                }
-                                return (
-                                  <div className="flex items-center space-x-2">
-                                    <button
-                                      onClick={() => {
-                                        const baseItems = getOrderItemsList(order).map(it => ({ ...it, qty: Number(it.qty || 1), price: Number(it.price || it.storePrice || 100) }));
-                                        setModifyingOrder({ ...order, editableItems: baseItems });
-                                      }}
-                                      className="flex-1 bg-blue-900/60 hover:bg-blue-800 border border-blue-500/40 text-blue-200 text-xs font-bold py-2 rounded-xl transition shadow flex items-center justify-center space-x-1 cursor-pointer"
-                                    >
-                                      <span className="material-symbols-outlined text-sm">edit</span>
-                                      <span>Modify Order</span>
-                                    </button>
-                                    <button
-                                      onClick={() => setCancellingOrder(order)}
-                                      className="flex-1 bg-rose-950/60 hover:bg-rose-900 border border-rose-500/40 text-rose-300 text-xs font-bold py-2 rounded-xl transition shadow flex items-center justify-center space-x-1 cursor-pointer"
-                                    >
-                                      <span className="material-symbols-outlined text-sm">cancel</span>
-                                      <span>Cancel Order</span>
-                                    </button>
-                                  </div>
-                                );
-                              })()}
-                            </div>
-                          )}
                         </div>
                       )}
+
+                      {/* Bottom Action Row */}
+                      <div className="flex items-center justify-between pt-1 text-xs font-extrabold">
+                        <button
+                          onClick={() => setExpandedOrderId(isExpanded ? "" : idStr)}
+                          className="text-[#D97706] hover:underline cursor-pointer"
+                        >
+                          {isExpanded ? 'Hide Details' : 'View Details'}
+                        </button>
+
+                        <button
+                          onClick={() => showToast("Contact Store Support at +91 99999 99999")}
+                          className="text-[#D97706] hover:underline cursor-pointer"
+                        >
+                          Need Help?
+                        </button>
+
+                        {isDelivered ? (
+                          <button
+                            onClick={() => handleReorder(order)}
+                            className="bg-[#047857] hover:bg-[#065f46] text-white px-4 py-2 rounded-xl text-xs font-extrabold transition shadow-xs cursor-pointer"
+                          >
+                            Reorder
+                          </button>
+                        ) : isOutForDelivery ? (
+                          <button
+                            onClick={() => showToast("Tracking live order progress...")}
+                            className="text-[#D97706] hover:underline cursor-pointer"
+                          >
+                            Track Order
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => setCancellingOrder(order)}
+                            className="text-[#DC2626] hover:underline cursor-pointer"
+                          >
+                            Cancel Order
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* MY ADDRESSES TAB */}
+        {currentTab === 'addresses' && (
+          <div className="space-y-4 max-w-2xl mx-auto pb-28 animate-fadeIn">
+            <div className="flex items-center justify-between pb-2 pt-1">
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => setCurrentTab('home')}
+                  className="w-8 h-8 rounded-full bg-emerald-50 text-[#047857] flex items-center justify-center hover:bg-emerald-100 transition cursor-pointer"
+                  title="Back to Home"
+                >
+                  <span className="material-symbols-outlined text-lg">arrow_back</span>
+                </button>
+                <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-[#047857] tracking-wide">
+                  All My Addresses <span className="text-xs font-semibold text-slate-500">({addressesList.length})</span>
+                </h2>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setProfileModalOpen(true)}
+              className="w-full bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl shadow-sm cursor-pointer flex items-center justify-center space-x-2 border-0 outline-none transition"
+            >
+              <span className="material-symbols-outlined text-base">add</span>
+              <span>+ Add New Address</span>
+            </button>
+
+            {addressesList.length === 0 ? (
+              <div className="bg-white p-8 rounded-3xl text-center space-y-3 shadow-sm border-0">
+                <span className="material-symbols-outlined text-4xl text-[#047857]">location_off</span>
+                <h3 className="font-bold text-sm text-slate-900">No Saved Addresses</h3>
+                <p className="text-xs text-slate-500">Add an address for quick store pickup or delivery reference.</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {addressesList.map((addr) => (
+                  <div key={addr.id} className="bg-white rounded-2xl shadow-sm border-0 p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      {addr.isDefault ? (
+                        <span className="bg-[#047857] text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                          DEFAULT
+                        </span>
+                      ) : (
+                        <span className="text-xs font-bold text-slate-700">{addr.title}</span>
+                      )}
+                      <span className="material-symbols-outlined text-slate-400 text-lg">
+                        {addr.type === 'storefront' ? 'storefront' : addr.type === 'warehouse' ? 'warehouse' : 'home'}
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-serif font-bold text-sm text-slate-900">{addr.title}</h4>
+                      <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{addr.address}</p>
+                      <p className="text-xs text-slate-500 font-medium mt-1">Phone: +91 {addr.phone}</p>
+                    </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-bold">
+                      {!addr.isDefault && (
+                        <button
+                          onClick={() => handleSetDefaultAddress(addr.id)}
+                          className="text-[#047857] hover:underline cursor-pointer"
+                        >
+                          Set as Default
+                        </button>
+                      )}
+                      <div className="flex items-center space-x-3 ml-auto">
+                        <button onClick={() => setProfileModalOpen(true)} className="text-[#B45309] hover:underline cursor-pointer">
+                          Edit Address
+                        </button>
+                        <button
+                          onClick={() => handleDeleteAddress(addr.id)}
+                          className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                        >
+                          Delete Address
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ABOUT US TAB */}
+        {currentTab === 'about' && (
+          <div className="space-y-4 max-w-2xl mx-auto pb-28 animate-fadeIn text-slate-900">
+            <div className="flex items-center justify-between pb-2 pt-1">
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => setCurrentTab('home')}
+                  className="w-8 h-8 rounded-full bg-emerald-50 text-[#047857] flex items-center justify-center hover:bg-emerald-100 transition cursor-pointer"
+                  title="Back to Home"
+                >
+                  <span className="material-symbols-outlined text-lg">arrow_back</span>
+                </button>
+                <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-[#047857] tracking-wide">
+                  All About Us
+                </h2>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-sm border-0 overflow-hidden space-y-3">
+              <div className="aspect-video w-full overflow-hidden bg-slate-100">
+                <img
+                  src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800"
+                  alt="Storefront"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4 sm:p-5 space-y-1.5">
+                <h3 className="font-serif font-extrabold text-base sm:text-lg text-slate-900">
+                  Our Story: From Farm to Your Kitchen
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                  Serving the Fazilnagar community with purity, traditional stone-ground milling, and farm-fresh spices since 2012.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm border-0 p-4 flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#047857] flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl">eco</span>
+              </div>
+              <div>
+                <h4 className="font-bold text-xs sm:text-sm text-slate-900">Our Promise</h4>
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  100% Stone-Ground Atta & Pure Spices. No additives, preservatives, or adulteration.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm border-0 p-4 flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#B45309] flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl">location_on</span>
+              </div>
+              <div>
+                <h4 className="font-bold text-xs sm:text-sm text-slate-900">Our Roots</h4>
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  Sourced directly from local farmers in Uttar Pradesh to ensure quality and support regional agriculture.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm border-0 p-4 flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl">settings</span>
+              </div>
+              <div>
+                <h4 className="font-bold text-xs sm:text-sm text-slate-900">Our Process</h4>
+                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                  Slow-grinding on traditional 'Chakki' preserves nutritional value, aroma, and authentic flavor.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-sm border-0 overflow-hidden space-y-3 p-4 sm:p-5">
+              <h3 className="font-serif font-bold text-sm sm:text-base text-slate-900 text-center">
+                Meet the Team Behind Shiv Shakti
+              </h3>
+              <div className="aspect-video w-full rounded-2xl overflow-hidden bg-slate-100">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800"
+                  alt="Team"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <p className="text-xs text-slate-500 text-center font-medium">
+                Dedicated millers, spice masters, and support staff working daily to deliver uncompromised quality.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-sm border-0 p-4 sm:p-5 space-y-3">
+              <h3 className="font-serif font-bold text-sm sm:text-base text-slate-900">Contact Us</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="bg-[#ECFDF5]/60 p-3 rounded-2xl space-y-1">
+                  <span className="font-bold text-[#047857]">Visit Us</span>
+                  <p className="text-slate-600 leading-tight">Main Market, Sector 18, Fazilnagar, Kushinagar, UP - 274401</p>
+                </div>
+                <div className="bg-[#ECFDF5]/60 p-3 rounded-2xl space-y-1">
+                  <span className="font-bold text-[#047857]">Call Us</span>
+                  <p className="text-slate-600 leading-tight font-mono-num">+91 7986543210</p>
+                </div>
+                <div className="bg-[#ECFDF5]/60 p-3 rounded-2xl space-y-1">
+                  <span className="font-bold text-[#047857]">Email Us</span>
+                  <p className="text-slate-600 leading-tight">support@shivshakti.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* HELP & SUPPORT TAB */}
+        {currentTab === 'support' && (
+          <div className="space-y-4 max-w-2xl mx-auto pb-28 animate-fadeIn text-slate-900">
+            <div className="flex items-center justify-between pb-2 pt-1">
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => setCurrentTab('home')}
+                  className="w-8 h-8 rounded-full bg-emerald-50 text-[#047857] flex items-center justify-center hover:bg-emerald-100 transition cursor-pointer"
+                  title="Back to Home"
+                >
+                  <span className="material-symbols-outlined text-lg">arrow_back</span>
+                </button>
+                <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-[#047857] tracking-wide">
+                  Help & Support
+                </h2>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-sm border-0 p-5 space-y-1">
+              <h3 className="font-serif font-extrabold text-base sm:text-lg text-slate-900">
+                How Can We Help You, {profileName || user?.displayName || "Valued Customer"}?
+              </h3>
+              <p className="text-xs text-slate-500 font-medium">
+                Find quick answers below or drop us an email for store pickup assistance.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-sm border-0 p-5 space-y-3">
+              <h4 className="font-serif font-bold text-sm text-slate-900">Browse FAQs</h4>
+              <div className="space-y-2 text-xs font-semibold">
+                <div onClick={() => showToast("Orders: You can view active QR pickup passes in 'Orders'.")} className="p-3 rounded-xl bg-slate-50 hover:bg-[#ECFDF5] flex items-center justify-between cursor-pointer transition">
+                  <span className="text-slate-800">Orders & Pickup Passes</span>
+                  <span className="material-symbols-outlined text-sm text-[#047857]">chevron_right</span>
+                </div>
+                <div onClick={() => showToast("Delivery: We offer 30-min Express Counter Pickup at Fazilnagar market.")} className="p-3 rounded-xl bg-slate-50 hover:bg-[#ECFDF5] flex items-center justify-between cursor-pointer transition">
+                  <span className="text-slate-800">Store Pickup & Timing</span>
+                  <span className="material-symbols-outlined text-sm text-[#047857]">chevron_right</span>
+                </div>
+                <div onClick={() => showToast("Payments: Counter Cash, UPI & Credit/Debit cards accepted.")} className="p-3 rounded-xl bg-slate-50 hover:bg-[#ECFDF5] flex items-center justify-between cursor-pointer transition">
+                  <span className="text-slate-800">Payments & Counter UPI</span>
+                  <span className="material-symbols-outlined text-sm text-[#047857]">chevron_right</span>
+                </div>
+                <div onClick={() => showToast("Account: Update name, phone, and address anytime via profile menu.")} className="p-3 rounded-xl bg-slate-50 hover:bg-[#ECFDF5] flex items-center justify-between cursor-pointer transition">
+                  <span className="text-slate-800">Account & Profile Settings</span>
+                  <span className="material-symbols-outlined text-sm text-[#047857]">chevron_right</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-sm border-0 p-5 space-y-3 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-[#047857] flex items-center justify-center mx-auto sm:mx-0">
+                  <span className="material-symbols-outlined text-xl">mail</span>
+                </div>
+                <h4 className="font-serif font-bold text-sm text-slate-900">Email Support</h4>
+                <p className="text-xs text-slate-500 font-medium">support@shivshakti.com</p>
+                <p className="text-[11px] text-slate-400">We respond to all inquiries within 24 hours.</p>
+              </div>
+              <a
+                href="mailto:support@shivshakti.com"
+                className="bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-xs px-6 py-3 rounded-full shadow-sm transition cursor-pointer shrink-0 border-0 outline-none inline-block text-center"
+              >
+                Send Email
+              </a>
+            </div>
+          </div>
+        )}
+        {currentTab === 'wishlist' && (
+          <div className="w-full max-w-4xl mx-auto space-y-6 py-2 sm:py-4 animate-fadeIn">
+            {/* Clean Page Header */}
+            <div className="bg-[#ECFDF5] rounded-3xl p-6 sm:p-8 border-0 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <button
+                  onClick={() => setCurrentTab('home')}
+                  className="text-xs font-extrabold text-[#047857] hover:underline flex items-center space-x-1 cursor-pointer border-0 outline-none bg-transparent"
+                >
+                  <span className="material-symbols-outlined text-sm">arrow_back</span>
+                  <span>Return to Store</span>
+                </button>
+                <div className="flex items-center space-x-3 pt-1">
+                  <div className="w-10 h-10 rounded-2xl bg-[#047857] text-white flex items-center justify-center shadow-sm shrink-0">
+                    <span className="material-symbols-outlined text-xl">favorite</span>
+                  </div>
+                  <div>
+                    <h1 className="text-xl sm:text-2xl font-serif font-black text-[#0F172A]">
+                      Saved Wishlist ({wishlist.size})
+                    </h1>
+                    <p className="text-xs sm:text-sm text-[#334155] font-medium">
+                      Your favorite items saved for fast store pickup
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {wishlist.size > 0 && (
+                <button
+                  onClick={() => setCurrentTab('catalog')}
+                  className="self-start sm:self-center bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-xs px-5 py-2.5 rounded-2xl transition shadow-xs cursor-pointer flex items-center space-x-1.5 border-0 outline-none"
+                >
+                  <span>Explore Categories</span>
+                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+              )}
+            </div>
+
+            {/* Wishlist Grid / Empty State */}
+            {wishlist.size === 0 ? (
+              <div className="bg-white rounded-3xl p-8 sm:p-12 border-0 shadow-sm text-center space-y-4 max-w-md mx-auto">
+                <div className="w-16 h-16 rounded-full bg-[#ECFDF5] text-[#047857] flex items-center justify-center mx-auto shadow-xs">
+                  <span className="material-symbols-outlined text-3xl">favorite_border</span>
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="text-lg font-bold text-[#0F172A]">Your Wishlist is Empty</h2>
+                  <p className="text-xs text-[#64748B] max-w-xs mx-auto leading-relaxed font-medium">
+                    Tap the heart icon on any product card to save it here.
+                  </p>
+                </div>
+                <div className="pt-2">
+                  <button
+                    onClick={() => setCurrentTab('catalog')}
+                    className="bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-xs px-6 py-3 rounded-2xl transition shadow-md cursor-pointer inline-flex items-center space-x-2 border-0 outline-none"
+                  >
+                    <span>Browse Categories</span>
+                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {Array.from(wishlist).map(pid => {
+                  const product = products.find(p => (p.id === pid || p.productId === pid || p.name === pid));
+                  if (!product) return null;
+                  const isClearance = product.isClearance || product.percentOff > 0 || (product.mrp && product.storePrice && product.mrp > product.storePrice);
+                  const effPrice = isClearance && product.mrp && product.percentOff ? Math.round(product.mrp * (1 - product.percentOff / 100)) : (product.storePrice || product.price || 0);
+                  const displayPrice = product.storePrice || product.price || effPrice;
+
+                  return (
+                    <div
+                      key={pid}
+                      className="bg-white rounded-2xl p-4 border-0 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between space-y-3 group"
+                    >
+                      <div className="flex items-start space-x-3">
+                        <div className="w-20 h-20 rounded-xl bg-slate-50 overflow-hidden flex-shrink-0 p-1 flex items-center justify-center">
+                          <ProductImage
+                            src={resolveProductImageUrl(product)}
+                            alt={product.name}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <span className="text-[10px] font-extrabold text-[#047857] uppercase tracking-wider block truncate">
+                            {product.category || product.categoryLabel || "Grocery"}
+                          </span>
+                          <h3 className="font-bold text-xs text-[#0F172A] line-clamp-2 leading-snug group-hover:text-[#047857] transition-colors" title={product.name}>
+                            {product.name}
+                          </h3>
+                          <p className="text-xs font-medium text-[#64748B]">
+                            {product.unit}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                          <span className="text-sm font-black text-[#047857] font-mono-num">
+                            ₹{displayPrice}
+                          </span>
+                          {product.mrp > displayPrice && (
+                            <span className="text-xs text-slate-400 line-through font-mono-num ml-1.5">
+                              ₹{product.mrp}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <button
+                            onClick={() => {
+                              addToCart(product);
+                              showToast(`Added ${product.name} to cart`);
+                            }}
+                            className="bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs cursor-pointer flex items-center space-x-1 border-0 outline-none"
+                          >
+                            <span>+ Add</span>
+                          </button>
+                          <button
+                            onClick={() => toggleWishlist(pid)}
+                            className="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer border-0 outline-none"
+                            title="Remove from Wishlist"
+                            aria-label="Remove from Wishlist"
+                          >
+                            <span className="material-symbols-outlined text-base">delete</span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}
@@ -3499,99 +4204,93 @@ function App() {
 
 
 
-      {/* 2. FIXED ICON-ONLY BOTTOM NAVIGATION BAR (Mobile only < 768px) */}
+      {/* Floating Bag Bar above bottom navigation */}
+      {cartItemCount > 0 && currentTab === 'home' && (
+        <div className="fixed bottom-14 inset-x-3 z-40 bg-[#ECFDF5] border border-[#047857]/30 shadow-lg rounded-2xl p-3 flex items-center justify-between text-[#047857] md:hidden">
+          <div className="flex items-center space-x-2">
+            <span className="material-symbols-outlined text-lg">shopping_bag</span>
+            <span className="text-xs font-bold text-slate-900">{cartItemCount} {cartItemCount === 1 ? 'Item' : 'Items'} in Bag | <span className="font-mono-num text-[#047857]">₹{cartSubtotal}</span></span>
+          </div>
+          <button
+            onClick={() => setCurrentTab('cart')}
+            className="bg-[#047857] hover:bg-[#065f46] text-white text-xs font-extrabold px-4 py-2 rounded-xl transition shadow-xs cursor-pointer"
+          >
+            View Cart
+          </button>
+        </div>
+      )}
+
+      {/* 4-Item Bottom Navigation Bar (Home, Categories, Orders, Cart) */}
       <nav
-        className="fixed bottom-0 inset-x-0 z-40 bg-[#18191c] text-[#f5f2eb] border-t border-white/10 shadow-2xl h-11 sm:h-14 px-3 sm:px-4 flex items-center justify-between md:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white text-slate-700 border-t border-slate-100 shadow-2xl h-14 px-4 flex items-center justify-around md:hidden"
         aria-label="Main Navigation"
       >
-        {/* Home Button */}
         <button
           onClick={() => setCurrentTab('home')}
-          aria-label="Home"
-          title="Home"
-          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
-            currentTab === 'home'
-              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
-          }`}
+          className={`flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${currentTab === 'home' ? 'text-[#047857] font-extrabold' : 'text-slate-500 hover:text-slate-900'}`}
         >
-          <span className="material-symbols-outlined text-lg sm:text-2xl">home</span>
+          <span className="material-symbols-outlined text-xl">home</span>
+          <span className="text-[10px]">Home</span>
         </button>
 
-        {/* Catalog Button */}
         <button
-          onClick={() => setCurrentTab('catalog')}
-          aria-label="Catalog"
-          title="Catalog"
-          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
-            currentTab === 'catalog'
-              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
-          }`}
+          onClick={() => { setCurrentTab('catalog'); setSelectedCategory("All"); }}
+          className={`flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${currentTab === 'catalog' ? 'text-[#047857] font-extrabold' : 'text-slate-500 hover:text-slate-900'}`}
         >
-          <span className="material-symbols-outlined text-lg sm:text-2xl">grid_view</span>
+          <span className="material-symbols-outlined text-xl">grid_view</span>
+          <span className="text-[10px]">Categories</span>
         </button>
 
-        {/* Bag / Cart Button */}
-        <button
-          onClick={() => setCurrentTab('cart')}
-          aria-label={`Bag (${cartItemCount} items)`}
-          title="Bag"
-          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
-            currentTab === 'cart'
-              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
-          }`}
-        >
-          <span className="material-symbols-outlined text-lg sm:text-2xl">shopping_bag</span>
-          {cartItemCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-[#e5bc69] text-[#141210] text-[8px] sm:text-[9px] font-extrabold font-mono-num w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center border-2 border-[#18191c] shadow-sm">
-              {cartItemCount}
-            </span>
-          )}
-        </button>
-
-        {/* Orders Button */}
         <button
           onClick={() => setCurrentTab('orders')}
-          aria-label="Orders"
-          title="Orders"
-          className={`relative flex items-center justify-center transition-all duration-200 w-8 h-8 rounded-xl ${
-            currentTab === 'orders'
-              ? 'bg-[#dfb25e] text-[#141210] shadow-md scale-105'
-              : 'text-[#a8a39a] hover:text-[#f5f2eb]'
-          }`}
+          className={`flex flex-col items-center justify-center space-y-0.5 cursor-pointer ${currentTab === 'orders' ? 'text-[#047857] font-extrabold' : 'text-slate-500 hover:text-slate-900'}`}
         >
-          <span className="material-symbols-outlined text-lg sm:text-2xl">receipt_long</span>
+          <span className="material-symbols-outlined text-xl">receipt_long</span>
+          <span className="text-[10px]">Orders</span>
+        </button>
+
+        <button
+          onClick={() => setCurrentTab('cart')}
+          className={`flex flex-col items-center justify-center space-y-0.5 cursor-pointer relative ${currentTab === 'cart' ? 'text-[#047857] font-extrabold' : 'text-slate-500 hover:text-slate-900'}`}
+        >
+          <div className="relative">
+            <span className="material-symbols-outlined text-xl">shopping_bag</span>
+            {cartItemCount > 0 && (
+              <span className="absolute -top-1.5 -right-2 bg-[#047857] text-white text-[8px] font-extrabold font-mono-num w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+                {cartItemCount}
+              </span>
+            )}
+          </div>
+          <span className="text-[10px]">Cart</span>
         </button>
       </nav>
 
       {/* Auth Modal (Passwordless Full Name + Email / Mobile Number + Fixed Google Sign In) */}
       {authModalOpen && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-[#18191c] w-full max-w-sm rounded-3xl p-6 shadow-[0_0_30px_rgba(229,188,105,0.18)] space-y-4 border border-[#e5bc69]/50 relative max-h-[90vh] overflow-y-auto no-scrollbar text-[#f5f2eb]">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 border-0 relative max-h-[90vh] overflow-y-auto no-scrollbar text-slate-900">
             <button
               onClick={() => setAuthModalOpen(false)}
-              className="absolute right-4 top-4 text-[#a8a39a] hover:text-[#f5f2eb] text-lg font-bold cursor-pointer"
+              className="absolute right-4 top-4 text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer"
               aria-label="Close Modal"
             >
               ✕
             </button>
             <div className="text-center space-y-1.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#e5bc69]/10 border border-[#dfb25e]/35 text-[#e5bc69] flex items-center justify-center mx-auto text-xl shadow-inner">
-                <span className="material-symbols-outlined text-2xl text-[#e5bc69]">storefront</span>
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#047857] flex items-center justify-center mx-auto text-xl shadow-2xs">
+                <span className="material-symbols-outlined text-2xl text-[#047857]">storefront</span>
               </div>
-              <h3 className="font-serif font-extrabold text-base text-[#f5f2eb]">{STORE_NAME} Account</h3>
-              <p className="text-xs text-[#a8a39a]">{authPromptMessage}</p>
+              <h3 className="font-serif font-extrabold text-base text-slate-900">{STORE_NAME} Account</h3>
+              <p className="text-xs text-slate-500">{authPromptMessage}</p>
               {authPromptMessage && authPromptMessage.includes("confirm your pickup order") && (
-                <div className="bg-[#dfb25e]/20 border border-[#dfb25e] text-[#e5bc69] p-2.5 rounded-xl text-xs font-black text-center shadow-md animate-pulse mt-2">
+                <div className="bg-amber-50 text-[#B45309] p-2.5 rounded-xl text-xs font-black text-center shadow-2xs animate-pulse mt-2">
                   🔒 {authPromptMessage}
                 </div>
               )}
             </div>
 
             {authError && (
-              <p className="text-xs text-rose-300 bg-rose-950/80 p-2.5 rounded-xl font-bold border border-rose-500/40 text-center">
+              <p className="text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl font-bold text-center">
                 {authError}
               </p>
             )}
@@ -3601,11 +4300,11 @@ function App() {
               type="button"
               disabled={isGoogleLoading}
               onClick={handleGoogleSignIn}
-              className="w-full bg-[#1c1d21] hover:bg-white/10 text-[#f5f2eb] font-bold py-3 px-4 rounded-2xl border border-[#dfb25e]/45 text-sm shadow-lg transition flex items-center justify-center space-x-3 cursor-pointer group hover:border-[#e5bc69] my-2"
+              className="w-full bg-white hover:bg-slate-50 text-slate-900 font-bold py-3 px-4 rounded-2xl border border-slate-200 text-sm shadow-sm transition flex items-center justify-center space-x-3 cursor-pointer group my-2"
             >
               {isGoogleLoading ? (
                 <div className="flex items-center space-x-2">
-                  <div className="w-4 h-4 border-2 border-[#a8a39a] border-t-[#e5bc69] rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-slate-300 border-t-[#047857] rounded-full animate-spin" />
                   <span>Connecting to Google...</span>
                 </div>
               ) : (
@@ -3624,67 +4323,120 @@ function App() {
         </div>
       )}
 
-      {/* Edit Customer Profile Modal (Premium Dark & Metallic Gold) */}
+      {/* Notifications Modal (Deep Emerald & Soft Mint Light Mode) */}
+      {notificationModalOpen && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white border-0 shadow-2xl rounded-3xl p-6 text-slate-900 w-full max-w-sm relative space-y-4 max-h-[85vh] flex flex-col">
+            <button
+              onClick={() => setNotificationModalOpen(false)}
+              className="absolute right-4 top-4 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition cursor-pointer text-sm font-bold border-0 outline-none"
+              aria-label="Close Modal"
+            >
+              ✕
+            </button>
+            <div className="flex items-center space-x-2 border-b border-slate-100 pb-3">
+              <span className="material-symbols-outlined text-[#047857] text-xl">notifications</span>
+              <h3 className="font-serif font-extrabold text-lg text-slate-900">Notifications & Alerts</h3>
+            </div>
+
+            <div className="flex-1 overflow-y-auto no-scrollbar space-y-2.5 pr-1">
+              {userOrders.length === 0 ? (
+                <div className="text-center py-8 space-y-2">
+                  <span className="material-symbols-outlined text-3xl text-slate-400">notifications_off</span>
+                  <p className="text-xs font-bold text-slate-700">No recent notifications</p>
+                  <p className="text-[10px] text-slate-500">Order updates and store pickup alerts will appear here.</p>
+                </div>
+              ) : (
+                userOrders.map((ord, idx) => {
+                  const idStr = ord.orderId || ord.id || `ORD-${idx}`;
+                  return (
+                    <div
+                      key={idStr}
+                      onClick={() => {
+                        setNotificationModalOpen(false);
+                        setCurrentTab('orders');
+                        setExpandedOrderId(idStr);
+                      }}
+                      className="bg-[#ECFDF5] p-3 rounded-2xl cursor-pointer hover:bg-emerald-50 transition border-0 space-y-1"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-[#047857]">Order #{idStr}</span>
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-200/60 text-emerald-900">
+                          {ord.status || 'Order Placed'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-700 font-medium">
+                        Your pickup order of ₹{ord.totalAmount || ord.finalTotal || 0} is {String(ord.status || 'processing').toLowerCase()}. Tap to view pickup pass.
+                      </p>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Customer Profile Modal (Deep Emerald & Soft Mint Light Mode) */}
       {profileModalOpen && (
-        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#18191c] border border-[#dfb25e]/40 shadow-[0_0_40px_rgba(0,0,0,0.75)] rounded-2xl p-6 text-[#f5f2eb] w-full max-w-sm relative space-y-4">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white border-0 shadow-2xl rounded-3xl p-6 text-slate-900 w-full max-w-sm relative space-y-4">
             <button
               onClick={() => setProfileModalOpen(false)}
-              className="absolute right-4 top-4 text-[#a8a39a] hover:text-[#e5bc69] hover:bg-white/5 rounded-full p-1.5 transition cursor-pointer text-sm font-bold"
+              className="absolute right-4 top-4 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition cursor-pointer text-sm font-bold border-0 outline-none"
               aria-label="Close Modal"
             >
               ✕
             </button>
             <div className="text-center space-y-1">
-              <h3 className="font-serif font-bold text-lg text-[#f5f2eb]">Edit Customer Profile</h3>
-              <p className="text-xs text-[#a8a39a]">Update your store pickup contact details</p>
+              <h3 className="font-serif font-extrabold text-lg text-slate-900">Edit Customer Profile</h3>
+              <p className="text-xs text-slate-500">Update your store pickup contact details</p>
             </div>
 
             <div className="space-y-3.5 text-xs">
               <div>
-                <label className="text-[#e5bc69] text-xs font-semibold tracking-wide mb-1.5 block">Email Address (Non-Editable)</label>
+                <label className="text-[#047857] text-xs font-bold tracking-wide mb-1.5 block">Email Address (Non-Editable)</label>
                 <input
                   type="email"
                   disabled
                   value={user?.email || ""}
-                  className="w-full rounded-xl bg-[#141210]/60 border border-white/10 px-4 py-2.5 text-sm text-[#a8a39a] outline-none cursor-not-allowed font-medium"
+                  className="w-full rounded-xl bg-[#F8FAFC] border-0 px-4 py-2.5 text-sm text-slate-500 outline-none cursor-not-allowed font-medium shadow-sm"
                 />
               </div>
               <div>
-                <label className="text-[#e5bc69] text-xs font-semibold tracking-wide mb-1.5 block">Full Name</label>
+                <label className="text-[#047857] text-xs font-bold tracking-wide mb-1.5 block">Full Name</label>
                 <input
                   type="text"
                   value={profileName}
                   onChange={(e) => setProfileName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full rounded-xl bg-[#141210] border border-white/15 px-4 py-2.5 text-sm text-[#f5f2eb] placeholder-[#7a766d] outline-none transition focus:border-[#e5bc69] focus:ring-1 focus:ring-[#e5bc69]/40 font-medium"
+                  className="w-full rounded-xl bg-[#ECFDF5]/60 border-0 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:bg-white focus:ring-2 focus:ring-[#047857]/30 font-medium shadow-sm"
                 />
               </div>
               <div>
-                <label className="text-[#e5bc69] text-xs font-semibold tracking-wide mb-1.5 block">Mobile Phone</label>
+                <label className="text-[#047857] text-xs font-bold tracking-wide mb-1.5 block">Mobile Phone</label>
                 <input
                   type="tel"
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
                   placeholder="+91 9876543210"
-                  className="w-full rounded-xl bg-[#141210] border border-white/15 px-4 py-2.5 text-sm text-[#f5f2eb] placeholder-[#7a766d] outline-none transition focus:border-[#e5bc69] focus:ring-1 focus:ring-[#e5bc69]/40 font-medium"
+                  className="w-full rounded-xl bg-[#ECFDF5]/60 border-0 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:bg-white focus:ring-2 focus:ring-[#047857]/30 font-medium shadow-sm"
                 />
               </div>
               <div>
-                <label className="text-[#e5bc69] text-xs font-semibold tracking-wide mb-1.5 block">Address / Landmark</label>
+                <label className="text-[#047857] text-xs font-bold tracking-wide mb-1.5 block">Address / Landmark</label>
                 <input
                   type="text"
                   value={profileAddress}
                   onChange={(e) => setProfileAddress(e.target.value)}
                   placeholder="Main Market, Sector 18"
-                  className="w-full rounded-xl bg-[#141210] border border-white/15 px-4 py-2.5 text-sm text-[#f5f2eb] placeholder-[#7a766d] outline-none transition focus:border-[#e5bc69] focus:ring-1 focus:ring-[#e5bc69]/40 font-medium"
+                  className="w-full rounded-xl bg-[#ECFDF5]/60 border-0 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:bg-white focus:ring-2 focus:ring-[#047857]/30 font-medium shadow-sm"
                 />
               </div>
 
               <button
                 onClick={handleSaveProfile}
-                style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                className="w-full rounded-full py-3 text-sm font-bold text-[#141210] hover:brightness-105 transition shadow-[0_0_18px_rgba(229,188,105,0.25)] mt-2 cursor-pointer"
+                className="w-full bg-[#047857] hover:bg-[#065f46] text-white rounded-full py-3 text-xs font-extrabold tracking-wider uppercase transition shadow-md mt-2 cursor-pointer border-0 outline-none"
               >
                 Save Profile Details
               </button>
@@ -3721,18 +4473,18 @@ function App() {
         );
       })()}
 
-      {/* Floating 9:16 Promo Ad / Announcement Overlay (Realtime Admin Synced) */}
+      {/* Floating 9:16 Promo Ad / Announcement Overlay (Realtime Admin Synced - Deep Emerald & Soft Mint Light Mode) */}
       {floatingAd && floatingAd.isActive && showFloatingAdModal && floatingAd.mediaUri && (
         <div id="floating-ad-container" className="fixed bottom-16 right-2 sm:bottom-5 sm:right-5 z-20 flex flex-col items-end pointer-events-auto">
-          <div className="bg-[#18191c] border border-[#dfb25e]/50 shadow-[0_0_20px_rgba(0,0,0,0.8)] rounded-xl p-1 sm:p-1.5 max-w-[76px] sm:max-w-[110px] w-full relative">
+          <div className="bg-white border-0 shadow-md rounded-2xl p-1.5 sm:p-2 max-w-[80px] sm:max-w-[120px] w-full relative">
             <button
               onClick={() => setShowFloatingAdModal(false)}
-              className="absolute -top-1 -right-1 bg-[#dfb25e] text-[#141210] w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center font-bold text-[9px] sm:text-[10px] shadow-md z-20 hover:bg-[#e5bc69] cursor-pointer"
+              className="absolute -top-1 -right-1 bg-[#047857] text-white w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center font-bold text-[9px] sm:text-[10px] shadow-sm z-20 hover:bg-[#065f46] cursor-pointer border-0 outline-none"
               title="Close Promo"
             >
               ✕
             </button>
-            <div className="w-full aspect-[9/16] max-h-[90px] sm:max-h-[140px] rounded-lg overflow-hidden bg-[#141210] relative border border-white/10">
+            <div className="w-full aspect-[9/16] max-h-[90px] sm:max-h-[140px] rounded-xl overflow-hidden bg-[#ECFDF5] relative border-0">
               {floatingAd.mediaType === 'VIDEO' ? (
                 <video
                   src={resolveMediaSrc(floatingAd.mediaUri || floatingAd.mediaUrl)}
@@ -3750,15 +4502,15 @@ function App() {
                 />
               )}
               {floatingAd.caption && (
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-1 text-center">
-                  <p className="text-[7.5px] sm:text-[9px] font-bold text-[#f5f2eb] leading-tight line-clamp-2">
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent p-1 text-center">
+                  <p className="text-[7.5px] sm:text-[9px] font-bold text-white leading-tight line-clamp-2">
                     {floatingAd.caption}
                   </p>
                 </div>
               )}
             </div>
             <div className="mt-1 text-center">
-              <span className="text-[7px] sm:text-[8px] font-black text-[#e5bc69] uppercase tracking-wider block">
+              <span className="text-[7px] sm:text-[8px] font-black text-[#047857] uppercase tracking-wider block">
                 SPECIAL OFFER
               </span>
             </div>
@@ -3766,72 +4518,7 @@ function App() {
         </div>
       )}
 
-      {/* Saved Wishlist Modal */}
-      {wishlistModalOpen && (
-        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#18191c] border border-[#dfb25e]/40 shadow-[0_0_40px_rgba(0,0,0,0.75)] rounded-2xl text-[#f5f2eb] w-full max-w-sm p-5 space-y-3.5 relative max-h-[85vh] flex flex-col">
-            <button
-              onClick={() => setWishlistModalOpen(false)}
-              className="absolute right-4 top-4 text-[#a8a39a] hover:text-[#e5bc69] hover:bg-white/5 rounded-full p-1.5 transition text-lg font-bold cursor-pointer"
-              aria-label="Close Modal"
-            >
-              ✕
-            </button>
-            <div className="text-center space-y-1 shrink-0">
-              <div className="w-10 h-10 rounded-full bg-[#e5bc69]/15 border border-[#dfb25e]/40 text-[#e5bc69] flex items-center justify-center mx-auto text-xl">
-                <span className="material-symbols-outlined text-2xl">favorite</span>
-              </div>
-              <h3 className="text-[#f5f2eb] font-bold text-lg">
-                Saved Wishlist (<span className="text-[#e5bc69]">{wishlist.size}</span>)
-              </h3>
-              <p className="text-[#a8a39a] text-xs">Your favorite items saved for fast store pickup</p>
-            </div>
 
-            <div className="flex-1 overflow-y-auto no-scrollbar space-y-2 pr-1 pt-1">
-              {wishlist.size === 0 ? (
-                <div className="text-center py-8 space-y-2">
-                  <span className="material-symbols-outlined text-4xl text-[#dfb25e]/60">favorite_border</span>
-                  <p className="text-[#f5f2eb] font-semibold text-xs">Your Wishlist is Empty</p>
-                  <p className="text-[#a8a39a] text-xs">Tap the heart icon on any product card to save it here.</p>
-                </div>
-              ) : (
-                Array.from(wishlist).map(pid => {
-                  const product = products.find(p => (p.id === pid || p.productId === pid || p.name === pid));
-                  if (!product) return null;
-                  return (
-                    <div key={pid} className="bg-[#1c1d21] border border-white/10 hover:border-[#dfb25e]/45 rounded-xl p-3 flex items-center justify-between space-x-2 transition">
-                      <div className="w-10 h-10 rounded-xl bg-[#141210] overflow-hidden shrink-0 border border-white/10">
-                        <ProductImage src={resolveProductImageUrl(product)} alt={product.name} className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-xs text-[#f5f2eb] truncate">{product.name}</h4>
-                        <p className="text-[10px] text-[#a8a39a]">
-                          {product.unit} • <span className="text-[#e5bc69] font-bold">₹{product.storePrice}</span>
-                        </p>
-                      </div>
-                      <div className="flex items-center space-x-1.5 shrink-0">
-                        <button
-                          onClick={() => addToCart(product)}
-                          className="bg-gradient-to-r from-[#b88937] via-[#e5bc69] to-[#b78735] text-[#141210] font-bold px-2.5 py-1 rounded-xl text-[10px] shadow-2xs transition hover:opacity-95"
-                        >
-                          + Add
-                        </button>
-                        <button
-                          onClick={() => toggleWishlist(pid)}
-                          className="text-[#a8a39a] hover:text-red-400 p-1 font-bold text-xs transition"
-                          title="Remove from Wishlist"
-                        >
-                          ✕
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Admin Panel Modal: Registered Users & Home Sections */}
       {adminPanelModalOpen && (
@@ -3856,31 +4543,61 @@ function App() {
               >
                 📋 Home Sections ({homeSections.length})
               </button>
+              <button
+                onClick={() => setAdminActiveTab('banners')}
+                className={`text-xs font-extrabold px-3 py-1.5 rounded-xl transition cursor-pointer ${adminActiveTab === 'banners' ? 'bg-[#10B981] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              >
+                🖼️ Banners ({bannersList.length})
+              </button>
             </div>
+
+            <button
+              onClick={seedDefaultStoreSectionsToFirestore}
+              className="w-full bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold py-2 px-3 rounded-xl text-xs transition shadow-2xs cursor-pointer flex items-center justify-center space-x-1.5"
+            >
+              <span>🌱 Seed Default Store Sections & Products to Firestore</span>
+            </button>
 
             <div className="flex-1 overflow-y-auto no-scrollbar space-y-2.5 pr-1">
               {adminActiveTab === 'users' ? (
                 registeredUsers.length === 0 ? (
-                  <p className="text-xs text-slate-400 text-center py-6">No registered users found in Firestore yet.</p>
+                  <p className="text-xs text-slate-400 text-center py-6">No registered users or order customers found yet.</p>
                 ) : (
-                  registeredUsers.map((u) => (
-                    <div key={u.id || u.userId} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1 text-xs">
-                      <div className="flex justify-between items-center">
-                        <span className="font-bold text-slate-900 truncate">{u.name || "Valued Customer"}</span>
-                        <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-md ${u.authProvider?.toLowerCase() === 'google' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-                          {u.authProvider?.toLowerCase() === 'google' ? 'Google' : 'Email & Mobile'}
-                        </span>
+                  registeredUsers.map((u) => {
+                    const matchingOrders = (orders || []).filter(o =>
+                      (u.id && o.userId && String(o.userId).toLowerCase() === String(u.id).toLowerCase()) ||
+                      (u.email && o.userEmail && String(o.userEmail).toLowerCase() === String(u.email).toLowerCase()) ||
+                      (u.phone && o.userPhone && String(o.userPhone).replace(/\D/g, '') === String(u.phone).replace(/\D/g, ''))
+                    );
+                    const orderCount = matchingOrders.length;
+                    const totalSpent = matchingOrders.reduce((sum, o) => sum + Number(o.totalAmount || o.finalTotal || 0), 0);
+
+                    return (
+                      <div key={u.id || u.email} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1 text-xs">
+                        <div className="flex justify-between items-center">
+                          <span className="font-bold text-slate-900 truncate">
+                            {u.name || (u.email ? u.email.split("@")[0] : `Customer (${u.phone})`)}
+                          </span>
+                          <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-md ${u.authProvider?.toLowerCase() === 'google' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                            {u.authProvider?.toLowerCase() === 'google' ? 'Google' : (u.authProvider || 'Email & Mobile')}
+                          </span>
+                        </div>
+                        {u.isProfileEdited && (
+                          <p className="text-[9.5px] font-bold text-amber-600">Edited • Previous: {u.previousName || 'Customer'}</p>
+                        )}
+                        <p className="text-[10px] text-slate-600 truncate">Email: {u.email || "Not provided"}</p>
+                        <p className="text-[10px] text-slate-600 truncate">Mobile: {u.phone || "Not provided"}</p>
+                        <div className="flex justify-between items-center pt-0.5">
+                          <p className="text-[10px] font-bold text-emerald-700">Orders Placed: {orderCount} • Status: Active</p>
+                          {totalSpent > 0 && (
+                            <p className="text-[10px] font-bold text-amber-700">Total Spent: ₹{totalSpent}</p>
+                          )}
+                        </div>
                       </div>
-                      {u.isProfileEdited && (
-                        <p className="text-[9.5px] font-bold text-amber-600">Edited • Previous: {u.previousName || 'Customer'}</p>
-                      )}
-                      <p className="text-[10px] text-slate-600 truncate">Email: {u.email || "Not provided"}</p>
-                      <p className="text-[10px] text-slate-600 truncate">Mobile: {u.phone || u.mobile || "Not provided"}</p>
-                      <p className="text-[9.5px] font-semibold text-emerald-700">Role: {u.role || "customer"} • Status: Active</p>
-                    </div>
-                  ))
+                    );
+                  })
                 )
-              ) : (
+              ) : adminActiveTab === 'sections' ? (
                 <div className="space-y-3">
                   <button
                     onClick={() => {
@@ -3946,6 +4663,129 @@ function App() {
                       </div>
                     ))
                   )}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
+                    <h4 className="font-extrabold text-slate-900">{bannerEditingId ? 'Edit Home Banner' : 'Add New Home Banner'}</h4>
+                    <input
+                      type="text"
+                      placeholder="Banner Title / Admin Label"
+                      value={bannerTitleInput}
+                      onChange={(e) => setBannerTitleInput(e.target.value)}
+                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-bold"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Image URL (https://...)"
+                      value={bannerImageInput}
+                      onChange={(e) => setBannerImageInput(e.target.value)}
+                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="text-[10px] font-bold text-slate-500 block">Banner Slot</label>
+                        <select
+                          value={bannerSlotInput}
+                          onChange={(e) => setBannerSlotInput(e.target.value)}
+                          className="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-900 font-bold"
+                        >
+                          <option value="top_hero">Top Hero Banner</option>
+                          <option value="carousel">Carousel Slide</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold text-slate-500 block">Action Type</label>
+                        <select
+                          value={bannerTypeInput}
+                          onChange={(e) => setBannerTypeInput(e.target.value)}
+                          className="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-900 font-bold"
+                        >
+                          <option value="app_section">App Section</option>
+                          <option value="category">Category</option>
+                          <option value="product">Product</option>
+                          <option value="external_url">External URL</option>
+                        </select>
+                      </div>
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="Action Target (e.g. catalog, Spices & Masalas, or https://...)"
+                      value={bannerTargetInput}
+                      onChange={(e) => setBannerTargetInput(e.target.value)}
+                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                    />
+                    <button
+                      onClick={async () => {
+                        if (!bannerImageInput) {
+                          showToast("Please enter an Image URL");
+                          return;
+                        }
+                        const docId = bannerEditingId || `banner_${Date.now()}`;
+                        await setDoc(doc(db, "banners", docId), {
+                          slot: bannerSlotInput,
+                          imageUrl: bannerImageInput.trim(),
+                          title: bannerTitleInput.trim() || "Shiv Shakti Banner",
+                          actionType: bannerTypeInput,
+                          actionTarget: bannerTargetInput.trim() || "catalog",
+                          order: Date.now(),
+                          active: bannerActiveInput !== false,
+                          updatedAt: Date.now()
+                        }, { merge: true });
+                        setBannerEditingId(null);
+                        setBannerTitleInput("");
+                        setBannerImageInput("");
+                        showToast("Banner saved cleanly!");
+                      }}
+                      className="w-full bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold py-2 rounded-xl text-xs shadow transition cursor-pointer"
+                    >
+                      {bannerEditingId ? 'Save Banner Changes' : '+ Add Banner'}
+                    </button>
+                  </div>
+
+                  {(bannersList.length > 0 ? bannersList : DEFAULT_BANNERS).map((b) => (
+                    <div key={b.id} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5 text-xs">
+                      <div className="flex items-center space-x-3">
+                        {b.imageUrl && (
+                          <img src={resolveMediaSrc(b.imageUrl)} alt={b.title} className="w-12 h-12 object-cover rounded-lg border border-slate-200 flex-shrink-0" />
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center space-x-2">
+                            <span className="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
+                              {b.slot === "top_hero" ? "Top Hero" : "Carousel"}
+                            </span>
+                            <span className="text-[9.5px] text-slate-500 font-bold">{b.actionType} ➔ {b.actionTarget}</span>
+                          </div>
+                          <p className="font-extrabold text-slate-900 truncate mt-0.5">{b.title || "Untitled Banner"}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-end space-x-2 pt-1 border-t border-slate-200">
+                        <button
+                          onClick={() => {
+                            setBannerEditingId(b.id);
+                            setBannerSlotInput(b.slot || "top_hero");
+                            setBannerTitleInput(b.title || "");
+                            setBannerImageInput(b.imageUrl || "");
+                            setBannerTypeInput(b.actionType || "app_section");
+                            setBannerTargetInput(b.actionTarget || "catalog");
+                          }}
+                          className="text-emerald-700 font-bold text-[10px] hover:underline cursor-pointer"
+                        >
+                          Edit ✏️
+                        </button>
+                        <button
+                          onClick={async () => {
+                            if (b.id.startsWith("def_")) return;
+                            await deleteDoc(doc(db, "banners", b.id));
+                            showToast("Banner deleted!");
+                          }}
+                          className="text-rose-600 font-bold text-[10px] hover:underline cursor-pointer"
+                        >
+                          Delete 🗑
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
@@ -4025,21 +4865,21 @@ function App() {
         </div>
       )}
 
-      {/* Official Counter Pickup Pass Verification Modal (Premium Dark & Gold) */}
+      {/* Official Counter Pickup Pass Verification Modal (Deep Emerald & Soft Mint Light Mode) */}
       {scannedVerifyId && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-[#18191c] max-w-sm w-full rounded-2xl p-5 shadow-[0_0_30px_rgba(229,188,105,0.18)] border border-[#e5bc69]/50 space-y-4 animate-scaleUp">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white max-w-sm w-full rounded-3xl p-5 shadow-2xl border-0 space-y-4 animate-scaleUp text-slate-900">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-2">
-                <span className="material-symbols-outlined text-[#e5bc69] text-xl">verified</span>
-                <h3 className="font-bold text-sm text-[#f5f2eb]">Store Pickup Pass Verification</h3>
+                <span className="material-symbols-outlined text-[#047857] text-xl">verified</span>
+                <h3 className="font-bold text-sm text-slate-900">Store Pickup Pass Verification</h3>
               </div>
               <button
                 onClick={() => {
                   setScannedVerifyId(null);
                   window.history.replaceState({}, document.title, window.location.pathname);
                 }}
-                className="text-[#a8a39a] hover:text-[#f5f2eb] font-bold text-sm cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer"
               >
                 ✕
               </button>
@@ -4047,26 +4887,26 @@ function App() {
 
             {scannedOrder ? (
               <div className="space-y-3">
-                <div className="bg-[#e5bc69]/15 border border-[#dfb25e]/40 p-3 rounded-xl text-center">
-                  <span className="text-[10px] font-black uppercase text-[#e5bc69] tracking-wider block">
+                <div className="bg-emerald-50 border-0 p-3 rounded-2xl text-center">
+                  <span className="text-[10px] font-black uppercase text-[#047857] tracking-wider block">
                     ✓ AUTHENTIC COUNTER PICKUP PASS
                   </span>
-                  <h4 className="font-black text-base text-[#f5f2eb] font-mono-num mt-1">
+                  <h4 className="font-black text-base text-slate-900 font-mono-num mt-1">
                     #{scannedOrder.orderId || scannedOrder.id}
                   </h4>
                 </div>
 
-                <div className="bg-[#141210] p-3 rounded-xl border border-white/10 text-xs space-y-1.5 text-[#a8a39a]">
-                  <p><span className="font-bold text-[#f5f2eb]">Customer:</span> {scannedOrder.userName || scannedOrder.customerName || "Customer"}</p>
-                  <p><span className="font-bold text-[#f5f2eb]">Phone:</span> {scannedOrder.userPhone || scannedOrder.customerPhone || "Not Provided"}</p>
-                  <p><span className="font-bold text-[#f5f2eb]">Status:</span> <span className="font-extrabold text-[#e5bc69]">{scannedOrder.status || "Order Placed"}</span></p>
-                  <p><span className="font-bold text-[#f5f2eb]">Pickup Slot:</span> ⚡ {scannedOrder.pickupSlot || "In 30 Mins"}</p>
-                  <p><span className="font-bold text-[#f5f2eb]">Total Amount:</span> <span className="font-extrabold text-[#e5bc69] font-mono-num">₹{scannedOrder.totalAmount || scannedOrder.finalTotal || 0}</span></p>
+                <div className="bg-[#FBF8F3] p-3 rounded-2xl border-0 text-xs space-y-1.5 text-slate-700">
+                  <p><span className="font-bold text-slate-900">Customer:</span> {scannedOrder.userName || scannedOrder.customerName || "Customer"}</p>
+                  <p><span className="font-bold text-slate-900">Phone:</span> {scannedOrder.userPhone || scannedOrder.customerPhone || "Not Provided"}</p>
+                  <p><span className="font-bold text-slate-900">Status:</span> <span className="font-extrabold text-[#047857]">{scannedOrder.status || "Order Placed"}</span></p>
+                  <p><span className="font-bold text-slate-900">Pickup Slot:</span> ⚡ {scannedOrder.pickupSlot || "In 30 Mins"}</p>
+                  <p><span className="font-bold text-slate-900">Total Amount:</span> <span className="font-extrabold text-[#047857] font-mono-num">₹{scannedOrder.totalAmount || scannedOrder.finalTotal || 0}</span></p>
                 </div>
 
-                <div className="bg-[#141210] p-3 rounded-xl border border-white/10 max-h-32 overflow-y-auto no-scrollbar text-xs">
-                  <p className="text-[9px] font-bold text-[#e5bc69] uppercase tracking-wider mb-1">Items Summary:</p>
-                  <p className="text-xs font-semibold text-[#f5f2eb] leading-tight">
+                <div className="bg-[#FBF8F3] p-3 rounded-2xl border-0 max-h-32 overflow-y-auto no-scrollbar text-xs">
+                  <p className="text-[9px] font-bold text-[#047857] uppercase tracking-wider mb-1">Items Summary:</p>
+                  <p className="text-xs font-semibold text-slate-900 leading-tight">
                     {scannedOrder.itemsSummary || (scannedOrder.items ? scannedOrder.items.map(i => `${i.name} (x${i.qty})`).join(", ") : "Store Pickup Items")}
                   </p>
                 </div>
@@ -4077,24 +4917,22 @@ function App() {
                     setScannedVerifyId(null);
                     window.history.replaceState({}, document.title, window.location.pathname);
                   }}
-                  style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                  className="w-full text-[#141210] font-black py-2.5 rounded-xl text-xs shadow hover:brightness-105 transition cursor-pointer"
+                  className="w-full bg-[#047857] hover:bg-[#065f46] text-white font-extrabold py-3 rounded-2xl text-xs shadow-sm transition cursor-pointer border-0 outline-none"
                 >
                   Confirm Counter Handover ✓
                 </button>
               </div>
             ) : (
               <div className="text-center py-4 space-y-3">
-                <span className="material-symbols-outlined text-3xl text-[#e5bc69]">search_off</span>
-                <h4 className="font-bold text-sm text-[#f5f2eb]">Order Verification ID #{scannedVerifyId}</h4>
-                <p className="text-xs text-[#a8a39a]">Pass is active or undergoing counter verification. Show Order ID to counter manager.</p>
+                <span className="material-symbols-outlined text-3xl text-[#047857]">search_off</span>
+                <h4 className="font-bold text-sm text-slate-900">Order Verification ID #{scannedVerifyId}</h4>
+                <p className="text-xs text-slate-500">Pass is active or undergoing counter verification. Show Order ID to counter manager.</p>
                 <button
                   onClick={() => {
                     setScannedVerifyId(null);
                     window.history.replaceState({}, document.title, window.location.pathname);
                   }}
-                  style={{ background: 'linear-gradient(90deg, #b88937 0%, #e5bc69 50%, #b78735 100%)' }}
-                  className="text-[#141210] font-bold px-5 py-2 rounded-xl text-xs shadow cursor-pointer hover:brightness-105"
+                  className="bg-[#047857] hover:bg-[#065f46] text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-sm cursor-pointer border-0 outline-none"
                 >
                   Close Verification
                 </button>
