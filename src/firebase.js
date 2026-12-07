@@ -7,7 +7,9 @@ import {
   getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signOut
+  signOut,
+  setPersistence,
+  browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import {
   getFirestore,
@@ -39,6 +41,9 @@ let db = null;
 try {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
+  setPersistence(auth, browserLocalPersistence).catch((err) => {
+    console.warn("Auth persistence notice:", err);
+  });
   db = getFirestore(app);
 } catch (error) {
   console.error("Firebase Initialization Error:", error);
@@ -61,6 +66,8 @@ export {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
+  setPersistence,
+  browserLocalPersistence,
   collection,
   doc,
   setDoc,

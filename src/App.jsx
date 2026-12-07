@@ -869,7 +869,7 @@ const formatOrderDateTime = (order) => {
   }
 };
 
-// Global Reusable Product Card Component (~40% Shrunk Fonts for Ultra Clean Grid)
+// Global Reusable Product Card Component (~40-50% Smaller Footprint)
 function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wishlist = new Set(), toggleWishlist, allowAddToCart = true, className = "", isDarkMode = false }) {
   const pid = product.id || product.productId || product.name;
   const qty = cart[pid] || 0;
@@ -882,11 +882,11 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
   const discountPct = product.percentOff > 0 ? product.percentOff : (product.mrp && displayPrice && product.mrp > displayPrice ? Math.round(((product.mrp - displayPrice) / product.mrp) * 100) : 0);
 
   return (
-    <div className={`bg-white text-[#0F172A] border border-emerald-100 hover:border-[#047857]/40 rounded-xl sm:rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
-      {/* Image Wrapper (position: relative) */}
-      <div className="relative aspect-video w-full max-h-[85px] sm:max-h-[145px] lg:max-h-[175px] mx-auto bg-[#F8FAFC] overflow-hidden flex-shrink-0 p-1.5 sm:p-2 flex items-center justify-center">
+    <div className={`bg-white text-[#0F172A] border border-emerald-100 hover:border-[#047857]/40 rounded-lg sm:rounded-xl shadow-2xs overflow-hidden flex flex-col justify-between h-full transition duration-300 relative group product-card ${className}`}>
+      {/* Image Wrapper */}
+      <div className="relative aspect-video w-full max-h-[58px] sm:max-h-[92px] lg:max-h-[110px] mx-auto bg-[#F8FAFC] overflow-hidden flex-shrink-0 p-1 sm:p-1.5 flex items-center justify-center">
         {discountPct > 0 && (
-          <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-[#047857] text-white text-[7.5px] sm:text-[10px] font-black px-2 py-0.5 rounded-full z-10 shadow-sm">
+          <div className="absolute top-1 left-1 bg-[#047857] text-white text-[7px] sm:text-[9px] font-black px-1.5 py-0.2 rounded-full z-10 shadow-xs">
             {discountPct}% OFF
           </div>
         )}
@@ -897,10 +897,10 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
               e.stopPropagation();
               toggleWishlist(pid);
             }}
-            className={`absolute top-1 right-1 sm:top-2 sm:right-2 w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-white/90 border border-slate-200 ${isWishlisted ? 'text-rose-500' : 'text-slate-400 hover:text-[#047857]'} shadow flex items-center justify-center z-10 transition cursor-pointer`}
+            className={`absolute top-1 right-1 w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-white/90 border border-slate-200 ${isWishlisted ? 'text-rose-500' : 'text-slate-400 hover:text-[#047857]'} shadow-2xs flex items-center justify-center z-10 transition cursor-pointer`}
             title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
           >
-            <span className="material-symbols-outlined text-[10px] sm:text-sm">
+            <span className="material-symbols-outlined text-[9px] sm:text-xs">
               {isWishlisted ? 'favorite' : 'favorite_border'}
             </span>
           </button>
@@ -908,22 +908,22 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
         <ProductImage
           src={resolveProductImageUrl(product)}
           alt={product.name}
-          className="w-full h-full object-contain rounded-lg sm:rounded-xl opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
+          className="w-full h-full object-contain rounded-md sm:rounded-lg opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
         />
-        {/* Deep Emerald + Add button & stepper overlaid on bottom-right corner */}
-        <div className="absolute bottom-[3px] right-[3px] sm:bottom-[8px] sm:right-[8px] z-10">
+        {/* + Add button & stepper */}
+        <div className="absolute bottom-[2px] right-[2px] sm:bottom-[6px] sm:right-[6px] z-10">
           {qty > 0 ? (
-            <div className="flex items-center justify-between bg-[#047857] border border-[#047857] text-white rounded-md sm:rounded-lg overflow-hidden shadow-sm h-5 px-1.5 space-x-0.5 sm:h-8 sm:px-2.5 sm:text-xs sm:space-x-1">
+            <div className="flex items-center justify-between bg-[#047857] border border-[#047857] text-white rounded-md overflow-hidden shadow-2xs h-4 px-1 space-x-0.5 sm:h-6 sm:px-2 sm:text-[11px] sm:space-x-1">
               <button
                 onClick={(e) => { e.stopPropagation(); removeFromCart(product); }}
-                className="w-3.5 sm:w-4 flex items-center justify-center text-[#FBBF24] hover:bg-[#065f46] transition font-black text-[10px] sm:text-[12px] cursor-pointer"
+                className="w-3 sm:w-3.5 flex items-center justify-center text-[#FBBF24] hover:bg-[#065f46] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
               >
                 -
               </button>
-              <span className="text-[9px] sm:text-xs font-black text-white px-0.5 font-mono-num">{qty}</span>
+              <span className="text-[8px] sm:text-[11px] font-black text-white px-0.5 font-mono-num">{qty}</span>
               <button
                 onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-                className="w-3.5 sm:w-4 flex items-center justify-center text-[#FBBF24] hover:bg-[#065f46] transition font-black text-[10px] sm:text-[12px] cursor-pointer"
+                className="w-3 sm:w-3.5 flex items-center justify-center text-[#FBBF24] hover:bg-[#065f46] transition font-black text-[9px] sm:text-[11px] cursor-pointer"
               >
                 +
               </button>
@@ -932,7 +932,7 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
             <button
               disabled={!allowAddToCart || !storeOpen || product.stockStatus === 'OUT_OF_STOCK'}
               onClick={(e) => { e.stopPropagation(); addToCart(product); }}
-              className="h-5 px-2 bg-[#047857] hover:bg-[#065f46] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-[#FBBF24] text-[9px] sm:h-8 sm:px-3 sm:text-xs font-black rounded-full shadow-sm transition cursor-pointer flex items-center justify-center"
+              className="h-4 px-1.5 bg-[#047857] hover:bg-[#065f46] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-[#FBBF24] text-[8px] sm:h-6 sm:px-2.5 sm:text-[11px] font-black rounded-full shadow-2xs transition cursor-pointer flex items-center justify-center"
             >
               {allowAddToCart ? '+ Add' : 'PAUSED'}
             </button>
@@ -940,21 +940,21 @@ function ProductCard({ product, cart, addToCart, removeFromCart, storeOpen, wish
         </div>
       </div>
 
-      {/* Card Body (below image) */}
-      <div className="p-2 sm:p-3.5 flex flex-col flex-grow justify-between space-y-0.5 sm:space-y-1 h-full bg-white">
+      {/* Card Body */}
+      <div className="p-1.5 sm:p-2.5 flex flex-col flex-grow justify-between space-y-0.5 h-full bg-white">
         <div>
-          <span className="text-[7.5px] sm:text-[10px] font-black text-slate-500 tracking-widest uppercase truncate block mb-0.5">
+          <span className="text-[7px] sm:text-[9px] font-black text-slate-500 tracking-widest uppercase truncate block mb-0.5">
             {categoryText}
           </span>
-          <h4 className="font-serif font-bold text-[10px] sm:text-sm text-[#0F172A] group-hover:text-[#047857] transition-colors leading-tight line-clamp-2 min-h-[1.75rem] sm:min-h-[2.5rem] flex items-center" title={product.name}>
+          <h4 className="font-serif font-bold text-[9px] sm:text-xs text-[#0F172A] group-hover:text-[#047857] transition-colors leading-tight line-clamp-2 min-h-[1.5rem] sm:min-h-[2rem] flex items-center" title={product.name}>
             {product.name}
           </h4>
         </div>
 
         {/* Weight/unit and price */}
-        <div className="pt-0.5 sm:pt-1">
-          <p className="text-[9px] sm:text-xs text-slate-600 font-medium truncate">
-            {product.unit} • <span className="font-black text-[10px] sm:text-sm text-[#047857] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[8px] sm:text-xs text-slate-400 line-through font-mono-num ml-0.5">₹{product.mrp}</span>}
+        <div className="pt-0.5">
+          <p className="text-[8px] sm:text-[11px] text-slate-600 font-medium truncate">
+            {product.unit} • <span className="font-black text-[9px] sm:text-xs text-[#047857] font-mono-num">₹{displayPrice}</span> {product.mrp > displayPrice && <span className="text-[7px] sm:text-[10px] text-slate-400 line-through font-mono-num ml-0.5">₹{product.mrp}</span>}
           </p>
         </div>
       </div>
@@ -1158,6 +1158,7 @@ function App() {
   const [isUserDataLoaded, setIsUserDataLoaded] = useState(false);
   const isUserDataLoadedRef = useRef(false);
   const [user, setUser] = useState(null);
+  const [isAuthInitializing, setIsAuthInitializing] = useState(true);
   const [currentTab, setCurrentTab] = useState('home'); // home, catalog, cart, orders
   const [expressPickupItemIds, setExpressPickupItemIds] = useState([]);
   const [homeSections, setHomeSections] = useState([]);
@@ -1174,6 +1175,46 @@ function App() {
   const [storeOpen, setStoreOpen] = useState(true);
   const [allowAddToCart, setAllowAddToCart] = useState(true);
   const [shopLocation, setShopLocation] = useState(STORE_LOCATION_DEFAULT);
+  const [shopMapsLocation, setShopMapsLocation] = useState("https://www.google.com/maps/search/?api=1&query=Shiv+Shakti+Flour+Mill+Fazilnagar");
+  const [userNavbarLocation, setUserNavbarLocation] = useState(() => localStorage.getItem('shiv_shakti_user_location') || "Fazilnagar");
+
+  const fetchUserCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      showToast("Geolocation is not supported by your browser");
+      return;
+    }
+    showToast("Fetching your current location...");
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1`, {
+            headers: { 'Accept-Language': 'en' }
+          });
+          const data = await res.json();
+          const addressObj = data.address || {};
+          const locality = addressObj.suburb || addressObj.city || addressObj.town || addressObj.village || addressObj.county || "Current Location";
+          setUserNavbarLocation(locality);
+          localStorage.setItem('shiv_shakti_user_location', locality);
+          showToast(`Location updated: ${locality}`);
+          if (window.confirm(`Location found: ${locality}. Open in Google Maps?`)) {
+            window.open(`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`, '_blank', 'noopener,noreferrer');
+          }
+        } catch (err) {
+          const fallbackStr = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+          setUserNavbarLocation(fallbackStr);
+          localStorage.setItem('shiv_shakti_user_location', fallbackStr);
+          showToast(`Location: ${fallbackStr}`);
+        }
+      },
+      (error) => {
+        console.error("Geolocation error:", error);
+        showToast("Unable to retrieve your location. Check browser permissions.");
+      },
+      { timeout: 10000, maximumAge: 60000 }
+    );
+  };
   const [floatingAd, setFloatingAd] = useState(null);
   const [showFloatingAdModal, setShowFloatingAdModal] = useState(true);
   const [heroBanner, setHeroBanner] = useState({
@@ -1788,13 +1829,25 @@ function App() {
 
     const unsubscribeAuth = auth.onAuthStateChanged((currentUser) => {
       setUser(currentUser);
+      setIsAuthInitializing(false);
       unsubUserDoc();
 
       if (currentUser && currentUser.uid) {
+        setAuthModalOpen(false); // Ensure modal never pops up on reload when user is signed in
         setIsUserDataLoaded(false);
         isUserDataLoadedRef.current = false;
 
-        unsubUserDoc = onSnapshot(doc(db, "users", currentUser.uid), (snapshot) => {
+        const docId = getDeterministicUserId(currentUser.uid, currentUser.email, currentUser.phoneNumber);
+
+        syncUserProfileToFirestore(
+          currentUser.uid,
+          currentUser.displayName || "Valued Customer",
+          currentUser.email || "",
+          currentUser.phoneNumber || "",
+          "Google"
+        ).catch(e => console.warn("Background user sync notice:", e));
+
+        unsubUserDoc = onSnapshot(doc(db, "users", docId), (snapshot) => {
           if (snapshot.exists()) {
             const data = snapshot.data();
 
@@ -1848,6 +1901,7 @@ function App() {
         });
 
       } else {
+        setIsAuthInitializing(false);
         setIsUserDataLoaded(false);
         isUserDataLoadedRef.current = false;
         setCart({});
@@ -1971,7 +2025,10 @@ function App() {
         if (data.isStoreOpen !== undefined) setStoreOpen(data.isStoreOpen);
         if (data.allowAddToCart !== undefined) setAllowAddToCart(data.allowAddToCart);
         if (data.shopAddress) setShopLocation(data.shopAddress);
-        if (data.shopMapsLocation) setShopLocation(data.shopMapsLocation);
+        if (data.shopMapsLocation) {
+          setShopMapsLocation(data.shopMapsLocation);
+          setShopLocation(data.shopMapsLocation);
+        }
         if (data.expressPickupItemIds) setExpressPickupItemIds(data.expressPickupItemIds);
       }
     }, (err) => console.log("Config store_settings snapshot error:", err));
@@ -2721,9 +2778,13 @@ function App() {
 
             {/* Right Top Actions (Location Fazilnagar & Profile / Wishlist) */}
             <div className="flex items-center space-x-3">
-              <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2.5 py-1 rounded-full text-white font-bold">
+              <div
+                onClick={fetchUserCurrentLocation}
+                title="Click to fetch your current location & view on Google Maps"
+                className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2.5 py-1 rounded-full text-white font-bold cursor-pointer hover:bg-white/20 transition"
+              >
                 <span className="material-symbols-outlined text-sm text-[#FBBF24]">location_on</span>
-                <span>Fazilnagar</span>
+                <span>{userNavbarLocation}</span>
               </div>
 
 
@@ -2925,14 +2986,21 @@ function App() {
       </header>
 
       {/* Location / Pickup Strip (Sub-Bar) */}
-      <div className={`w-full py-1.5 px-4 sm:px-8 text-xs font-bold flex items-center justify-between shadow-2xs z-40 transition-colors ${
-        isDarkMode ? 'bg-[#1C1D21] text-[#E5BC69]' : 'bg-[#DCE9FA] text-[#0C4A8E]'
-      }`}>
+      <div
+        onClick={() => {
+          const mapUrl = shopMapsLocation || "https://www.google.com/maps/search/?api=1&query=Shiv+Shakti+Flour+Mill+Fazilnagar";
+          window.open(mapUrl, "_blank", "noopener,noreferrer");
+        }}
+        className={`w-full py-1.5 px-4 sm:px-8 text-xs font-bold flex items-center justify-between shadow-2xs z-40 transition-colors cursor-pointer hover:opacity-90 ${
+          isDarkMode ? 'bg-[#1C1D21] text-[#E5BC69]' : 'bg-[#DCE9FA] text-[#0C4A8E]'
+        }`}
+        title="Click to view Store Pickup Location on Google Maps"
+      >
         <div className="flex items-center space-x-1.5 min-w-0 truncate">
           <span className="material-symbols-outlined text-sm shrink-0">location_on</span>
-          <span className="truncate">Pickup Location: <b>Fazilnagar, Kushinagar • 274401</b></span>
+          <span className="truncate">Pickup Location: <b>{shopLocation || "Main Market, Fazilnagar, Kushinagar • 274401"}</b></span>
         </div>
-        <button onClick={() => window.open('https://maps.google.com', '_blank')} className="underline text-[11px] font-extrabold cursor-pointer shrink-0 ml-2">Change</button>
+        <span className="underline text-[11px] font-extrabold shrink-0 ml-2">Open Maps ↗</span>
       </div>
 
       {/* Store Closed Warning Banner */}
@@ -3339,7 +3407,7 @@ function App() {
                       </button>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pb-6">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3 pb-6">
                       {filteredCatalogProducts.map(product => (
                         <ProductCardItem
                           key={product.id}
@@ -4549,6 +4617,12 @@ function App() {
               >
                 🖼️ Banners ({bannersList.length})
               </button>
+              <button
+                onClick={() => setAdminActiveTab('store')}
+                className={`text-xs font-extrabold px-3 py-1.5 rounded-xl transition cursor-pointer ${adminActiveTab === 'store' ? 'bg-[#10B981] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              >
+                🏪 Store & Map
+              </button>
             </div>
 
             <button
@@ -4664,7 +4738,7 @@ function App() {
                     ))
                   )}
                 </div>
-              ) : (
+              ) : adminActiveTab === 'banners' ? (
                 <div className="space-y-3">
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
                     <h4 className="font-extrabold text-slate-900">{bannerEditingId ? 'Edit Home Banner' : 'Add New Home Banner'}</h4>
@@ -4787,7 +4861,44 @@ function App() {
                     </div>
                   ))}
                 </div>
-              )}
+              ) : adminActiveTab === 'store' ? (
+                <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs">
+                  <h4 className="font-extrabold text-slate-900 text-sm">Store Pickup Location & Google Maps URL</h4>
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Pickup Location Name / Address</label>
+                    <input
+                      type="text"
+                      value={shopLocation}
+                      onChange={(e) => setShopLocation(e.target.value)}
+                      placeholder="e.g. Main Market, Fazilnagar, Kushinagar - 274401"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Google Maps URL / Query</label>
+                    <input
+                      type="text"
+                      value={shopMapsLocation}
+                      onChange={(e) => setShopMapsLocation(e.target.value)}
+                      placeholder="https://www.google.com/maps/search/?api=1&query=..."
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
+                    />
+                  </div>
+                  <button
+                    onClick={async () => {
+                      await setDoc(doc(db, "shiv_shakti_config", "store_settings"), {
+                        shopAddress: shopLocation,
+                        shopMapsLocation: shopMapsLocation,
+                        updatedAt: Date.now()
+                      }, { merge: true });
+                      showToast("Store pickup location & maps updated successfully!");
+                    }}
+                    className="w-full bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-xl text-xs shadow transition cursor-pointer"
+                  >
+                    Save Store Settings
+                  </button>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
