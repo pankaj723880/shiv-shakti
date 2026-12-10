@@ -3898,21 +3898,31 @@ function App() {
                   <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
                     Best Offers For You
                   </h3>
-                  <div className="bg-white rounded-2xl shadow-sm border-0 p-4 flex items-center justify-between space-x-3">
-                    <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] uppercase tracking-wider">
-                        Use Code: {appliedCouponCode || (coupons[0] ? coupons[0].code : "ATTA10")}
-                      </span>
-                      <h4 className="text-xs sm:text-sm font-black text-slate-900 mt-1.5">
-                        {appliedCouponCode ? `Applied: ${appliedCouponCode}` : (coupons[0] ? renderCouponDiscountFlat(coupons[0]) : "10% OFF on Atta")}
+                  <div className="bg-white rounded-2xl shadow-sm border border-emerald-200 p-4 flex items-center justify-between space-x-3">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center space-x-2">
+                        <span className="bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B] text-xs font-mono font-black px-2.5 py-0.5 rounded-lg tracking-wider">
+                          🏷️ {appliedCouponCode || (coupons[0] ? coupons[0].code : "SHAKTI50")}
+                        </span>
+                        <span className="text-[#047857] font-black text-xs">
+                          {appliedCouponCode ? "Applied ✓" : (coupons[0] ? (coupons[0].discountType === "FLAT" ? `₹${coupons[0].discountValue} OFF` : `${coupons[0].discountValue}% OFF`) : "FLAT OFF")}
+                        </span>
+                      </div>
+                      <h4 className="text-xs font-bold text-slate-800 truncate">
+                        {appliedCouponCode ? `Coupon ${appliedCouponCode} Active` : (coupons[0] ? (coupons[0].applicableItemsLabel || "Valid on All Store Items") : "Special Store Coupon")}
                       </h4>
                     </div>
                     <button
                       type="button"
                       onClick={() => {
-                        const targetCode = appliedCouponCode || (coupons[0] ? coupons[0].code : "ATTA10");
+                        const targetCode = appliedCouponCode || (coupons[0] ? coupons[0].code : "SHAKTI50");
                         setCouponInput(targetCode);
                         setAppliedCouponCode(targetCode);
+                        setCouponSuccess(`Coupon ${targetCode} applied!`);
+                        setCouponError("");
+                      }}
+                      className="bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-xs transition cursor-pointer shrink-0"
+                    >
                         setCouponSuccess(`Coupon ${targetCode} applied!`);
                         setCouponError("");
                       }}
