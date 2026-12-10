@@ -3352,45 +3352,86 @@ function App() {
               })()}
 
               {/* Single Horizontal Auto-Scrolling Coupon Strip */}
-              <div className="w-full">
-                <div
-                  id="coupon-scroll-container"
-                  onMouseEnter={() => setIsCouponHovered(true)}
-                  onMouseLeave={() => setIsCouponHovered(false)}
-                  onTouchStart={() => setIsCouponHovered(true)}
-                  onTouchEnd={() => setIsCouponHovered(false)}
-                  className="flex flex-nowrap items-stretch gap-3 overflow-x-auto no-scrollbar scroll-smooth w-full pb-1"
-                >
-                  {(() => {
-                    const defaults = [
-                      { id: 'def_1', code: 'ATTA10', description: '10% OFF on Stone-Ground Flour' },
-                      { id: 'def_2', code: 'OIL15', description: 'Flat 15% OFF on Cold-Pressed Oils' }
-                    ];
-                    const list = (coupons && coupons.length > 0) ? coupons : defaults;
-                    return list.map((c) => {
-                      const code = c.code || c.title || "ATTA10";
-                      const desc = c.description || c.title || c.targetName || "Special Store Offer";
-                      return (
-                        <div
-                          key={c.id || code}
-                          onClick={() => { navigator.clipboard?.writeText(code); showToast(`Coupon ${code} copied!`); }}
-                          className="w-[260px] sm:w-[300px] shrink-0 p-3.5 sm:p-4 rounded-2xl bg-white border-0 shadow-sm cursor-pointer transition transform hover:scale-[1.01] flex items-center justify-between"
-                        >
-                          <div>
-                            <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#047857] text-white uppercase tracking-wider">
-                              Use Code: {code}
-                            </span>
-                            <h4 className="text-xs sm:text-sm font-black text-slate-900 mt-1.5 line-clamp-1">
-                              {desc}
-                            </h4>
+              {(() => {
+                const activeCoupons = (coupons || []).filter(c => c.isActive !== false);
+                if (activeCoupons.length === 0) return null;
+
+                return (
+                  <div className="w-full my-3 space-y-2">
+                    <div className="flex items-center justify-between px-1">
+                      <div className="flex items-center space-x-1.5">
+                        <span className="text-base">🎟️</span>
+                        <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
+                          Active Store Offers & Coupons ({activeCoupons.length})
+                        </h3>
+                      </div>
+                      <span className="text-[10px] font-bold text-slate-500">Tap to copy & apply</span>
+                    </div>
+
+                    <div
+                      id="coupon-scroll-container"
+                      onMouseEnter={() => setIsCouponHovered(true)}
+                      onMouseLeave={() => setIsCouponHovered(false)}
+                      onTouchStart={() => setIsCouponHovered(true)}
+                      onTouchEnd={() => setIsCouponHovered(false)}
+                      className="flex flex-nowrap items-stretch gap-3 overflow-x-auto no-scrollbar scroll-smooth w-full pb-1"
+                    >
+                      {activeCoupons.map((c) => {
+                        const code = String(c.code || "SHAKTI50").trim().toUpperCase();
+                        const discountVal = c.discountType === "FLAT" || c.discountType === "flat"
+                          ? `₹${c.discountValue || 50} OFF`
+                          : `${c.discountValue || 10}% OFF`;
+                        const minSpend = c.minSubtotal ? `Min. order ₹${c.minSubtotal}` : "No min order";
+                        const scopeLabel = c.applicableItemsLabel || c.applicableCategory || "All Store Items";
+
+                        return (
+                          <div
+                            key={c.id || code}
+                            onClick={() => {
+                              if (navigator.clipboard?.writeText) {
+                                navigator.clipboard.writeText(code);
+                              }
+                              setAppliedCouponCode(code);
+                              setCouponSuccess(`Coupon ${code} applied successfully!`);
+                              showToast(`Coupon ${code} copied & applied!`);
+                            }}
+                            className="w-[270px] sm:w-[310px] shrink-0 p-3.5 rounded-2xl bg-white border border-emerald-200 hover:border-[#047857] shadow-sm hover:shadow-md cursor-pointer transition-all duration-200 flex flex-col justify-between space-y-2 group"
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B] text-xs font-mono font-black px-2.5 py-1 rounded-lg tracking-wider shadow-2xs">
+                                🏷️ {code}
+                              </span>
+                              <span className="text-[#047857] font-black text-xs sm:text-sm">
+                                {discountVal}
+                              </span>
+                            </div>
+
+                            <div className="space-y-1">
+                              <div className="flex items-center space-x-1.5">
+                                <span className="bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] text-[9.5px] font-extrabold px-2 py-0.5 rounded-md truncate max-w-[200px]">
+                                  {scopeLabel}
+                                </span>
+                              </div>
+                              <p className="text-slate-600 text-[11px] font-semibold line-clamp-1">
+                                {minSpend} • Valid on {scopeLabel}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+                              <span className="text-slate-500 font-bold group-hover:text-[#047857] transition">
+                                {appliedCouponCode === code ? "✓ Applied" : "Tap to apply"}
+                              </span>
+                              <span className="inline-flex items-center space-x-1 bg-[#047857] group-hover:bg-[#065f46] text-white font-extrabold px-3 py-1 rounded-xl shadow-xs transition">
+                                <span>{appliedCouponCode === code ? "Applied ✓" : "Apply Coupon"}</span>
+                              </span>
+                            </div>
                           </div>
-                          <span className="material-symbols-outlined text-xl text-[#047857]">content_copy</span>
-                        </div>
-                      );
-                    });
-                  })()}
-                </div>
-              </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Dynamic Admin-Configured Shop Sections */}
               {(() => {
