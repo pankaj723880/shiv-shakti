@@ -1119,30 +1119,110 @@ const DEFAULT_BANNERS = [
     id: "def_hero_1",
     slot: "top_hero",
     imageUrl: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1200",
-    title: "Freshly Milled Flours & Spices",
-    actionType: "app_section",
-    actionTarget: "catalog",
-    order: 0,
-    active: true
-  },
-  {
-    id: "def_car_1",
-    slot: "carousel",
-    imageUrl: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800",
-    title: "Pure Whole Spices & Authentic Masalas",
-    actionType: "category",
-    actionTarget: "Spices & Masalas",
-    order: 0,
-    active: true
-  },
-  {
-    id: "def_car_2",
-    slot: "carousel",
-    imageUrl: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800",
-    title: "Chakki Fresh Atta & Whole Grains",
+    title: "Chakki Fresh Atta",
     actionType: "category",
     actionTarget: "Flour Mill & Chakki",
+    order: 0,
+    active: true
+  },
+  {
+    id: "def_hero_2",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1200",
+    title: "Whole Spices & Garam Masala",
+    actionType: "category",
+    actionTarget: "Spices & Masalas",
     order: 1,
+    active: true
+  },
+  {
+    id: "def_hero_3",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1532336414038-cf19250c5756?w=1200",
+    title: "Turmeric & Red Chili",
+    actionType: "category",
+    actionTarget: "Spices & Masalas",
+    order: 2,
+    active: true
+  },
+  {
+    id: "def_hero_4",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200",
+    title: "Basmati Rice & Grains",
+    actionType: "category",
+    actionTarget: "Pulses, Dals & Rice",
+    order: 3,
+    active: true
+  },
+  {
+    id: "def_hero_5",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=1200",
+    title: "Toor Dal & Pulses",
+    actionType: "category",
+    actionTarget: "Pulses, Dals & Rice",
+    order: 4,
+    active: true
+  },
+  {
+    id: "def_hero_6",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1200",
+    title: "Cold-Pressed Mustard Oil",
+    actionType: "category",
+    actionTarget: "Edible Oils & Ghee",
+    order: 5,
+    active: true
+  },
+  {
+    id: "def_hero_7",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1596591606975-99ee9eff2c4e?w=1200",
+    title: "Almonds & Dry Fruits",
+    actionType: "category",
+    actionTarget: "Dry Fruits & Nuts",
+    order: 6,
+    active: true
+  },
+  {
+    id: "def_hero_8",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=1200",
+    title: "Organic Honey",
+    actionType: "category",
+    actionTarget: "Grocery & Kitchen",
+    order: 7,
+    active: true
+  },
+  {
+    id: "def_hero_9",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1581636611593-5509930f36f4?w=1200",
+    title: "Sugar & Salt",
+    actionType: "category",
+    actionTarget: "Grocery & Kitchen",
+    order: 8,
+    active: true
+  },
+  {
+    id: "def_hero_10",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200",
+    title: "Besan & Sattu",
+    actionType: "category",
+    actionTarget: "Flour Mill & Chakki",
+    order: 9,
+    active: true
+  },
+  {
+    id: "def_hero_11",
+    slot: "top_hero",
+    imageUrl: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200",
+    title: "100% Stone-Ground Atta & Pure Spices",
+    actionType: "app_section",
+    actionTarget: "catalog",
+    order: 10,
     active: true
   }
 ];
@@ -1162,11 +1242,19 @@ function App() {
   const [currentTab, setCurrentTab] = useState('home'); // home, catalog, cart, orders
   const [expressPickupItemIds, setExpressPickupItemIds] = useState([]);
   const [homeSections, setHomeSections] = useState([]);
+  const [categoriesList, setCategoriesList] = useState([]);
+  const [catEditingId, setCatEditingId] = useState(null);
+  const [catNameInput, setCatNameInput] = useState("");
+  const [catImageInput, setCatImageInput] = useState("");
+  const [catOrderInput, setCatOrderInput] = useState("0");
+  const [catActiveInput, setCatActiveInput] = useState(true);
   const [offerBanners, setOfferBanners] = useState([]);
   const [bannersList, setBannersList] = useState([]);
   const [carouselSlideIndex, setCarouselSlideIndex] = useState(0);
   const [bannerEditingId, setBannerEditingId] = useState(null);
   const [bannerTitleInput, setBannerTitleInput] = useState("");
+  const [bannerSubtitleInput, setBannerSubtitleInput] = useState("");
+  const [bannerBadgeInput, setBannerBadgeInput] = useState("");
   const [bannerImageInput, setBannerImageInput] = useState("");
   const [bannerSlotInput, setBannerSlotInput] = useState("top_hero");
   const [bannerTypeInput, setBannerTypeInput] = useState("app_section");
@@ -1177,6 +1265,43 @@ function App() {
   const [shopLocation, setShopLocation] = useState(STORE_LOCATION_DEFAULT);
   const [shopMapsLocation, setShopMapsLocation] = useState("https://www.google.com/maps/search/?api=1&query=Shiv+Shakti+Flour+Mill+Fazilnagar");
   const [userNavbarLocation, setUserNavbarLocation] = useState(() => localStorage.getItem('shiv_shakti_user_location') || "Fazilnagar");
+
+  const handleBannerFileSelect = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      showToast("Selected image file is too large (> 8MB). Please choose a smaller image.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+        const maxDim = 800;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.7);
+        setBannerImageInput(compressedDataUrl);
+        showToast("Image selected & optimized for banner!");
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
   const fetchUserCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -1954,12 +2079,17 @@ function App() {
         list.push({
           id: docSnap.id,
           slot: data.slot || "top_hero",
-          imageUrl: data.imageUrl || "",
+          imageUrl: data.imageUrl || data.bannerImageUrl || "",
           title: data.title || "",
-          actionType: data.actionType || "app_section",
-          actionTarget: data.actionTarget || "catalog",
+          subtitle: data.subtitle || "",
+          badgeText: data.badgeText || "",
+          buttonText: data.buttonText || data.ctaText || "Shop Now",
+          actionType: data.actionType || data.destinationType || "app_section",
+          actionTarget: data.actionTarget || data.destinationTarget || "catalog",
+          destinationType: data.destinationType || data.actionType || "app_section",
+          destinationTarget: data.destinationTarget || data.actionTarget || "catalog",
           order: Number(data.order || 0),
-          active: data.active !== false
+          active: data.active !== false && data.isActive !== false && data.isEnabled !== false
         });
       });
       list.sort((a, b) => a.order - b.order);
@@ -1970,14 +2100,14 @@ function App() {
       if (d.exists()) {
         const data = d.data();
         if (Array.isArray(data.banners) && data.banners.length > 0) {
-          const activeList = data.banners.filter(b => b.isEnabled !== false && b.title);
+          const activeList = data.banners.filter(b => b.isEnabled !== false && b.active !== false);
           setOfferBanners(activeList);
           const active = activeList[0];
           if (active) {
             setHeroBanner({
-              title: active.title || "Premium Quality Masalas & Freshly Ground Flour",
-              subtitle: active.subtitle || "Freshly milled flours & authentic whole spices • Counter pickup daily 7 AM – 9 PM.",
-              badgeText: active.badgeText || "EXPRESS PICKUP IN 30 MINS • Zero waiting"
+              title: active.title || "",
+              subtitle: active.subtitle || "",
+              badgeText: active.badgeText || "EXPRESS PICKUP IN 30 MINS"
             });
           }
         } else {
@@ -2059,6 +2189,61 @@ function App() {
       }
     }, (err) => console.log("Orders snapshot error:", err));
 
+    const unsubCategories = onSnapshot(collection(db, "categories"), (snapshot) => {
+      if (snapshot.empty && db) {
+        INITIAL_CMS_CATEGORIES.forEach(async (cat, idx) => {
+          try {
+            const catId = cat.id || `cat_${idx + 1}`;
+            await setDoc(doc(db, "categories", catId), {
+              id: catId,
+              name: cat.title || cat.name || "Category",
+              imageUrl: cat.imageUrl || "",
+              order: idx,
+              isActive: cat.active !== false
+            }, { merge: true });
+          } catch (_e) {}
+        });
+        setCategoriesList(INITIAL_CMS_CATEGORIES.map((c, idx) => ({
+          id: c.id || `cat_${idx + 1}`,
+          name: c.title || c.name || "",
+          imageUrl: c.imageUrl || "",
+          order: idx,
+          isActive: c.active !== false
+        })));
+      } else {
+        const loaded = snapshot.docs.map(docSnap => {
+          const data = docSnap.data();
+          const id = docSnap.id;
+          const name = data.name || data.title || "";
+          const defaultCat = INITIAL_CMS_CATEGORIES.find(c => (c.title && c.title.toLowerCase() === name.toLowerCase()) || c.id === id);
+          return {
+            id: id,
+            name: name,
+            imageUrl: data.imageUrl || defaultCat?.imageUrl || "",
+            order: Number(data.order !== undefined ? data.order : (defaultCat?.order || 0)),
+            isActive: data.isActive !== false && data.active !== false
+          };
+        }).filter(c => c.name);
+        loaded.sort((a, b) => a.order - b.order);
+        setCategoriesList(loaded.length > 0 ? loaded : INITIAL_CMS_CATEGORIES.map((c, idx) => ({
+          id: c.id || `cat_${idx + 1}`,
+          name: c.title || c.name || "",
+          imageUrl: c.imageUrl || "",
+          order: idx,
+          isActive: c.active !== false
+        })));
+      }
+    }, (err) => {
+      console.log("Categories snapshot error:", err);
+      setCategoriesList(INITIAL_CMS_CATEGORIES.map((c, idx) => ({
+        id: c.id || `cat_${idx + 1}`,
+        name: c.title || c.name || "",
+        imageUrl: c.imageUrl || "",
+        order: idx,
+        isActive: c.active !== false
+      })));
+    });
+
     return () => {
       unsubProducts();
       unsubFloatingAd();
@@ -2069,8 +2254,46 @@ function App() {
       unsubConfigSettings();
       unsubCoupons();
       unsubOrders();
+      unsubCategories();
     };
   }, []);
+
+  const handleCategoryImageFileSelect = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    if (file.size > 8 * 1024 * 1024) {
+      showToast("Selected image file is too large (> 8MB)");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxDim = 512;
+        canvas.width = maxDim;
+        canvas.height = maxDim;
+        const ctx = canvas.getContext("2d");
+
+        const minDim = Math.min(img.width, img.height);
+        const sx = (img.width - minDim) / 2;
+        const sy = (img.height - minDim) / 2;
+
+        ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, maxDim, maxDim);
+
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.80);
+        setCatImageInput(compressedDataUrl);
+        showToast("Category image cropped (1:1 Square) & compressed!");
+      };
+      img.onerror = () => {
+        showToast("Failed to load image file");
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Scoped User Orders (Sorted Chronologically: Latest First)
   const userOrders = useMemo(() => {
@@ -2642,7 +2865,7 @@ function App() {
         showToast("Firestore db instance not available");
         return;
       }
-      for (const b of INITIAL_CMS_BANNERS) {
+      for (const b of DEFAULT_BANNERS) {
         await setDoc(doc(db, "home_banners", b.id), b, { merge: true });
         await setDoc(doc(db, "banners", b.id), b, { merge: true });
       }
@@ -3027,99 +3250,201 @@ function App() {
             </div>
           ) : (
             <div className="space-y-4 transition-all duration-300 ease-out opacity-100 translate-y-0 pb-16">
-              {/* Hero Carousel Banner (10+ Grocery Items Backgrounds with Horizontal Slide & Touch/Pointer Drag Swipe) */}
-              <section
-                onTouchStart={handleHeroTouchStart}
-                onTouchMove={handleHeroTouchMove}
-                onTouchEnd={handleHeroTouchEnd}
-                onMouseDown={handleHeroTouchStart}
-                onMouseMove={handleHeroTouchMove}
-                onMouseUp={handleHeroTouchEnd}
-                onMouseLeave={handleHeroTouchEnd}
-                style={{ touchAction: 'pan-y' }}
-                className="relative overflow-hidden rounded-3xl shadow-sm min-h-[240px] sm:min-h-[300px] flex items-center p-6 sm:p-8 bg-white border-0 my-2 select-none cursor-grab active:cursor-grabbing"
-              >
-                {/* Horizontal Sliding Track of Background Images */}
-                <div
-                  className="absolute inset-0 flex w-full h-full"
-                  style={{
-                    transform: `translateX(calc(-${(heroSlideIndex % HERO_BACKGROUND_SLIDES.length) * 100}% + ${heroTouchDeltaX}px))`,
-                    transition: isHeroSwiping ? 'none' : 'transform 500ms ease-out'
-                  }}
-                >
-                  {HERO_BACKGROUND_SLIDES.map((slide) => (
-                    <div key={slide.id} className="relative min-w-full h-full flex-shrink-0">
-                      <img
-                        src={slide.image}
-                        alt={slide.title}
-                        className="w-full h-full object-cover border-0 opacity-90"
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200";
-                        }}
-                      />
+              {/* Hero Carousel Banner */}
+              {(() => {
+                const activePublishedBanners = (() => {
+                  const list = [];
+                  if (Array.isArray(bannersList) && bannersList.length > 0) {
+                    bannersList.forEach(b => {
+                      if (b.active !== false && b.isActive !== false && b.isEnabled !== false && (b.imageUrl || b.bannerImageUrl)) {
+                        list.push({
+                          id: b.id,
+                          title: b.title || "",
+                          subtitle: b.subtitle || "",
+                          badgeText: b.badgeText || "",
+                          buttonText: b.buttonText || b.ctaText || "Shop Now",
+                          actionTarget: b.actionTarget || b.destinationTarget || "catalog",
+                          image: resolveMediaSrc(b.imageUrl || b.bannerImageUrl)
+                        });
+                      }
+                    });
+                  }
+                  if (list.length === 0 && Array.isArray(offerBanners) && offerBanners.length > 0) {
+                    offerBanners.forEach((b, idx) => {
+                      if (b.isEnabled !== false && b.active !== false && (b.imageUrl || b.bannerImageUrl)) {
+                        list.push({
+                          id: b.id || `ob_${idx}`,
+                          title: b.title || "",
+                          subtitle: b.subtitle || "",
+                          badgeText: b.badgeText || "",
+                          buttonText: b.buttonText || b.ctaText || "Shop Now",
+                          actionTarget: b.actionTarget || b.destinationTarget || "catalog",
+                          image: resolveMediaSrc(b.imageUrl || b.bannerImageUrl)
+                        });
+                      }
+                    });
+                  }
+                  return list.length > 0 ? list : HERO_BACKGROUND_SLIDES;
+                })();
+
+                const currentSlide = activePublishedBanners[heroSlideIndex % activePublishedBanners.length] || activePublishedBanners[0];
+                const hasText = currentSlide.title || currentSlide.subtitle;
+
+                const handleBannerTargetClick = (slide) => {
+                  const target = (slide.actionTarget || slide.destinationTarget || "catalog").trim();
+                  const targetLower = target.toLowerCase();
+                  setSearchQuery("");
+
+                  if (targetLower === "catalog" || targetLower === "all" || targetLower === "store") {
+                    setSelectedCategory("All");
+                    setSelectedSubCategory("All");
+                    setOnlyClearanceFilter(false);
+                  } else if (targetLower === "clearance" || targetLower.includes("clearance") || targetLower.includes("discount")) {
+                    setOnlyClearanceFilter(true);
+                    setSelectedCategory("All");
+                  } else if (targetLower === "express_pickup" || targetLower.includes("express")) {
+                    setExpressPickupOnly(true);
+                    setSelectedCategory("All");
+                  } else if (targetLower === "fresh_flour" || targetLower.includes("flour") || targetLower.includes("chakki")) {
+                    setSelectedCategory("Atta, Rice & Dal");
+                  } else if (targetLower === "cart" || targetLower === "bag") {
+                    setIsCartOpen(true);
+                    return;
+                  } else {
+                    setSelectedCategory(target);
+                    setSelectedSubCategory("All");
+                  }
+
+                  const el = document.getElementById("catalog-section") || document.getElementById("main-catalog");
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    window.scrollTo({ top: 500, behavior: 'smooth' });
+                  }
+                };
+
+                return (
+                  <section
+                    onTouchStart={handleHeroTouchStart}
+                    onTouchMove={handleHeroTouchMove}
+                    onTouchEnd={handleHeroTouchEnd}
+                    onMouseDown={handleHeroTouchStart}
+                    onMouseMove={handleHeroTouchMove}
+                    onMouseUp={handleHeroTouchEnd}
+                    onMouseLeave={handleHeroTouchEnd}
+                    onClick={() => handleBannerTargetClick(currentSlide)}
+                    style={{ touchAction: 'pan-y' }}
+                    className="relative overflow-hidden rounded-3xl shadow-sm min-h-[240px] sm:min-h-[300px] flex items-center p-6 sm:p-8 bg-white border-0 my-2 select-none cursor-pointer"
+                  >
+                    {/* Horizontal Sliding Track of Background Images */}
+                    <div
+                      className="absolute inset-0 flex w-full h-full"
+                      style={{
+                        transform: `translateX(calc(-${(heroSlideIndex % activePublishedBanners.length) * 100}% + ${heroTouchDeltaX}px))`,
+                        transition: isHeroSwiping ? 'none' : 'transform 500ms ease-out'
+                      }}
+                    >
+                      {activePublishedBanners.map((slide) => (
+                        <div key={slide.id} className="relative min-w-full h-full flex-shrink-0">
+                          <img
+                            src={slide.image}
+                            alt={slide.title || "Banner"}
+                            className="w-full h-full object-cover border-0 opacity-100"
+                            onError={(e) => {
+                              e.target.onerror = null;
+                              e.target.src = "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200";
+                            }}
+                          />
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
 
-                {/* Left Readability Scrim / Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent pointer-events-none" />
+                    {hasText ? (
+                      <>
+                        {/* Dark Gradient Overlay for Text Scrim */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent pointer-events-none" />
 
-                {/* Absolute Top-Right Badges */}
-                <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex flex-col items-end space-y-1.5 pointer-events-auto">
-                  <span className="bg-[#FEF3C7] text-[#B45309] text-[9.5px] sm:text-xs font-black px-3 py-1.5 rounded-full shadow-2xs border-0 outline-none whitespace-nowrap">
-                    ⚡ EXPRESS PICKUP IN 30 MINS
-                  </span>
-                  <span className="bg-[#DCFCE7] text-[#047857] text-[9.5px] sm:text-xs font-black px-3 py-1.5 rounded-full shadow-2xs border-0 outline-none whitespace-nowrap">
-                    ✨ Zero Packing Fee
-                  </span>
-                </div>
+                        {/* Top-Right Badges */}
+                        {currentSlide.badgeText && (
+                          <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex flex-col items-end space-y-1.5 pointer-events-auto">
+                            <span className="bg-[#FEF3C7] text-[#B45309] text-[9.5px] sm:text-xs font-black px-3 py-1.5 rounded-full shadow-2xs border-0 outline-none whitespace-nowrap">
+                              {currentSlide.badgeText}
+                            </span>
+                          </div>
+                        )}
 
-                {/* Overlaid Banner Content */}
-                <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center w-full pointer-events-auto">
-                  {/* Left Column: Headline, Subtitle, CTA */}
-                  <div className="space-y-3">
-                    <span className="text-[#047857] italic font-serif text-xs sm:text-sm font-bold block">
-                      Farm-Fresh & Pure
-                    </span>
+                        {/* Overlaid Banner Content */}
+                        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center w-full pointer-events-auto">
+                          <div className="space-y-3">
+                            <span className="text-emerald-300 italic font-serif text-xs sm:text-sm font-bold block">
+                              Farm-Fresh & Pure
+                            </span>
 
-                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black leading-tight tracking-tight text-[#047857]">
-                      100% Stone-Ground Atta & Pure Spices
-                    </h2>
+                            {currentSlide.title && (
+                              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-black leading-tight tracking-tight text-white">
+                                {currentSlide.title}
+                              </h2>
+                            )}
 
-                    <p className="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed max-w-lg">
-                      Freshly milled stone-ground flours, authentic whole spices & cold-pressed oils. Counter pickup daily 7 AM – 9 PM.
-                    </p>
+                            {currentSlide.subtitle && (
+                              <p className="text-xs sm:text-sm text-white/90 font-semibold leading-relaxed max-w-lg">
+                                {currentSlide.subtitle}
+                              </p>
+                            )}
 
-                    <div className="pt-2 flex items-center space-x-4">
-                      <button
-                        onClick={() => setCurrentTab('catalog')}
-                        className="font-extrabold text-xs px-6 py-2.5 sm:px-6 sm:py-3 rounded-full uppercase tracking-wider transition transform hover:scale-105 shadow-md cursor-pointer inline-flex items-center space-x-2 text-white bg-[#047857] hover:bg-[#065f46] border-0 outline-none"
-                      >
-                        <span>Shop Now</span>
-                        <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                      </button>
+                            <div className="pt-2 flex items-center space-x-4">
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleBannerTargetClick(currentSlide);
+                                }}
+                                className="font-extrabold text-xs px-6 py-2.5 sm:px-6 sm:py-3 rounded-full uppercase tracking-wider transition transform hover:scale-105 shadow-md cursor-pointer inline-flex items-center space-x-2 text-white bg-[#047857] hover:bg-[#065f46] border-0 outline-none"
+                              >
+                                <span>{currentSlide.buttonText || "Shop Now"}</span>
+                                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                              </button>
 
-                      {/* Slide Indicator Dots */}
-                      <div className="flex items-center space-x-1.5">
-                        {HERO_BACKGROUND_SLIDES.map((_, idx) => (
-                          <span
-                            key={idx}
+                              {activePublishedBanners.length > 1 && (
+                                <div className="flex items-center space-x-1.5">
+                                  {activePublishedBanners.map((_, idx) => (
+                                    <span
+                                      key={idx}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setHeroSlideIndex(idx);
+                                      }}
+                                      className={`inline-block rounded-full transition-all cursor-pointer ${
+                                        idx === (heroSlideIndex % activePublishedBanners.length) ? 'w-2.5 h-2.5 bg-white' : 'w-1.5 h-1.5 bg-white/50'
+                                      }`}
+                                      title={`Slide ${idx + 1}`}
+                                    />
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      /* Standalone Image-Only Banner Slide */
+                      <div className="relative z-10 w-full h-full flex items-end justify-between pointer-events-auto">
+                        <div className="ml-auto">
+                          <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              setHeroSlideIndex(idx);
+                              handleBannerTargetClick(currentSlide);
                             }}
-                            className={`inline-block rounded-full transition-all cursor-pointer ${
-                              idx === (heroSlideIndex % HERO_BACKGROUND_SLIDES.length) ? 'w-2.5 h-2.5 bg-[#047857]' : 'w-1.5 h-1.5 bg-slate-300'
-                            }`}
-                            title={`Slide ${idx + 1}`}
-                          />
-                        ))}
+                            className="font-extrabold text-xs px-5 py-2 rounded-full uppercase tracking-wider shadow-md cursor-pointer inline-flex items-center space-x-1.5 text-white bg-[#047857]/90 hover:bg-[#047857] border-0 outline-none"
+                          >
+                            <span>{currentSlide.buttonText || "Shop Now"}</span>
+                            <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
+                    )}
+                  </section>
+                );
+              })()}
 
               {/* Carousel Indicator Dots */}
               {(() => {
@@ -3183,83 +3508,199 @@ function App() {
                 </div>
               </div>
 
-              {/* Categories Strip */}
-              <div className="w-full space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
-                    Categories
-                  </h3>
-                  <button
-                    onClick={() => { setSelectedCategory("All"); setCurrentTab('catalog'); }}
-                    className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
-                  >
-                    <span>View All</span>
-                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                  </button>
-                </div>
+              {/* Dynamic Admin-Configured Shop Sections */}
+              {(() => {
+                const activeSections = (homeSections || [])
+                  .filter(s => s.isActive !== false)
+                  .sort((a, b) => (a.position || 0) - (b.position || 0));
 
-                <div className="flex flex-nowrap overflow-x-auto gap-3 sm:gap-4 pb-1 no-scrollbar items-stretch">
-                  {INITIAL_CMS_CATEGORIES.filter(c => {
-                    if (!c.active || c.sectionType !== "shop_by_category") return false;
-                    const t = (c.title || "").toLowerCase();
-                    const excluded = ["chakki atta", "indian spices (masale)", "cold-pressed oils", "multi-grain", "multigrain", "sattu & besan", "sattu and besan"];
-                    return !excluded.some(ex => t.includes(ex));
-                  }).map(cat => (
-                    <div
-                      key={cat.id}
-                      onClick={() => { setSelectedCategory(cat.title); setCurrentTab('catalog'); }}
-                      className="w-[90px] sm:w-[110px] shrink-0 p-2.5 rounded-2xl bg-white shadow-sm cursor-pointer hover:scale-105 transition flex flex-col items-center justify-between text-center border-0 group"
-                    >
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#ECFDF5] flex items-center justify-center overflow-hidden mb-2 border-0 p-1">
-                        <img
-                          src={cat.imageUrl}
-                          alt={cat.title}
-                          className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
-                          onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = DEFAULT_FALLBACK_IMAGE;
-                          }}
-                        />
+                const activeCategories = (categoriesList && categoriesList.length > 0)
+                  ? categoriesList.filter(c => c.isActive !== false).sort((a, b) => (a.order || 0) - (b.order || 0))
+                  : INITIAL_CMS_CATEGORIES.map((c, idx) => ({ id: c.id || `c_${idx}`, name: c.title || c.name, imageUrl: c.imageUrl, isActive: true, order: idx }));
+
+                if (activeSections.length > 0) {
+                  return activeSections.map((sec) => {
+                    const isCategoryType = String(sec.type || "ITEM").toUpperCase() === "CATEGORY";
+
+                    if (isCategoryType) {
+                      return (
+                        <div key={sec.id} className="w-full space-y-2.5 my-2">
+                          <div className="flex items-center justify-between">
+                            <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
+                              {sec.title || "Categories"}
+                            </h3>
+                            <button
+                              onClick={() => { setSelectedCategory("All"); setCurrentTab('catalog'); }}
+                              className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                            >
+                              <span>View All</span>
+                              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                          </div>
+
+                          <div className="flex flex-nowrap overflow-x-auto gap-3 sm:gap-4 pb-1 no-scrollbar items-stretch">
+                            {activeCategories.map(cat => (
+                              <div
+                                key={cat.id || cat.name}
+                                onClick={() => { setSelectedCategory(cat.name || cat.title); setCurrentTab('catalog'); }}
+                                className="w-[90px] sm:w-[110px] shrink-0 p-2.5 rounded-2xl bg-white shadow-sm cursor-pointer hover:scale-105 transition flex flex-col items-center justify-between text-center border-0 group"
+                              >
+                                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#ECFDF5] flex items-center justify-center overflow-hidden mb-2 border-0 p-1 aspect-square">
+                                  {cat.imageUrl ? (
+                                    <img
+                                      src={resolveMediaSrc(cat.imageUrl)}
+                                      alt={cat.name || cat.title}
+                                      className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300 aspect-square"
+                                      onError={(e) => {
+                                        e.target.onerror = null;
+                                        e.target.src = DEFAULT_FALLBACK_IMAGE;
+                                      }}
+                                    />
+                                  ) : (
+                                    <span className="text-2xl">🌾</span>
+                                  )}
+                                </div>
+                                <span className="text-[10px] sm:text-xs font-bold leading-tight text-[#0F172A] line-clamp-2">
+                                  {cat.name || cat.title}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    } else {
+                      const contentIds = sec.contentIds || [];
+                      const matchedProducts = products.filter(p => {
+                        if (contentIds.length === 0) return true;
+                        return contentIds.some(idOrName => {
+                          const target = String(idOrName).toLowerCase().trim();
+                          if (!target) return false;
+                          return (
+                            String(p.id || p.productId || "").toLowerCase() === target ||
+                            String(p.name || "").toLowerCase().includes(target) ||
+                            String(p.category || "").toLowerCase().includes(target) ||
+                            String(p.subCategory || "").toLowerCase().includes(target)
+                          );
+                        });
+                      });
+                      const sectionProducts = matchedProducts.length > 0 ? matchedProducts : products.slice(0, 6);
+
+                      return (
+                        <div key={sec.id} className="w-full space-y-3 my-3">
+                          <div className="flex items-center justify-between">
+                            <h3 className="text-xs sm:text-lg font-serif font-extrabold text-slate-900 uppercase tracking-wider">
+                              {sec.title || "Featured Specials"}
+                            </h3>
+                            <button
+                              onClick={() => setCurrentTab('catalog')}
+                              className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                            >
+                              <span>Explore Catalog</span>
+                              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                          </div>
+
+                          <div className="product-grid">
+                            {sectionProducts.slice(0, 6).map(product => (
+                              <ProductCardItem
+                                key={product.id || product.productId || product.name}
+                                product={product}
+                                cart={cart}
+                                addToCart={addToCart}
+                                removeFromCart={removeFromCart}
+                                storeOpen={storeOpen}
+                                wishlist={wishlist}
+                                toggleWishlist={toggleWishlist}
+                                isDarkMode={false}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+                  });
+                }
+
+                // Fallback default layout
+                return (
+                  <>
+                    <div className="w-full space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-xs sm:text-sm font-serif font-extrabold uppercase tracking-wider text-slate-900">
+                          Categories
+                        </h3>
+                        <button
+                          onClick={() => { setSelectedCategory("All"); setCurrentTab('catalog'); }}
+                          className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                        >
+                          <span>View All</span>
+                          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
                       </div>
-                      <span className="text-[10px] sm:text-xs font-bold leading-tight text-[#0F172A] line-clamp-2">
-                        {cat.title}
-                      </span>
+
+                      <div className="flex flex-nowrap overflow-x-auto gap-3 sm:gap-4 pb-1 no-scrollbar items-stretch">
+                        {activeCategories.map(cat => (
+                          <div
+                            key={cat.id || cat.name}
+                            onClick={() => { setSelectedCategory(cat.name || cat.title); setCurrentTab('catalog'); }}
+                            className="w-[90px] sm:w-[110px] shrink-0 p-2.5 rounded-2xl bg-white shadow-sm cursor-pointer hover:scale-105 transition flex flex-col items-center justify-between text-center border-0 group"
+                          >
+                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#ECFDF5] flex items-center justify-center overflow-hidden mb-2 border-0 p-1 aspect-square">
+                              {cat.imageUrl ? (
+                                <img
+                                  src={resolveMediaSrc(cat.imageUrl)}
+                                  alt={cat.name || cat.title}
+                                  className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300 aspect-square"
+                                  onError={(e) => {
+                                    e.target.onerror = null;
+                                    e.target.src = DEFAULT_FALLBACK_IMAGE;
+                                  }}
+                                />
+                              ) : (
+                                <span className="text-2xl">🌾</span>
+                              )}
+                            </div>
+                            <span className="text-[10px] sm:text-xs font-bold leading-tight text-[#0F172A] line-clamp-2">
+                              {cat.name || cat.title}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
-                </div>
-              </div>
 
-              {/* 2-Column Product Grid */}
-              <div className="w-full space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs sm:text-lg font-serif font-extrabold text-slate-900 uppercase tracking-wider">
-                    Featured & Clearance Specials
-                  </h3>
-                  <button
-                    onClick={() => setCurrentTab('catalog')}
-                    className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
-                  >
-                    <span>Explore Catalog</span>
-                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                  </button>
-                </div>
+                    <div className="w-full space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-xs sm:text-lg font-serif font-extrabold text-slate-900 uppercase tracking-wider">
+                          Featured & Clearance Specials
+                        </h3>
+                        <button
+                          onClick={() => setCurrentTab('catalog')}
+                          className="text-[#047857] font-bold text-xs hover:underline flex items-center space-x-0.5 cursor-pointer"
+                        >
+                          <span>Explore Catalog</span>
+                          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                      </div>
 
-                <div className="product-grid">
-                  {products.slice(0, 6).map(product => (
-                    <ProductCardItem
-                      key={product.id || product.productId || product.name}
-                      product={product}
-                      cart={cart}
-                      addToCart={addToCart}
-                      removeFromCart={removeFromCart}
-                      storeOpen={storeOpen}
-                      wishlist={wishlist}
-                      toggleWishlist={toggleWishlist}
-                      isDarkMode={false}
-                    />
-                  ))}
-                </div>
-              </div>
+                      <div className="product-grid">
+                        {products.slice(0, 6).map(product => (
+                          <ProductCardItem
+                            key={product.id || product.productId || product.name}
+                            product={product}
+                            cart={cart}
+                            addToCart={addToCart}
+                            removeFromCart={removeFromCart}
+                            storeOpen={storeOpen}
+                            wishlist={wishlist}
+                            toggleWishlist={toggleWishlist}
+                            isDarkMode={false}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
 
               {/* Footer */}
               <footer className="p-6 md:p-10 text-center mt-12 space-y-4 w-full bg-white text-slate-900 border-t border-slate-200 rounded-2xl shadow-sm">
@@ -4612,6 +5053,12 @@ function App() {
                 📋 Home Sections ({homeSections.length})
               </button>
               <button
+                onClick={() => setAdminActiveTab('categories')}
+                className={`text-xs font-extrabold px-3 py-1.5 rounded-xl transition cursor-pointer ${adminActiveTab === 'categories' ? 'bg-[#10B981] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              >
+                📁 Categories ({categoriesList.length})
+              </button>
+              <button
                 onClick={() => setAdminActiveTab('banners')}
                 className={`text-xs font-extrabold px-3 py-1.5 rounded-xl transition cursor-pointer ${adminActiveTab === 'banners' ? 'bg-[#10B981] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
               >
@@ -4697,7 +5144,7 @@ function App() {
                   ) : (
                     homeSections.map((sec, idx) => (
                       <div key={sec.id} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
-                        <div className="flex justify-between items-center">
+                        <div className="flex justify-between items-center space-x-2">
                           <input
                             type="text"
                             value={sec.title}
@@ -4707,8 +5154,21 @@ function App() {
                               setHomeSections(updated);
                             }}
                             onBlur={() => saveHomeSectionsToFirestore(homeSections)}
-                            className="font-bold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs w-2/3"
+                            className="font-bold text-slate-900 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs flex-1"
                           />
+                          <select
+                            value={sec.type || "ITEM"}
+                            onChange={(e) => {
+                              const updated = [...homeSections];
+                              updated[idx].type = e.target.value;
+                              setHomeSections(updated);
+                              saveHomeSectionsToFirestore(updated);
+                            }}
+                            className="bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[11px] font-bold text-slate-800"
+                          >
+                            <option value="CATEGORY">Category Row</option>
+                            <option value="ITEM">Product Grid</option>
+                          </select>
                           <button
                             onClick={() => {
                               const updated = [...homeSections];
@@ -4722,7 +5182,45 @@ function App() {
                           </button>
                         </div>
                         <div className="flex items-center justify-between pt-1">
-                          <span className="text-[10px] font-semibold text-slate-500">Type: {sec.type} • {sec.contentIds?.length || 0} items</span>
+                          <div className="flex items-center space-x-1">
+                            <button
+                              onClick={() => {
+                                if (idx > 0) {
+                                  const updated = [...homeSections];
+                                  const temp = updated[idx];
+                                  updated[idx] = updated[idx - 1];
+                                  updated[idx - 1] = temp;
+                                  updated.forEach((s, i) => s.position = i);
+                                  setHomeSections(updated);
+                                  saveHomeSectionsToFirestore(updated);
+                                }
+                              }}
+                              disabled={idx === 0}
+                              className="px-2 py-1 bg-white border border-slate-200 hover:bg-emerald-50 text-[#047857] font-extrabold rounded disabled:opacity-30 cursor-pointer text-xs"
+                              title="Move Up"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              onClick={() => {
+                                if (idx < homeSections.length - 1) {
+                                  const updated = [...homeSections];
+                                  const temp = updated[idx];
+                                  updated[idx] = updated[idx + 1];
+                                  updated[idx + 1] = temp;
+                                  updated.forEach((s, i) => s.position = i);
+                                  setHomeSections(updated);
+                                  saveHomeSectionsToFirestore(updated);
+                                }
+                              }}
+                              disabled={idx === homeSections.length - 1}
+                              className="px-2 py-1 bg-white border border-slate-200 hover:bg-emerald-50 text-[#047857] font-extrabold rounded disabled:opacity-30 cursor-pointer text-xs"
+                              title="Move Down"
+                            >
+                              ↓
+                            </button>
+                            <span className="text-[10px] font-semibold text-slate-500 pl-1">Pos: {idx + 1}</span>
+                          </div>
                           <button
                             onClick={() => {
                               const updated = homeSections.filter((_, i) => i !== idx).map((s, i) => ({ ...s, position: i }));
@@ -4738,6 +5236,176 @@ function App() {
                     ))
                   )}
                 </div>
+              ) : adminActiveTab === 'categories' ? (
+                <div className="space-y-3">
+                  {/* Category Create / Edit Form */}
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 text-xs">
+                    <h4 className="font-extrabold text-slate-900">
+                      {catEditingId ? "✏️ Edit Category" : "➕ Add New Category"}
+                    </h4>
+                    <input
+                      type="text"
+                      placeholder="Category Name (e.g. Dry Fruits & Nuts) *"
+                      value={catNameInput}
+                      onChange={(e) => setCatNameInput(e.target.value)}
+                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-bold"
+                    />
+
+                    <div className="space-y-1.5">
+                      <label className="block text-[10px] font-bold text-slate-500">Category Image (1:1 Fixed Aspect Ratio)</label>
+                      <label className="block bg-[#E6F8EE] text-[#047857] text-center font-bold px-3 py-2 rounded-xl border border-[#047857] cursor-pointer hover:bg-emerald-100 transition text-xs">
+                        📁 Pick Image File from Device (1:1 Center Cropped)
+                        <input type="file" accept="image/*" onChange={handleCategoryImageFileSelect} className="hidden" />
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Or Image URL / Base64"
+                        value={catImageInput}
+                        onChange={(e) => setCatImageInput(e.target.value)}
+                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                      />
+                    </div>
+
+                    {catImageInput && (
+                      <div className="flex items-center space-x-3 bg-white p-2 rounded-xl border border-slate-200">
+                        <img
+                          src={resolveMediaSrc(catImageInput)}
+                          alt="Preview"
+                          className="w-14 h-14 object-cover rounded-lg aspect-square border border-slate-300"
+                        />
+                        <div>
+                          <span className="text-[10px] font-extrabold text-[#047857] uppercase block">1:1 Square Tile Preview</span>
+                          <span className="text-[9px] text-slate-500 font-bold block">Framed & Compressed</span>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2 items-center">
+                      <div>
+                        <label className="text-[10px] font-bold text-slate-500 block">Display Order Index</label>
+                        <input
+                          type="number"
+                          placeholder="0, 1, 2..."
+                          value={catOrderInput}
+                          onChange={(e) => setCatOrderInput(e.target.value)}
+                          className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-bold"
+                        />
+                      </div>
+                      <div className="flex items-center space-x-2 pt-3">
+                        <input
+                          type="checkbox"
+                          id="catActiveCheck"
+                          checked={catActiveInput}
+                          onChange={(e) => setCatActiveInput(e.target.checked)}
+                          className="w-4 h-4 text-[#047857] rounded border-slate-300 cursor-pointer"
+                        />
+                        <label htmlFor="catActiveCheck" className="text-xs font-bold text-slate-900 cursor-pointer">
+                          Category Active
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="flex space-x-2 pt-1">
+                      <button
+                        onClick={async () => {
+                          const name = catNameInput.trim();
+                          if (!name) {
+                            showToast("Please enter a category name");
+                            return;
+                          }
+                          const docId = catEditingId || `cat_${Date.now()}`;
+                          const catObj = {
+                            id: docId,
+                            name: name,
+                            title: name,
+                            imageUrl: catImageInput.trim(),
+                            order: Number(catOrderInput || 0),
+                            isActive: catActiveInput,
+                            createdAt: Date.now()
+                          };
+                          await setDoc(doc(db, "categories", docId), catObj, { merge: true });
+                          showToast(`Category '${name}' saved successfully!`);
+                          setCatEditingId(null);
+                          setCatNameInput("");
+                          setCatImageInput("");
+                          setCatOrderInput("0");
+                          setCatActiveInput(true);
+                        }}
+                        className="flex-1 bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold py-2 rounded-xl text-xs shadow transition cursor-pointer"
+                      >
+                        {catEditingId ? "Save Changes" : "+ Create Category"}
+                      </button>
+
+                      {catEditingId && (
+                        <button
+                          onClick={() => {
+                            setCatEditingId(null);
+                            setCatNameInput("");
+                            setCatImageInput("");
+                            setCatOrderInput("0");
+                            setCatActiveInput(true);
+                          }}
+                          className="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Category List */}
+                  <div className="space-y-2">
+                    <h5 className="font-extrabold text-slate-700 text-xs">All Categories ({categoriesList.length})</h5>
+                    {categoriesList.map((cat) => (
+                      <div key={cat.id} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between space-x-2 text-xs">
+                        <div className="flex items-center space-x-3 min-w-0">
+                          <div className="w-11 h-11 rounded-lg bg-emerald-50 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
+                            {cat.imageUrl ? (
+                              <img src={resolveMediaSrc(cat.imageUrl)} alt={cat.name} className="w-full h-full object-cover aspect-square" />
+                            ) : (
+                              <span className="text-base">🌾</span>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <h6 className="font-extrabold text-slate-900 truncate">{cat.name}</h6>
+                            <p className="text-[10px] text-slate-500 font-semibold">
+                              Order: {cat.order} • Status: <span className={cat.isActive ? "text-emerald-700 font-extrabold" : "text-rose-600 font-extrabold"}>{cat.isActive ? "Active ✓" : "Hidden ✕"}</span>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center space-x-1 shrink-0">
+                          <button
+                            onClick={() => {
+                              setCatEditingId(cat.id);
+                              setCatNameInput(cat.name || cat.title || "");
+                              setCatImageInput(cat.imageUrl || "");
+                              setCatOrderInput(String(cat.order || 0));
+                              setCatActiveInput(cat.isActive !== false);
+                            }}
+                            className="p-1.5 hover:bg-slate-200 rounded-lg text-slate-700 font-bold cursor-pointer"
+                            title="Edit Category"
+                          >
+                            ✏️
+                          </button>
+
+                          <button
+                            onClick={async () => {
+                              if (window.confirm(`Are you sure you want to delete category '${cat.name}'?`)) {
+                                await deleteDoc(doc(db, "categories", cat.id));
+                                showToast(`Category '${cat.name}' deleted`);
+                              }
+                            }}
+                            className="p-1.5 hover:bg-rose-100 text-rose-600 rounded-lg font-bold cursor-pointer"
+                            title="Delete Category"
+                          >
+                            🗑️
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               ) : adminActiveTab === 'banners' ? (
                 <div className="space-y-3">
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
@@ -4751,11 +5419,31 @@ function App() {
                     />
                     <input
                       type="text"
-                      placeholder="Image URL (https://...)"
-                      value={bannerImageInput}
-                      onChange={(e) => setBannerImageInput(e.target.value)}
+                      placeholder="Banner Subtitle (Optional)"
+                      value={bannerSubtitleInput}
+                      onChange={(e) => setBannerSubtitleInput(e.target.value)}
                       className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
                     />
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        placeholder="Badge Text (e.g. FLAT 20% OFF)"
+                        value={bannerBadgeInput}
+                        onChange={(e) => setBannerBadgeInput(e.target.value)}
+                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-bold"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Image URL or Base64"
+                        value={bannerImageInput}
+                        onChange={(e) => setBannerImageInput(e.target.value)}
+                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
+                      />
+                    </div>
+                    <label className="block bg-[#E6F8EE] text-[#047857] text-center font-bold px-3 py-2 rounded-xl border border-[#047857] cursor-pointer hover:bg-emerald-100 transition">
+                      🖼️ Pick Banner Image File from Device
+                      <input type="file" accept="image/*" onChange={handleBannerFileSelect} className="hidden" />
+                    </label>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="text-[10px] font-bold text-slate-500 block">Banner Slot</label>
@@ -4791,25 +5479,58 @@ function App() {
                     />
                     <button
                       onClick={async () => {
-                        if (!bannerImageInput) {
-                          showToast("Please enter an Image URL");
+                        const title = bannerTitleInput.trim();
+                        const img = bannerImageInput.trim();
+                        if (!img) {
+                          showToast("Please select or enter a Banner Image");
                           return;
                         }
+
                         const docId = bannerEditingId || `banner_${Date.now()}`;
-                        await setDoc(doc(db, "banners", docId), {
+                        const bannerObj = {
+                          id: docId,
                           slot: bannerSlotInput,
-                          imageUrl: bannerImageInput.trim(),
-                          title: bannerTitleInput.trim() || "Shiv Shakti Banner",
+                          imageUrl: img,
+                          title: title,
+                          subtitle: bannerSubtitleInput.trim(),
+                          badgeText: bannerBadgeInput.trim(),
+                          buttonText: "Shop Now",
+                          ctaText: "Shop Now",
                           actionType: bannerTypeInput,
                           actionTarget: bannerTargetInput.trim() || "catalog",
+                          destinationType: bannerTypeInput,
+                          destinationTarget: bannerTargetInput.trim() || "catalog",
                           order: Date.now(),
                           active: bannerActiveInput !== false,
+                          isActive: bannerActiveInput !== false,
+                          isEnabled: bannerActiveInput !== false,
                           updatedAt: Date.now()
-                        }, { merge: true });
+                        };
+
+                        await setDoc(doc(db, "banners", docId), bannerObj, { merge: true });
+                        await setDoc(doc(db, "home_banners", docId), bannerObj, { merge: true });
+
+                        const updatedList = (offerBanners || []).filter(b => b.id !== docId);
+                        updatedList.push({
+                          id: docId,
+                          title: bannerObj.title,
+                          subtitle: bannerObj.subtitle,
+                          badgeText: bannerObj.badgeText,
+                          buttonText: bannerObj.buttonText,
+                          destinationTarget: bannerObj.destinationTarget,
+                          imageUrl: bannerObj.imageUrl,
+                          isEnabled: true,
+                          active: true,
+                          isActive: true
+                        });
+                        await setDoc(doc(db, "shiv_shakti_config", "banners"), { banners: updatedList }, { merge: true });
+
                         setBannerEditingId(null);
                         setBannerTitleInput("");
+                        setBannerSubtitleInput("");
+                        setBannerBadgeInput("");
                         setBannerImageInput("");
-                        showToast("Banner saved cleanly!");
+                        showToast("Banner published successfully!");
                       }}
                       className="w-full bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold py-2 rounded-xl text-xs shadow transition cursor-pointer"
                     >
@@ -4821,16 +5542,16 @@ function App() {
                     <div key={b.id} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5 text-xs">
                       <div className="flex items-center space-x-3">
                         {b.imageUrl && (
-                          <img src={resolveMediaSrc(b.imageUrl)} alt={b.title} className="w-12 h-12 object-cover rounded-lg border border-slate-200 flex-shrink-0" />
+                          <img src={resolveMediaSrc(b.imageUrl)} alt={b.title || "Banner"} className="w-12 h-12 object-cover rounded-lg border border-slate-200 flex-shrink-0" />
                         )}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center space-x-2">
                             <span className="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
                               {b.slot === "top_hero" ? "Top Hero" : "Carousel"}
                             </span>
-                            <span className="text-[9.5px] text-slate-500 font-bold">{b.actionType} ➔ {b.actionTarget}</span>
+                            <span className="text-[9.5px] text-slate-500 font-bold">{b.actionType || b.destinationType || "APP_SECTION"} ➔ {b.actionTarget || b.destinationTarget || "catalog"}</span>
                           </div>
-                          <p className="font-extrabold text-slate-900 truncate mt-0.5">{b.title || "Untitled Banner"}</p>
+                          <p className="font-extrabold text-slate-900 truncate mt-0.5">{b.title || "[Image-Only Banner]"}</p>
                         </div>
                       </div>
                       <div className="flex items-center justify-end space-x-2 pt-1 border-t border-slate-200">
@@ -4839,9 +5560,11 @@ function App() {
                             setBannerEditingId(b.id);
                             setBannerSlotInput(b.slot || "top_hero");
                             setBannerTitleInput(b.title || "");
+                            setBannerSubtitleInput(b.subtitle || "");
+                            setBannerBadgeInput(b.badgeText || "OFFER");
                             setBannerImageInput(b.imageUrl || "");
-                            setBannerTypeInput(b.actionType || "app_section");
-                            setBannerTargetInput(b.actionTarget || "catalog");
+                            setBannerTypeInput(b.actionType || b.destinationType || "app_section");
+                            setBannerTargetInput(b.actionTarget || b.destinationTarget || "catalog");
                           }}
                           className="text-emerald-700 font-bold text-[10px] hover:underline cursor-pointer"
                         >
@@ -4849,8 +5572,17 @@ function App() {
                         </button>
                         <button
                           onClick={async () => {
-                            if (b.id.startsWith("def_")) return;
-                            await deleteDoc(doc(db, "banners", b.id));
+                            if (b.id) {
+                              try {
+                                await deleteDoc(doc(db, "banners", b.id));
+                                await deleteDoc(doc(db, "home_banners", b.id));
+                              } catch (_e) {}
+                            }
+                            const updatedOfferBanners = (offerBanners || []).filter(x => x.id !== b.id);
+                            setOfferBanners(updatedOfferBanners);
+                            await setDoc(doc(db, "shiv_shakti_config", "banners"), { banners: updatedOfferBanners }, { merge: true });
+                            const updatedBannersList = (bannersList || []).filter(x => x.id !== b.id);
+                            setBannersList(updatedBannersList);
                             showToast("Banner deleted!");
                           }}
                           className="text-rose-600 font-bold text-[10px] hover:underline cursor-pointer"
