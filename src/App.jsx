@@ -1101,131 +1101,8 @@ const SHOP_CATEGORIES = [
   }
 ];
 
-const HERO_BACKGROUND_SLIDES = [
-  { id: "hero_1", title: "Chakki Fresh Atta", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1200" },
-  { id: "hero_2", title: "Whole Spices & Garam Masala", image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1200" },
-  { id: "hero_3", title: "Turmeric & Red Chili", image: "https://images.unsplash.com/photo-1532336414038-cf19250c5756?w=1200" },
-  { id: "hero_4", title: "Basmati Rice & Grains", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200" },
-  { id: "hero_5", title: "Toor Dal & Pulses", image: "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=1200" },
-  { id: "hero_6", title: "Cold-Pressed Mustard Oil", image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1200" },
-  { id: "hero_7", title: "Almonds & Dry Fruits", image: "https://images.unsplash.com/photo-1596591606975-99ee9eff2c4e?w=1200" },
-  { id: "hero_8", title: "Organic Honey", image: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=1200" },
-  { id: "hero_9", title: "Sugar & Salt", image: "https://images.unsplash.com/photo-1581636611593-5509930f36f4?w=1200" },
-  { id: "hero_10", title: "Besan & Sattu", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200" }
-];
-
-const DEFAULT_BANNERS = [
-  {
-    id: "def_hero_1",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1200",
-    title: "Chakki Fresh Atta",
-    actionType: "category",
-    actionTarget: "Flour Mill & Chakki",
-    order: 0,
-    active: true
-  },
-  {
-    id: "def_hero_2",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1200",
-    title: "Whole Spices & Garam Masala",
-    actionType: "category",
-    actionTarget: "Spices & Masalas",
-    order: 1,
-    active: true
-  },
-  {
-    id: "def_hero_3",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1532336414038-cf19250c5756?w=1200",
-    title: "Turmeric & Red Chili",
-    actionType: "category",
-    actionTarget: "Spices & Masalas",
-    order: 2,
-    active: true
-  },
-  {
-    id: "def_hero_4",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200",
-    title: "Basmati Rice & Grains",
-    actionType: "category",
-    actionTarget: "Pulses, Dals & Rice",
-    order: 3,
-    active: true
-  },
-  {
-    id: "def_hero_5",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=1200",
-    title: "Toor Dal & Pulses",
-    actionType: "category",
-    actionTarget: "Pulses, Dals & Rice",
-    order: 4,
-    active: true
-  },
-  {
-    id: "def_hero_6",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1200",
-    title: "Cold-Pressed Mustard Oil",
-    actionType: "category",
-    actionTarget: "Edible Oils & Ghee",
-    order: 5,
-    active: true
-  },
-  {
-    id: "def_hero_7",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1596591606975-99ee9eff2c4e?w=1200",
-    title: "Almonds & Dry Fruits",
-    actionType: "category",
-    actionTarget: "Dry Fruits & Nuts",
-    order: 6,
-    active: true
-  },
-  {
-    id: "def_hero_8",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=1200",
-    title: "Organic Honey",
-    actionType: "category",
-    actionTarget: "Grocery & Kitchen",
-    order: 7,
-    active: true
-  },
-  {
-    id: "def_hero_9",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1581636611593-5509930f36f4?w=1200",
-    title: "Sugar & Salt",
-    actionType: "category",
-    actionTarget: "Grocery & Kitchen",
-    order: 8,
-    active: true
-  },
-  {
-    id: "def_hero_10",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200",
-    title: "Besan & Sattu",
-    actionType: "category",
-    actionTarget: "Flour Mill & Chakki",
-    order: 9,
-    active: true
-  },
-  {
-    id: "def_hero_11",
-    slot: "top_hero",
-    imageUrl: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200",
-    title: "100% Stone-Ground Atta & Pure Spices",
-    actionType: "app_section",
-    actionTarget: "catalog",
-    order: 10,
-    active: true
-  }
-];
+const HERO_BACKGROUND_SLIDES = [];
+const DEFAULT_BANNERS = [];
 
 function App() {
   // Permanent Light Mode
@@ -1343,9 +1220,9 @@ function App() {
   const [floatingAd, setFloatingAd] = useState(null);
   const [showFloatingAdModal, setShowFloatingAdModal] = useState(true);
   const [heroBanner, setHeroBanner] = useState({
-    title: "Premium Quality Masalas & Freshly Ground Flour",
-    subtitle: "Freshly milled flours & authentic whole spices • Counter pickup daily 7 AM – 9 PM.",
-    badgeText: "EXPRESS PICKUP IN 30 MINS • Zero waiting"
+    title: "",
+    subtitle: "",
+    badgeText: ""
   });
   const [products, setProducts] = useState(INITIAL_PRODUCTS);
   const [coupons, setCoupons] = useState(INITIAL_COUPONS);
@@ -1375,20 +1252,23 @@ function App() {
   const handleHeroTouchEnd = () => {
     if (!isHeroSwiping) return;
     setIsHeroSwiping(false);
+    const count = bannersList.length || offerBanners.length || 1;
     if (heroTouchDeltaX < -40) {
-      setHeroSlideIndex(prev => (prev + 1) % HERO_BACKGROUND_SLIDES.length);
+      setHeroSlideIndex(prev => (prev + 1) % count);
     } else if (heroTouchDeltaX > 40) {
-      setHeroSlideIndex(prev => (prev - 1 + HERO_BACKGROUND_SLIDES.length) % HERO_BACKGROUND_SLIDES.length);
+      setHeroSlideIndex(prev => (prev - 1 + count) % count);
     }
     setHeroTouchDeltaX(0);
   };
 
   useEffect(() => {
+    const count = bannersList.length || offerBanners.length || 0;
+    if (count <= 1) return;
     const timer = setInterval(() => {
-      setHeroSlideIndex(prev => (prev + 1) % HERO_BACKGROUND_SLIDES.length);
+      setHeroSlideIndex(prev => (prev + 1) % count);
     }, 3500);
     return () => clearInterval(timer);
-  }, []);
+  }, [bannersList.length, offerBanners.length]);
 
   const [addressesList, setAddressesList] = useState(() => {
     try {
@@ -2093,7 +1973,7 @@ function App() {
         });
       });
       list.sort((a, b) => a.order - b.order);
-      setBannersList(list.length > 0 ? list : DEFAULT_BANNERS);
+      setBannersList(list);
     }, (err) => console.log("Banners collection notice:", err));
 
     const unsubBanners = onSnapshot(doc(db, "shiv_shakti_config", "banners"), (d) => {
@@ -2112,9 +1992,11 @@ function App() {
           }
         } else {
           setOfferBanners([]);
+          setHeroBanner({ title: "", subtitle: "", badgeText: "" });
         }
       } else {
         setOfferBanners([]);
+        setHeroBanner({ title: "", subtitle: "", badgeText: "" });
       }
     }, (err) => console.log("Banners snapshot error:", err));
 
@@ -2129,11 +2011,11 @@ function App() {
         if (data.expressPickupItemIds) setExpressPickupItemIds(data.expressPickupItemIds);
 
         if (data.bannerTitle || data.bannerSubtitle) {
-          setHeroBanner(prev => ({
-            title: data.bannerTitle || prev.title,
-            subtitle: data.bannerSubtitle || prev.subtitle,
-            badgeText: data.bannerBadgeText || prev.badgeText
-          }));
+          setHeroBanner({
+            title: data.bannerTitle || "",
+            subtitle: data.bannerSubtitle || "",
+            badgeText: data.bannerBadgeText || ""
+          });
         }
       }
     }, (err) => console.log("Config main snapshot error:", err));
@@ -3284,8 +3166,10 @@ function App() {
                       }
                     });
                   }
-                  return list.length > 0 ? list : HERO_BACKGROUND_SLIDES;
+                  return list;
                 })();
+
+                if (activePublishedBanners.length === 0) return null;
 
                 const currentSlide = activePublishedBanners[heroSlideIndex % activePublishedBanners.length] || activePublishedBanners[0];
                 const hasText = currentSlide.title || currentSlide.subtitle;
@@ -5537,6 +5421,27 @@ function App() {
                       {bannerEditingId ? 'Save Banner Changes' : '+ Add Banner'}
                     </button>
                   </div>
+
+                  {bannersList.length > 0 && (
+                    <div className="flex justify-between items-center px-1 pt-1">
+                      <span className="text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider">Active Banners ({bannersList.length})</span>
+                      <button
+                        onClick={async () => {
+                          if (window.confirm("Are you sure you want to delete ALL banners from the store?")) {
+                            setBannersList([]);
+                            setOfferBanners([]);
+                            try {
+                              await setDoc(doc(db, "shiv_shakti_config", "banners"), { banners: [] });
+                              showToast("All banners deleted from store!");
+                            } catch (_e) {}
+                          }
+                        }}
+                        className="text-rose-600 font-bold text-[10.5px] hover:underline cursor-pointer"
+                      >
+                        Delete All Banners 🗑️
+                      </button>
+                    </div>
+                  )}
 
                   {(bannersList.length > 0 ? bannersList : DEFAULT_BANNERS).map((b) => (
                     <div key={b.id} className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5 text-xs">
